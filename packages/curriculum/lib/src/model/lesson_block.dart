@@ -113,6 +113,38 @@ final class ScaleDemoBlock extends LessonBlock {
   final int lastMidi;
 }
 
+/// A chord named by its spelled root, its [ChordType.id] and inversion, e.g.
+/// `ChordRef('C4', 'major', inversion: 1)` for C/E.
+final class ChordRef {
+  const ChordRef(this.root, this.typeId, {this.inversion = 0});
+
+  /// Spelled root with octave, e.g. 'Bb3'.
+  final String root;
+  final String typeId;
+  final int inversion;
+
+  /// The chord, built by the theory engine.
+  Chord get chord =>
+      Chord(Note.parse(root), ChordType.byId(typeId)!, inversion: inversion);
+}
+
+/// Chords to choose from: tap one to hear it (one note at a time, then
+/// together) and see its notes, chord-tone labels and stacked intervals.
+/// Everything shown comes from the theory engine.
+final class ChordDemoBlock extends LessonBlock {
+  const ChordDemoBlock({
+    required this.caption,
+    required this.chords,
+    required this.firstMidi,
+    required this.lastMidi,
+  });
+
+  final String caption;
+  final List<ChordRef> chords;
+  final int firstMidi;
+  final int lastMidi;
+}
+
 /// "Find and play every C": done when every target key has been played.
 /// Wrong keys simply sound; there is no penalty.
 final class KeyboardTaskBlock extends LessonBlock {

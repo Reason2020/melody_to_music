@@ -15,6 +15,8 @@ import sys
 from pathlib import Path
 
 import music21
+from music21 import chord as m21chord
+from music21 import harmony as m21harmony
 from music21 import interval as m21interval
 from music21 import pitch as m21pitch
 from music21 import scale as m21scale
@@ -212,6 +214,95 @@ def _line(pitches: list[m21pitch.Pitch]) -> list[str] | None:
     return None if None in names else names
 
 
+# Our ChordType id -> (music21 chord-symbol suffix, music21 commonName or None).
+# commonName is None for suspended chords: music21 calls both a "quartal
+# trichord" and cannot tell their root, so identification is hand-tested.
+CHORD_TYPES = {
+    "major": ("", "major triad"),
+    "minor": ("m", "minor triad"),
+    "diminished": ("dim", "diminished triad"),
+    "augmented": ("+", "augmented triad"),
+    "sus2": ("sus2", None),
+    "sus4": ("sus4", None),
+    "major_seventh": ("maj7", "major seventh chord"),
+    "dominant_seventh": ("7", "dominant seventh chord"),
+    "minor_seventh": ("m7", "minor seventh chord"),
+    "half_diminished_seventh": ("m7b5", "half-diminished seventh chord"),
+    "diminished_seventh": ("dim7", "diminished seventh chord"),
+    # music21's name for this one is "minor-augmented tetrachord".
+    "minor_major_seventh": ("mM7", "minor-augmented tetrachord"),
+}
+
+
+def chords() -> list[dict]:
+    """Spelling: the tones music21's ChordSymbol gives for every spelled root
+    (C𝄫 … B𝄪) and type, root first, without octaves. None when a tone needs
+    more than a double accidental."""
+    rows = []
+    for letter in LETTERS:
+        for alt in ALTERATIONS:
+            ours, _ = spelled(letter, alt, 4)
+            for type_id, (suffix, _name) in CHORD_TYPES.items():
+                cs = m21harmony.ChordSymbol(f"{letter}{M21_ACC[alt]}{suffix}")
+                names = [_result(p) for p in cs.pitches]
+                tones = None
+                if None not in names:
+                    tones = [n.rstrip("0123456789") for n in names]
+                    if tones[0] != ours[:-1]:
+                        raise SystemExit(f"music21 changed the root of {ours} {type_id}")
+                rows.append({"root": ours, "type": type_id, "tones": tones})
+    return rows
+
+
+def chord_identification() -> list[dict]:
+    """Every tertian chord on every root with at most one accidental, in every
+    inversion (close position, root in octave 4): music21 names the root, the
+    inversion and the chord from the notes alone."""
+    rows = []
+    for letter in LETTERS:
+        for alt in (-1, 0, 1):
+            ours, theirs = spelled(letter, alt, 4)
+            for type_id, (suffix, common_name) in CHORD_TYPES.items():
+                if common_name is None:
+                    continue
+                cs = m21harmony.ChordSymbol(f"{letter}{M21_ACC[alt]}{suffix}")
+                # Re-voice from our root in octave 4, tones stacked upward.
+                root = m21pitch.Pitch(theirs)
+                tones = _stack_upward(root, cs.pitches)
+                if tones is None:
+                    continue
+                for inversion in range(len(tones)):
+                    voiced = tones[inversion:] + [
+                        p.transpose("P8") for p in tones[:inversion]
+                    ]
+                    c = m21chord.Chord(voiced)
+                    if c.commonName != common_name:
+                        raise SystemExit(f"{voiced}: {c.commonName} != {common_name}")
+                    rows.append(
+                        {
+                            "notes": [to_ours(p.nameWithOctave) for p in voiced],
+                            "root": to_ours(c.root().nameWithOctave),
+                            "type": type_id,
+                            "inversion": c.inversion(),
+                        }
+                    )
+    return rows
+
+
+def _stack_upward(root: m21pitch.Pitch, pitches) -> list | None:
+    """The chord tones from [root] upward, each on a higher staff position
+    than the previous one. None if a tone needs more than a double accidental."""
+    out = [root]
+    for p in pitches[1:]:
+        q = m21pitch.Pitch(p.name + str(out[-1].octave))
+        while q.diatonicNoteNum <= out[-1].diatonicNoteNum:
+            q.octave += 1
+        if q.accidental is not None and abs(q.accidental.alter) > 2:
+            return None
+        out.append(q)
+    return out
+
+
 def main() -> None:
     meta = {"generator": "music21", "music21Version": music21.__version__}
     write("notes.json", {"meta": meta, "cases": notes()})
@@ -219,6 +310,11 @@ def main() -> None:
     write("interval_properties.json", {"meta": meta, "cases": interval_properties()})
     write("transpositions.json", {"meta": meta, "cases": transpositions()})
     write("scales.json", {"meta": meta, "cases": scales()})
+    write("chords.json", {"meta": meta, "cases": chords()})
+    write(
+        "chord_identification.json",
+        {"meta": meta, "cases": chord_identification()},
+    )
 
 
 if __name__ == "__main__":

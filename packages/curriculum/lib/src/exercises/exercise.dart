@@ -44,6 +44,18 @@ abstract class KeyQuestion extends ExerciseQuestion {
   AnswerFeedback check(int midi);
 }
 
+/// Answered by selecting several keys and then checking them together, e.g.
+/// building a chord. Pressing a key toggles it.
+abstract class KeysQuestion extends ExerciseQuestion {
+  const KeysQuestion();
+
+  /// One set of keys that answers the question (used by tests to make sure
+  /// every question can be answered on its keyboard).
+  Set<int> get exampleAnswer;
+
+  AnswerFeedback check(Set<int> keys);
+}
+
 /// Answered by choosing one of [options].
 abstract class ChoiceQuestion extends ExerciseQuestion {
   const ChoiceQuestion();

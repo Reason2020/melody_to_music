@@ -5,6 +5,8 @@
 /// docs/theory-conventions.md at the repository root.
 library;
 
+export 'src/chord/chord.dart';
+export 'src/chord/chord_type.dart';
 export 'src/exceptions.dart';
 export 'src/interval/interval.dart';
 export 'src/interval/interval_quality.dart';

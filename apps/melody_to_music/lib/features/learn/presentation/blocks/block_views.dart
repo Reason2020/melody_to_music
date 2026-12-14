@@ -14,6 +14,7 @@ import '../../application/keyboard_task_cubit.dart';
 import '../../application/listen_cubit.dart';
 import '../../application/quiz_cubit.dart';
 import '../../domain/lesson_progress.dart';
+import 'chord_block_views.dart';
 import 'interval_block_views.dart';
 import 'scale_block_views.dart';
 
@@ -48,6 +49,7 @@ class LessonBlockView extends StatelessWidget {
       final IntervalDemoBlock b => IntervalDemoView(b),
       final IntervalTableBlock b => IntervalTableView(b),
       final ScaleDemoBlock b => ScaleDemoView(b),
+      final ChordDemoBlock b => ChordDemoView(b),
     };
   }
 }
@@ -365,9 +367,49 @@ class _ExerciseViewState extends State<_ExerciseView> {
                           color: scheme.tertiaryContainer,
                           badge: question is NameKeyQuestion ? '?' : null,
                         ),
+                      for (final m in state.selectedKeys)
+                        m: KeyHighlight(
+                          color: scheme.primaryContainer,
+                          badge: '✓',
+                        ),
                     },
-                    onPlayed: question is KeyQuestion ? cubit.answerKey : null,
+                    onPlayed: switch (question) {
+                      KeyQuestion() => cubit.answerKey,
+                      KeysQuestion() => cubit.toggleKey,
+                      _ => null,
+                    },
                   ),
+                if (question is KeysQuestion) ...[
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text(
+                        state.selectedKeys.isEmpty
+                            ? 'Selected: (tap keys)'
+                            : 'Selected: ${[for (final m in state.selectedKeys.toList()..sort()) keyName(m)].join('  ')}',
+                      ),
+                      TextButton.icon(
+                        onPressed:
+                            state.selectedKeys.isEmpty ||
+                                state.answeredCorrectly
+                            ? null
+                            : cubit.clearKeys,
+                        icon: const Icon(Icons.clear),
+                        label: const Text('Clear'),
+                      ),
+                      OutlinedButton(
+                        onPressed:
+                            state.selectedKeys.isEmpty ||
+                                state.answeredCorrectly
+                            ? null
+                            : cubit.checkKeys,
+                        child: const Text('Check'),
+                      ),
+                    ],
+                  ),
+                ],
                 if (question is ChoiceQuestion) ...[
                   const SizedBox(height: 8),
                   Wrap(

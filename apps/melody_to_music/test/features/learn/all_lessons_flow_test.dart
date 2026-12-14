@@ -23,6 +23,8 @@ const melodies = {
   'intervals.basics': [60, 67, 64, 62, 60],
   // G4 B4 D5 F♯4 G4
   'scales.major-minor': [67, 71, 74, 66, 67],
+  // F4 A4 C5 A4 F4
+  'chords.triads': [65, 69, 72, 69, 65],
 };
 
 void main() {
@@ -104,6 +106,15 @@ void main() {
                   ) {
                     await tapKey(keyboard.first, m);
                   }
+                } else if (q is KeysQuestion) {
+                  for (final m in q.exampleAnswer) {
+                    await tapKey(keyboard.first, m);
+                  }
+                  expect(cubit.state.selectedKeys, q.exampleAnswer);
+                  await tester.tap(
+                    inBlock(s, b, find.widgetWithText(OutlinedButton, 'Check')),
+                  );
+                  await tester.pumpAndSettle();
                 } else if (q is ChoiceQuestion) {
                   for (final option in q.options) {
                     if (cubit.state.answeredCorrectly) break;

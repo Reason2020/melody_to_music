@@ -1,0 +1,7954 @@
+{
+ "meta": {
+  "generator": "music21",
+  "music21Version": "10.5.2"
+ },
+ "cases": [
+  {
+   "notes": [
+    "Cb4",
+    "Eb4",
+    "Gb4"
+   ],
+   "root": "Cb4",
+   "type": "major",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Eb4",
+    "Gb4",
+    "Cb5"
+   ],
+   "root": "Cb5",
+   "type": "major",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Gb4",
+    "Cb5",
+    "Eb5"
+   ],
+   "root": "Cb5",
+   "type": "major",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Cb4",
+    "Ebb4",
+    "Gb4"
+   ],
+   "root": "Cb4",
+   "type": "minor",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Ebb4",
+    "Gb4",
+    "Cb5"
+   ],
+   "root": "Cb5",
+   "type": "minor",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Gb4",
+    "Cb5",
+    "Ebb5"
+   ],
+   "root": "Cb5",
+   "type": "minor",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Cb4",
+    "Ebb4",
+    "Gbb4"
+   ],
+   "root": "Cb4",
+   "type": "diminished",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Ebb4",
+    "Gbb4",
+    "Cb5"
+   ],
+   "root": "Cb5",
+   "type": "diminished",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Gbb4",
+    "Cb5",
+    "Ebb5"
+   ],
+   "root": "Cb5",
+   "type": "diminished",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Cb4",
+    "Eb4",
+    "G4"
+   ],
+   "root": "Cb4",
+   "type": "augmented",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Eb4",
+    "G4",
+    "Cb5"
+   ],
+   "root": "Cb5",
+   "type": "augmented",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "G4",
+    "Cb5",
+    "Eb5"
+   ],
+   "root": "Cb5",
+   "type": "augmented",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Cb4",
+    "Eb4",
+    "Gb4",
+    "Bb4"
+   ],
+   "root": "Cb4",
+   "type": "major_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Eb4",
+    "Gb4",
+    "Bb4",
+    "Cb5"
+   ],
+   "root": "Cb5",
+   "type": "major_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Gb4",
+    "Bb4",
+    "Cb5",
+    "Eb5"
+   ],
+   "root": "Cb5",
+   "type": "major_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Bb4",
+    "Cb5",
+    "Eb5",
+    "Gb5"
+   ],
+   "root": "Cb5",
+   "type": "major_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "Cb4",
+    "Eb4",
+    "Gb4",
+    "Bbb4"
+   ],
+   "root": "Cb4",
+   "type": "dominant_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Eb4",
+    "Gb4",
+    "Bbb4",
+    "Cb5"
+   ],
+   "root": "Cb5",
+   "type": "dominant_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Gb4",
+    "Bbb4",
+    "Cb5",
+    "Eb5"
+   ],
+   "root": "Cb5",
+   "type": "dominant_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Bbb4",
+    "Cb5",
+    "Eb5",
+    "Gb5"
+   ],
+   "root": "Cb5",
+   "type": "dominant_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "Cb4",
+    "Ebb4",
+    "Gb4",
+    "Bbb4"
+   ],
+   "root": "Cb4",
+   "type": "minor_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Ebb4",
+    "Gb4",
+    "Bbb4",
+    "Cb5"
+   ],
+   "root": "Cb5",
+   "type": "minor_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Gb4",
+    "Bbb4",
+    "Cb5",
+    "Ebb5"
+   ],
+   "root": "Cb5",
+   "type": "minor_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Bbb4",
+    "Cb5",
+    "Ebb5",
+    "Gb5"
+   ],
+   "root": "Cb5",
+   "type": "minor_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "Cb4",
+    "Ebb4",
+    "Gbb4",
+    "Bbb4"
+   ],
+   "root": "Cb4",
+   "type": "half_diminished_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Ebb4",
+    "Gbb4",
+    "Bbb4",
+    "Cb5"
+   ],
+   "root": "Cb5",
+   "type": "half_diminished_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Gbb4",
+    "Bbb4",
+    "Cb5",
+    "Ebb5"
+   ],
+   "root": "Cb5",
+   "type": "half_diminished_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Bbb4",
+    "Cb5",
+    "Ebb5",
+    "Gbb5"
+   ],
+   "root": "Cb5",
+   "type": "half_diminished_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "Cb4",
+    "Ebb4",
+    "Gb4",
+    "Bb4"
+   ],
+   "root": "Cb4",
+   "type": "minor_major_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Ebb4",
+    "Gb4",
+    "Bb4",
+    "Cb5"
+   ],
+   "root": "Cb5",
+   "type": "minor_major_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Gb4",
+    "Bb4",
+    "Cb5",
+    "Ebb5"
+   ],
+   "root": "Cb5",
+   "type": "minor_major_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Bb4",
+    "Cb5",
+    "Ebb5",
+    "Gb5"
+   ],
+   "root": "Cb5",
+   "type": "minor_major_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "C4",
+    "E4",
+    "G4"
+   ],
+   "root": "C4",
+   "type": "major",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "E4",
+    "G4",
+    "C5"
+   ],
+   "root": "C5",
+   "type": "major",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "G4",
+    "C5",
+    "E5"
+   ],
+   "root": "C5",
+   "type": "major",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "C4",
+    "Eb4",
+    "G4"
+   ],
+   "root": "C4",
+   "type": "minor",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Eb4",
+    "G4",
+    "C5"
+   ],
+   "root": "C5",
+   "type": "minor",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "G4",
+    "C5",
+    "Eb5"
+   ],
+   "root": "C5",
+   "type": "minor",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "C4",
+    "Eb4",
+    "Gb4"
+   ],
+   "root": "C4",
+   "type": "diminished",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Eb4",
+    "Gb4",
+    "C5"
+   ],
+   "root": "C5",
+   "type": "diminished",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Gb4",
+    "C5",
+    "Eb5"
+   ],
+   "root": "C5",
+   "type": "diminished",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "C4",
+    "E4",
+    "G#4"
+   ],
+   "root": "C4",
+   "type": "augmented",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "E4",
+    "G#4",
+    "C5"
+   ],
+   "root": "C5",
+   "type": "augmented",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "G#4",
+    "C5",
+    "E5"
+   ],
+   "root": "C5",
+   "type": "augmented",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "C4",
+    "E4",
+    "G4",
+    "B4"
+   ],
+   "root": "C4",
+   "type": "major_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "E4",
+    "G4",
+    "B4",
+    "C5"
+   ],
+   "root": "C5",
+   "type": "major_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "G4",
+    "B4",
+    "C5",
+    "E5"
+   ],
+   "root": "C5",
+   "type": "major_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "B4",
+    "C5",
+    "E5",
+    "G5"
+   ],
+   "root": "C5",
+   "type": "major_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "C4",
+    "E4",
+    "G4",
+    "Bb4"
+   ],
+   "root": "C4",
+   "type": "dominant_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "E4",
+    "G4",
+    "Bb4",
+    "C5"
+   ],
+   "root": "C5",
+   "type": "dominant_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "G4",
+    "Bb4",
+    "C5",
+    "E5"
+   ],
+   "root": "C5",
+   "type": "dominant_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Bb4",
+    "C5",
+    "E5",
+    "G5"
+   ],
+   "root": "C5",
+   "type": "dominant_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "C4",
+    "Eb4",
+    "G4",
+    "Bb4"
+   ],
+   "root": "C4",
+   "type": "minor_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Eb4",
+    "G4",
+    "Bb4",
+    "C5"
+   ],
+   "root": "C5",
+   "type": "minor_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "G4",
+    "Bb4",
+    "C5",
+    "Eb5"
+   ],
+   "root": "C5",
+   "type": "minor_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Bb4",
+    "C5",
+    "Eb5",
+    "G5"
+   ],
+   "root": "C5",
+   "type": "minor_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "C4",
+    "Eb4",
+    "Gb4",
+    "Bb4"
+   ],
+   "root": "C4",
+   "type": "half_diminished_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Eb4",
+    "Gb4",
+    "Bb4",
+    "C5"
+   ],
+   "root": "C5",
+   "type": "half_diminished_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Gb4",
+    "Bb4",
+    "C5",
+    "Eb5"
+   ],
+   "root": "C5",
+   "type": "half_diminished_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Bb4",
+    "C5",
+    "Eb5",
+    "Gb5"
+   ],
+   "root": "C5",
+   "type": "half_diminished_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "C4",
+    "Eb4",
+    "Gb4",
+    "Bbb4"
+   ],
+   "root": "C4",
+   "type": "diminished_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Eb4",
+    "Gb4",
+    "Bbb4",
+    "C5"
+   ],
+   "root": "C5",
+   "type": "diminished_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Gb4",
+    "Bbb4",
+    "C5",
+    "Eb5"
+   ],
+   "root": "C5",
+   "type": "diminished_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Bbb4",
+    "C5",
+    "Eb5",
+    "Gb5"
+   ],
+   "root": "C5",
+   "type": "diminished_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "C4",
+    "Eb4",
+    "G4",
+    "B4"
+   ],
+   "root": "C4",
+   "type": "minor_major_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Eb4",
+    "G4",
+    "B4",
+    "C5"
+   ],
+   "root": "C5",
+   "type": "minor_major_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "G4",
+    "B4",
+    "C5",
+    "Eb5"
+   ],
+   "root": "C5",
+   "type": "minor_major_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "B4",
+    "C5",
+    "Eb5",
+    "G5"
+   ],
+   "root": "C5",
+   "type": "minor_major_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "C#4",
+    "E#4",
+    "G#4"
+   ],
+   "root": "C#4",
+   "type": "major",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "E#4",
+    "G#4",
+    "C#5"
+   ],
+   "root": "C#5",
+   "type": "major",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "G#4",
+    "C#5",
+    "E#5"
+   ],
+   "root": "C#5",
+   "type": "major",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "C#4",
+    "E4",
+    "G#4"
+   ],
+   "root": "C#4",
+   "type": "minor",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "E4",
+    "G#4",
+    "C#5"
+   ],
+   "root": "C#5",
+   "type": "minor",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "G#4",
+    "C#5",
+    "E5"
+   ],
+   "root": "C#5",
+   "type": "minor",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "C#4",
+    "E4",
+    "G4"
+   ],
+   "root": "C#4",
+   "type": "diminished",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "E4",
+    "G4",
+    "C#5"
+   ],
+   "root": "C#5",
+   "type": "diminished",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "G4",
+    "C#5",
+    "E5"
+   ],
+   "root": "C#5",
+   "type": "diminished",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "C#4",
+    "E#4",
+    "G##4"
+   ],
+   "root": "C#4",
+   "type": "augmented",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "E#4",
+    "G##4",
+    "C#5"
+   ],
+   "root": "C#5",
+   "type": "augmented",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "G##4",
+    "C#5",
+    "E#5"
+   ],
+   "root": "C#5",
+   "type": "augmented",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "C#4",
+    "E#4",
+    "G#4",
+    "B#4"
+   ],
+   "root": "C#4",
+   "type": "major_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "E#4",
+    "G#4",
+    "B#4",
+    "C#5"
+   ],
+   "root": "C#5",
+   "type": "major_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "G#4",
+    "B#4",
+    "C#5",
+    "E#5"
+   ],
+   "root": "C#5",
+   "type": "major_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "B#4",
+    "C#5",
+    "E#5",
+    "G#5"
+   ],
+   "root": "C#5",
+   "type": "major_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "C#4",
+    "E#4",
+    "G#4",
+    "B4"
+   ],
+   "root": "C#4",
+   "type": "dominant_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "E#4",
+    "G#4",
+    "B4",
+    "C#5"
+   ],
+   "root": "C#5",
+   "type": "dominant_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "G#4",
+    "B4",
+    "C#5",
+    "E#5"
+   ],
+   "root": "C#5",
+   "type": "dominant_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "B4",
+    "C#5",
+    "E#5",
+    "G#5"
+   ],
+   "root": "C#5",
+   "type": "dominant_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "C#4",
+    "E4",
+    "G#4",
+    "B4"
+   ],
+   "root": "C#4",
+   "type": "minor_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "E4",
+    "G#4",
+    "B4",
+    "C#5"
+   ],
+   "root": "C#5",
+   "type": "minor_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "G#4",
+    "B4",
+    "C#5",
+    "E5"
+   ],
+   "root": "C#5",
+   "type": "minor_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "B4",
+    "C#5",
+    "E5",
+    "G#5"
+   ],
+   "root": "C#5",
+   "type": "minor_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "C#4",
+    "E4",
+    "G4",
+    "B4"
+   ],
+   "root": "C#4",
+   "type": "half_diminished_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "E4",
+    "G4",
+    "B4",
+    "C#5"
+   ],
+   "root": "C#5",
+   "type": "half_diminished_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "G4",
+    "B4",
+    "C#5",
+    "E5"
+   ],
+   "root": "C#5",
+   "type": "half_diminished_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "B4",
+    "C#5",
+    "E5",
+    "G5"
+   ],
+   "root": "C#5",
+   "type": "half_diminished_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "C#4",
+    "E4",
+    "G4",
+    "Bb4"
+   ],
+   "root": "C#4",
+   "type": "diminished_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "E4",
+    "G4",
+    "Bb4",
+    "C#5"
+   ],
+   "root": "C#5",
+   "type": "diminished_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "G4",
+    "Bb4",
+    "C#5",
+    "E5"
+   ],
+   "root": "C#5",
+   "type": "diminished_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Bb4",
+    "C#5",
+    "E5",
+    "G5"
+   ],
+   "root": "C#5",
+   "type": "diminished_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "C#4",
+    "E4",
+    "G#4",
+    "B#4"
+   ],
+   "root": "C#4",
+   "type": "minor_major_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "E4",
+    "G#4",
+    "B#4",
+    "C#5"
+   ],
+   "root": "C#5",
+   "type": "minor_major_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "G#4",
+    "B#4",
+    "C#5",
+    "E5"
+   ],
+   "root": "C#5",
+   "type": "minor_major_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "B#4",
+    "C#5",
+    "E5",
+    "G#5"
+   ],
+   "root": "C#5",
+   "type": "minor_major_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "Db4",
+    "F4",
+    "Ab4"
+   ],
+   "root": "Db4",
+   "type": "major",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "F4",
+    "Ab4",
+    "Db5"
+   ],
+   "root": "Db5",
+   "type": "major",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Ab4",
+    "Db5",
+    "F5"
+   ],
+   "root": "Db5",
+   "type": "major",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Db4",
+    "Fb4",
+    "Ab4"
+   ],
+   "root": "Db4",
+   "type": "minor",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Fb4",
+    "Ab4",
+    "Db5"
+   ],
+   "root": "Db5",
+   "type": "minor",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Ab4",
+    "Db5",
+    "Fb5"
+   ],
+   "root": "Db5",
+   "type": "minor",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Db4",
+    "Fb4",
+    "Abb4"
+   ],
+   "root": "Db4",
+   "type": "diminished",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Fb4",
+    "Abb4",
+    "Db5"
+   ],
+   "root": "Db5",
+   "type": "diminished",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Abb4",
+    "Db5",
+    "Fb5"
+   ],
+   "root": "Db5",
+   "type": "diminished",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Db4",
+    "F4",
+    "A4"
+   ],
+   "root": "Db4",
+   "type": "augmented",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "F4",
+    "A4",
+    "Db5"
+   ],
+   "root": "Db5",
+   "type": "augmented",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "A4",
+    "Db5",
+    "F5"
+   ],
+   "root": "Db5",
+   "type": "augmented",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Db4",
+    "F4",
+    "Ab4",
+    "C5"
+   ],
+   "root": "Db4",
+   "type": "major_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "F4",
+    "Ab4",
+    "C5",
+    "Db5"
+   ],
+   "root": "Db5",
+   "type": "major_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Ab4",
+    "C5",
+    "Db5",
+    "F5"
+   ],
+   "root": "Db5",
+   "type": "major_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "C5",
+    "Db5",
+    "F5",
+    "Ab5"
+   ],
+   "root": "Db5",
+   "type": "major_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "Db4",
+    "F4",
+    "Ab4",
+    "Cb5"
+   ],
+   "root": "Db4",
+   "type": "dominant_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "F4",
+    "Ab4",
+    "Cb5",
+    "Db5"
+   ],
+   "root": "Db5",
+   "type": "dominant_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Ab4",
+    "Cb5",
+    "Db5",
+    "F5"
+   ],
+   "root": "Db5",
+   "type": "dominant_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Cb5",
+    "Db5",
+    "F5",
+    "Ab5"
+   ],
+   "root": "Db5",
+   "type": "dominant_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "Db4",
+    "Fb4",
+    "Ab4",
+    "Cb5"
+   ],
+   "root": "Db4",
+   "type": "minor_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Fb4",
+    "Ab4",
+    "Cb5",
+    "Db5"
+   ],
+   "root": "Db5",
+   "type": "minor_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Ab4",
+    "Cb5",
+    "Db5",
+    "Fb5"
+   ],
+   "root": "Db5",
+   "type": "minor_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Cb5",
+    "Db5",
+    "Fb5",
+    "Ab5"
+   ],
+   "root": "Db5",
+   "type": "minor_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "Db4",
+    "Fb4",
+    "Abb4",
+    "Cb5"
+   ],
+   "root": "Db4",
+   "type": "half_diminished_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Fb4",
+    "Abb4",
+    "Cb5",
+    "Db5"
+   ],
+   "root": "Db5",
+   "type": "half_diminished_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Abb4",
+    "Cb5",
+    "Db5",
+    "Fb5"
+   ],
+   "root": "Db5",
+   "type": "half_diminished_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Cb5",
+    "Db5",
+    "Fb5",
+    "Abb5"
+   ],
+   "root": "Db5",
+   "type": "half_diminished_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "Db4",
+    "Fb4",
+    "Abb4",
+    "Cbb5"
+   ],
+   "root": "Db4",
+   "type": "diminished_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Fb4",
+    "Abb4",
+    "Cbb5",
+    "Db5"
+   ],
+   "root": "Db5",
+   "type": "diminished_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Abb4",
+    "Cbb5",
+    "Db5",
+    "Fb5"
+   ],
+   "root": "Db5",
+   "type": "diminished_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Cbb5",
+    "Db5",
+    "Fb5",
+    "Abb5"
+   ],
+   "root": "Db5",
+   "type": "diminished_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "Db4",
+    "Fb4",
+    "Ab4",
+    "C5"
+   ],
+   "root": "Db4",
+   "type": "minor_major_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Fb4",
+    "Ab4",
+    "C5",
+    "Db5"
+   ],
+   "root": "Db5",
+   "type": "minor_major_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Ab4",
+    "C5",
+    "Db5",
+    "Fb5"
+   ],
+   "root": "Db5",
+   "type": "minor_major_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "C5",
+    "Db5",
+    "Fb5",
+    "Ab5"
+   ],
+   "root": "Db5",
+   "type": "minor_major_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "D4",
+    "F#4",
+    "A4"
+   ],
+   "root": "D4",
+   "type": "major",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "F#4",
+    "A4",
+    "D5"
+   ],
+   "root": "D5",
+   "type": "major",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "A4",
+    "D5",
+    "F#5"
+   ],
+   "root": "D5",
+   "type": "major",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "D4",
+    "F4",
+    "A4"
+   ],
+   "root": "D4",
+   "type": "minor",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "F4",
+    "A4",
+    "D5"
+   ],
+   "root": "D5",
+   "type": "minor",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "A4",
+    "D5",
+    "F5"
+   ],
+   "root": "D5",
+   "type": "minor",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "D4",
+    "F4",
+    "Ab4"
+   ],
+   "root": "D4",
+   "type": "diminished",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "F4",
+    "Ab4",
+    "D5"
+   ],
+   "root": "D5",
+   "type": "diminished",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Ab4",
+    "D5",
+    "F5"
+   ],
+   "root": "D5",
+   "type": "diminished",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "D4",
+    "F#4",
+    "A#4"
+   ],
+   "root": "D4",
+   "type": "augmented",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "F#4",
+    "A#4",
+    "D5"
+   ],
+   "root": "D5",
+   "type": "augmented",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "A#4",
+    "D5",
+    "F#5"
+   ],
+   "root": "D5",
+   "type": "augmented",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "D4",
+    "F#4",
+    "A4",
+    "C#5"
+   ],
+   "root": "D4",
+   "type": "major_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "F#4",
+    "A4",
+    "C#5",
+    "D5"
+   ],
+   "root": "D5",
+   "type": "major_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "A4",
+    "C#5",
+    "D5",
+    "F#5"
+   ],
+   "root": "D5",
+   "type": "major_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "C#5",
+    "D5",
+    "F#5",
+    "A5"
+   ],
+   "root": "D5",
+   "type": "major_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "D4",
+    "F#4",
+    "A4",
+    "C5"
+   ],
+   "root": "D4",
+   "type": "dominant_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "F#4",
+    "A4",
+    "C5",
+    "D5"
+   ],
+   "root": "D5",
+   "type": "dominant_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "A4",
+    "C5",
+    "D5",
+    "F#5"
+   ],
+   "root": "D5",
+   "type": "dominant_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "C5",
+    "D5",
+    "F#5",
+    "A5"
+   ],
+   "root": "D5",
+   "type": "dominant_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "D4",
+    "F4",
+    "A4",
+    "C5"
+   ],
+   "root": "D4",
+   "type": "minor_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "F4",
+    "A4",
+    "C5",
+    "D5"
+   ],
+   "root": "D5",
+   "type": "minor_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "A4",
+    "C5",
+    "D5",
+    "F5"
+   ],
+   "root": "D5",
+   "type": "minor_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "C5",
+    "D5",
+    "F5",
+    "A5"
+   ],
+   "root": "D5",
+   "type": "minor_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "D4",
+    "F4",
+    "Ab4",
+    "C5"
+   ],
+   "root": "D4",
+   "type": "half_diminished_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "F4",
+    "Ab4",
+    "C5",
+    "D5"
+   ],
+   "root": "D5",
+   "type": "half_diminished_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Ab4",
+    "C5",
+    "D5",
+    "F5"
+   ],
+   "root": "D5",
+   "type": "half_diminished_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "C5",
+    "D5",
+    "F5",
+    "Ab5"
+   ],
+   "root": "D5",
+   "type": "half_diminished_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "D4",
+    "F4",
+    "Ab4",
+    "Cb5"
+   ],
+   "root": "D4",
+   "type": "diminished_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "F4",
+    "Ab4",
+    "Cb5",
+    "D5"
+   ],
+   "root": "D5",
+   "type": "diminished_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Ab4",
+    "Cb5",
+    "D5",
+    "F5"
+   ],
+   "root": "D5",
+   "type": "diminished_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Cb5",
+    "D5",
+    "F5",
+    "Ab5"
+   ],
+   "root": "D5",
+   "type": "diminished_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "D4",
+    "F4",
+    "A4",
+    "C#5"
+   ],
+   "root": "D4",
+   "type": "minor_major_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "F4",
+    "A4",
+    "C#5",
+    "D5"
+   ],
+   "root": "D5",
+   "type": "minor_major_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "A4",
+    "C#5",
+    "D5",
+    "F5"
+   ],
+   "root": "D5",
+   "type": "minor_major_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "C#5",
+    "D5",
+    "F5",
+    "A5"
+   ],
+   "root": "D5",
+   "type": "minor_major_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "D#4",
+    "F##4",
+    "A#4"
+   ],
+   "root": "D#4",
+   "type": "major",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "F##4",
+    "A#4",
+    "D#5"
+   ],
+   "root": "D#5",
+   "type": "major",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "A#4",
+    "D#5",
+    "F##5"
+   ],
+   "root": "D#5",
+   "type": "major",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "D#4",
+    "F#4",
+    "A#4"
+   ],
+   "root": "D#4",
+   "type": "minor",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "F#4",
+    "A#4",
+    "D#5"
+   ],
+   "root": "D#5",
+   "type": "minor",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "A#4",
+    "D#5",
+    "F#5"
+   ],
+   "root": "D#5",
+   "type": "minor",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "D#4",
+    "F#4",
+    "A4"
+   ],
+   "root": "D#4",
+   "type": "diminished",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "F#4",
+    "A4",
+    "D#5"
+   ],
+   "root": "D#5",
+   "type": "diminished",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "A4",
+    "D#5",
+    "F#5"
+   ],
+   "root": "D#5",
+   "type": "diminished",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "D#4",
+    "F##4",
+    "A##4"
+   ],
+   "root": "D#4",
+   "type": "augmented",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "F##4",
+    "A##4",
+    "D#5"
+   ],
+   "root": "D#5",
+   "type": "augmented",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "A##4",
+    "D#5",
+    "F##5"
+   ],
+   "root": "D#5",
+   "type": "augmented",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "D#4",
+    "F##4",
+    "A#4",
+    "C##5"
+   ],
+   "root": "D#4",
+   "type": "major_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "F##4",
+    "A#4",
+    "C##5",
+    "D#5"
+   ],
+   "root": "D#5",
+   "type": "major_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "A#4",
+    "C##5",
+    "D#5",
+    "F##5"
+   ],
+   "root": "D#5",
+   "type": "major_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "C##5",
+    "D#5",
+    "F##5",
+    "A#5"
+   ],
+   "root": "D#5",
+   "type": "major_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "D#4",
+    "F##4",
+    "A#4",
+    "C#5"
+   ],
+   "root": "D#4",
+   "type": "dominant_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "F##4",
+    "A#4",
+    "C#5",
+    "D#5"
+   ],
+   "root": "D#5",
+   "type": "dominant_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "A#4",
+    "C#5",
+    "D#5",
+    "F##5"
+   ],
+   "root": "D#5",
+   "type": "dominant_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "C#5",
+    "D#5",
+    "F##5",
+    "A#5"
+   ],
+   "root": "D#5",
+   "type": "dominant_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "D#4",
+    "F#4",
+    "A#4",
+    "C#5"
+   ],
+   "root": "D#4",
+   "type": "minor_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "F#4",
+    "A#4",
+    "C#5",
+    "D#5"
+   ],
+   "root": "D#5",
+   "type": "minor_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "A#4",
+    "C#5",
+    "D#5",
+    "F#5"
+   ],
+   "root": "D#5",
+   "type": "minor_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "C#5",
+    "D#5",
+    "F#5",
+    "A#5"
+   ],
+   "root": "D#5",
+   "type": "minor_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "D#4",
+    "F#4",
+    "A4",
+    "C#5"
+   ],
+   "root": "D#4",
+   "type": "half_diminished_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "F#4",
+    "A4",
+    "C#5",
+    "D#5"
+   ],
+   "root": "D#5",
+   "type": "half_diminished_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "A4",
+    "C#5",
+    "D#5",
+    "F#5"
+   ],
+   "root": "D#5",
+   "type": "half_diminished_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "C#5",
+    "D#5",
+    "F#5",
+    "A5"
+   ],
+   "root": "D#5",
+   "type": "half_diminished_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "D#4",
+    "F#4",
+    "A4",
+    "C5"
+   ],
+   "root": "D#4",
+   "type": "diminished_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "F#4",
+    "A4",
+    "C5",
+    "D#5"
+   ],
+   "root": "D#5",
+   "type": "diminished_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "A4",
+    "C5",
+    "D#5",
+    "F#5"
+   ],
+   "root": "D#5",
+   "type": "diminished_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "C5",
+    "D#5",
+    "F#5",
+    "A5"
+   ],
+   "root": "D#5",
+   "type": "diminished_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "D#4",
+    "F#4",
+    "A#4",
+    "C##5"
+   ],
+   "root": "D#4",
+   "type": "minor_major_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "F#4",
+    "A#4",
+    "C##5",
+    "D#5"
+   ],
+   "root": "D#5",
+   "type": "minor_major_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "A#4",
+    "C##5",
+    "D#5",
+    "F#5"
+   ],
+   "root": "D#5",
+   "type": "minor_major_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "C##5",
+    "D#5",
+    "F#5",
+    "A#5"
+   ],
+   "root": "D#5",
+   "type": "minor_major_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "Eb4",
+    "G4",
+    "Bb4"
+   ],
+   "root": "Eb4",
+   "type": "major",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "G4",
+    "Bb4",
+    "Eb5"
+   ],
+   "root": "Eb5",
+   "type": "major",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Bb4",
+    "Eb5",
+    "G5"
+   ],
+   "root": "Eb5",
+   "type": "major",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Eb4",
+    "Gb4",
+    "Bb4"
+   ],
+   "root": "Eb4",
+   "type": "minor",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Gb4",
+    "Bb4",
+    "Eb5"
+   ],
+   "root": "Eb5",
+   "type": "minor",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Bb4",
+    "Eb5",
+    "Gb5"
+   ],
+   "root": "Eb5",
+   "type": "minor",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Eb4",
+    "Gb4",
+    "Bbb4"
+   ],
+   "root": "Eb4",
+   "type": "diminished",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Gb4",
+    "Bbb4",
+    "Eb5"
+   ],
+   "root": "Eb5",
+   "type": "diminished",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Bbb4",
+    "Eb5",
+    "Gb5"
+   ],
+   "root": "Eb5",
+   "type": "diminished",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Eb4",
+    "G4",
+    "B4"
+   ],
+   "root": "Eb4",
+   "type": "augmented",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "G4",
+    "B4",
+    "Eb5"
+   ],
+   "root": "Eb5",
+   "type": "augmented",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "B4",
+    "Eb5",
+    "G5"
+   ],
+   "root": "Eb5",
+   "type": "augmented",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Eb4",
+    "G4",
+    "Bb4",
+    "D5"
+   ],
+   "root": "Eb4",
+   "type": "major_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "G4",
+    "Bb4",
+    "D5",
+    "Eb5"
+   ],
+   "root": "Eb5",
+   "type": "major_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Bb4",
+    "D5",
+    "Eb5",
+    "G5"
+   ],
+   "root": "Eb5",
+   "type": "major_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "D5",
+    "Eb5",
+    "G5",
+    "Bb5"
+   ],
+   "root": "Eb5",
+   "type": "major_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "Eb4",
+    "G4",
+    "Bb4",
+    "Db5"
+   ],
+   "root": "Eb4",
+   "type": "dominant_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "G4",
+    "Bb4",
+    "Db5",
+    "Eb5"
+   ],
+   "root": "Eb5",
+   "type": "dominant_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Bb4",
+    "Db5",
+    "Eb5",
+    "G5"
+   ],
+   "root": "Eb5",
+   "type": "dominant_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Db5",
+    "Eb5",
+    "G5",
+    "Bb5"
+   ],
+   "root": "Eb5",
+   "type": "dominant_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "Eb4",
+    "Gb4",
+    "Bb4",
+    "Db5"
+   ],
+   "root": "Eb4",
+   "type": "minor_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Gb4",
+    "Bb4",
+    "Db5",
+    "Eb5"
+   ],
+   "root": "Eb5",
+   "type": "minor_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Bb4",
+    "Db5",
+    "Eb5",
+    "Gb5"
+   ],
+   "root": "Eb5",
+   "type": "minor_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Db5",
+    "Eb5",
+    "Gb5",
+    "Bb5"
+   ],
+   "root": "Eb5",
+   "type": "minor_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "Eb4",
+    "Gb4",
+    "Bbb4",
+    "Db5"
+   ],
+   "root": "Eb4",
+   "type": "half_diminished_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Gb4",
+    "Bbb4",
+    "Db5",
+    "Eb5"
+   ],
+   "root": "Eb5",
+   "type": "half_diminished_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Bbb4",
+    "Db5",
+    "Eb5",
+    "Gb5"
+   ],
+   "root": "Eb5",
+   "type": "half_diminished_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Db5",
+    "Eb5",
+    "Gb5",
+    "Bbb5"
+   ],
+   "root": "Eb5",
+   "type": "half_diminished_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "Eb4",
+    "Gb4",
+    "Bbb4",
+    "Dbb5"
+   ],
+   "root": "Eb4",
+   "type": "diminished_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Gb4",
+    "Bbb4",
+    "Dbb5",
+    "Eb5"
+   ],
+   "root": "Eb5",
+   "type": "diminished_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Bbb4",
+    "Dbb5",
+    "Eb5",
+    "Gb5"
+   ],
+   "root": "Eb5",
+   "type": "diminished_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Dbb5",
+    "Eb5",
+    "Gb5",
+    "Bbb5"
+   ],
+   "root": "Eb5",
+   "type": "diminished_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "Eb4",
+    "Gb4",
+    "Bb4",
+    "D5"
+   ],
+   "root": "Eb4",
+   "type": "minor_major_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Gb4",
+    "Bb4",
+    "D5",
+    "Eb5"
+   ],
+   "root": "Eb5",
+   "type": "minor_major_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Bb4",
+    "D5",
+    "Eb5",
+    "Gb5"
+   ],
+   "root": "Eb5",
+   "type": "minor_major_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "D5",
+    "Eb5",
+    "Gb5",
+    "Bb5"
+   ],
+   "root": "Eb5",
+   "type": "minor_major_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "E4",
+    "G#4",
+    "B4"
+   ],
+   "root": "E4",
+   "type": "major",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "G#4",
+    "B4",
+    "E5"
+   ],
+   "root": "E5",
+   "type": "major",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "B4",
+    "E5",
+    "G#5"
+   ],
+   "root": "E5",
+   "type": "major",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "E4",
+    "G4",
+    "B4"
+   ],
+   "root": "E4",
+   "type": "minor",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "G4",
+    "B4",
+    "E5"
+   ],
+   "root": "E5",
+   "type": "minor",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "B4",
+    "E5",
+    "G5"
+   ],
+   "root": "E5",
+   "type": "minor",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "E4",
+    "G4",
+    "Bb4"
+   ],
+   "root": "E4",
+   "type": "diminished",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "G4",
+    "Bb4",
+    "E5"
+   ],
+   "root": "E5",
+   "type": "diminished",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Bb4",
+    "E5",
+    "G5"
+   ],
+   "root": "E5",
+   "type": "diminished",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "E4",
+    "G#4",
+    "B#4"
+   ],
+   "root": "E4",
+   "type": "augmented",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "G#4",
+    "B#4",
+    "E5"
+   ],
+   "root": "E5",
+   "type": "augmented",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "B#4",
+    "E5",
+    "G#5"
+   ],
+   "root": "E5",
+   "type": "augmented",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "E4",
+    "G#4",
+    "B4",
+    "D#5"
+   ],
+   "root": "E4",
+   "type": "major_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "G#4",
+    "B4",
+    "D#5",
+    "E5"
+   ],
+   "root": "E5",
+   "type": "major_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "B4",
+    "D#5",
+    "E5",
+    "G#5"
+   ],
+   "root": "E5",
+   "type": "major_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "D#5",
+    "E5",
+    "G#5",
+    "B5"
+   ],
+   "root": "E5",
+   "type": "major_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "E4",
+    "G#4",
+    "B4",
+    "D5"
+   ],
+   "root": "E4",
+   "type": "dominant_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "G#4",
+    "B4",
+    "D5",
+    "E5"
+   ],
+   "root": "E5",
+   "type": "dominant_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "B4",
+    "D5",
+    "E5",
+    "G#5"
+   ],
+   "root": "E5",
+   "type": "dominant_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "D5",
+    "E5",
+    "G#5",
+    "B5"
+   ],
+   "root": "E5",
+   "type": "dominant_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "E4",
+    "G4",
+    "B4",
+    "D5"
+   ],
+   "root": "E4",
+   "type": "minor_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "G4",
+    "B4",
+    "D5",
+    "E5"
+   ],
+   "root": "E5",
+   "type": "minor_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "B4",
+    "D5",
+    "E5",
+    "G5"
+   ],
+   "root": "E5",
+   "type": "minor_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "D5",
+    "E5",
+    "G5",
+    "B5"
+   ],
+   "root": "E5",
+   "type": "minor_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "E4",
+    "G4",
+    "Bb4",
+    "D5"
+   ],
+   "root": "E4",
+   "type": "half_diminished_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "G4",
+    "Bb4",
+    "D5",
+    "E5"
+   ],
+   "root": "E5",
+   "type": "half_diminished_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Bb4",
+    "D5",
+    "E5",
+    "G5"
+   ],
+   "root": "E5",
+   "type": "half_diminished_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "D5",
+    "E5",
+    "G5",
+    "Bb5"
+   ],
+   "root": "E5",
+   "type": "half_diminished_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "E4",
+    "G4",
+    "Bb4",
+    "Db5"
+   ],
+   "root": "E4",
+   "type": "diminished_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "G4",
+    "Bb4",
+    "Db5",
+    "E5"
+   ],
+   "root": "E5",
+   "type": "diminished_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Bb4",
+    "Db5",
+    "E5",
+    "G5"
+   ],
+   "root": "E5",
+   "type": "diminished_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Db5",
+    "E5",
+    "G5",
+    "Bb5"
+   ],
+   "root": "E5",
+   "type": "diminished_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "E4",
+    "G4",
+    "B4",
+    "D#5"
+   ],
+   "root": "E4",
+   "type": "minor_major_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "G4",
+    "B4",
+    "D#5",
+    "E5"
+   ],
+   "root": "E5",
+   "type": "minor_major_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "B4",
+    "D#5",
+    "E5",
+    "G5"
+   ],
+   "root": "E5",
+   "type": "minor_major_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "D#5",
+    "E5",
+    "G5",
+    "B5"
+   ],
+   "root": "E5",
+   "type": "minor_major_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "E#4",
+    "G##4",
+    "B#4"
+   ],
+   "root": "E#4",
+   "type": "major",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "G##4",
+    "B#4",
+    "E#5"
+   ],
+   "root": "E#5",
+   "type": "major",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "B#4",
+    "E#5",
+    "G##5"
+   ],
+   "root": "E#5",
+   "type": "major",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "E#4",
+    "G#4",
+    "B#4"
+   ],
+   "root": "E#4",
+   "type": "minor",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "G#4",
+    "B#4",
+    "E#5"
+   ],
+   "root": "E#5",
+   "type": "minor",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "B#4",
+    "E#5",
+    "G#5"
+   ],
+   "root": "E#5",
+   "type": "minor",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "E#4",
+    "G#4",
+    "B4"
+   ],
+   "root": "E#4",
+   "type": "diminished",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "G#4",
+    "B4",
+    "E#5"
+   ],
+   "root": "E#5",
+   "type": "diminished",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "B4",
+    "E#5",
+    "G#5"
+   ],
+   "root": "E#5",
+   "type": "diminished",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "E#4",
+    "G##4",
+    "B##4"
+   ],
+   "root": "E#4",
+   "type": "augmented",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "G##4",
+    "B##4",
+    "E#5"
+   ],
+   "root": "E#5",
+   "type": "augmented",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "B##4",
+    "E#5",
+    "G##5"
+   ],
+   "root": "E#5",
+   "type": "augmented",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "E#4",
+    "G##4",
+    "B#4",
+    "D##5"
+   ],
+   "root": "E#4",
+   "type": "major_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "G##4",
+    "B#4",
+    "D##5",
+    "E#5"
+   ],
+   "root": "E#5",
+   "type": "major_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "B#4",
+    "D##5",
+    "E#5",
+    "G##5"
+   ],
+   "root": "E#5",
+   "type": "major_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "D##5",
+    "E#5",
+    "G##5",
+    "B#5"
+   ],
+   "root": "E#5",
+   "type": "major_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "E#4",
+    "G##4",
+    "B#4",
+    "D#5"
+   ],
+   "root": "E#4",
+   "type": "dominant_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "G##4",
+    "B#4",
+    "D#5",
+    "E#5"
+   ],
+   "root": "E#5",
+   "type": "dominant_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "B#4",
+    "D#5",
+    "E#5",
+    "G##5"
+   ],
+   "root": "E#5",
+   "type": "dominant_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "D#5",
+    "E#5",
+    "G##5",
+    "B#5"
+   ],
+   "root": "E#5",
+   "type": "dominant_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "E#4",
+    "G#4",
+    "B#4",
+    "D#5"
+   ],
+   "root": "E#4",
+   "type": "minor_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "G#4",
+    "B#4",
+    "D#5",
+    "E#5"
+   ],
+   "root": "E#5",
+   "type": "minor_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "B#4",
+    "D#5",
+    "E#5",
+    "G#5"
+   ],
+   "root": "E#5",
+   "type": "minor_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "D#5",
+    "E#5",
+    "G#5",
+    "B#5"
+   ],
+   "root": "E#5",
+   "type": "minor_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "E#4",
+    "G#4",
+    "B4",
+    "D#5"
+   ],
+   "root": "E#4",
+   "type": "half_diminished_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "G#4",
+    "B4",
+    "D#5",
+    "E#5"
+   ],
+   "root": "E#5",
+   "type": "half_diminished_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "B4",
+    "D#5",
+    "E#5",
+    "G#5"
+   ],
+   "root": "E#5",
+   "type": "half_diminished_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "D#5",
+    "E#5",
+    "G#5",
+    "B5"
+   ],
+   "root": "E#5",
+   "type": "half_diminished_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "E#4",
+    "G#4",
+    "B4",
+    "D5"
+   ],
+   "root": "E#4",
+   "type": "diminished_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "G#4",
+    "B4",
+    "D5",
+    "E#5"
+   ],
+   "root": "E#5",
+   "type": "diminished_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "B4",
+    "D5",
+    "E#5",
+    "G#5"
+   ],
+   "root": "E#5",
+   "type": "diminished_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "D5",
+    "E#5",
+    "G#5",
+    "B5"
+   ],
+   "root": "E#5",
+   "type": "diminished_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "E#4",
+    "G#4",
+    "B#4",
+    "D##5"
+   ],
+   "root": "E#4",
+   "type": "minor_major_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "G#4",
+    "B#4",
+    "D##5",
+    "E#5"
+   ],
+   "root": "E#5",
+   "type": "minor_major_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "B#4",
+    "D##5",
+    "E#5",
+    "G#5"
+   ],
+   "root": "E#5",
+   "type": "minor_major_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "D##5",
+    "E#5",
+    "G#5",
+    "B#5"
+   ],
+   "root": "E#5",
+   "type": "minor_major_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "Fb4",
+    "Ab4",
+    "Cb5"
+   ],
+   "root": "Fb4",
+   "type": "major",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Ab4",
+    "Cb5",
+    "Fb5"
+   ],
+   "root": "Fb5",
+   "type": "major",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Cb5",
+    "Fb5",
+    "Ab5"
+   ],
+   "root": "Fb5",
+   "type": "major",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Fb4",
+    "Abb4",
+    "Cb5"
+   ],
+   "root": "Fb4",
+   "type": "minor",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Abb4",
+    "Cb5",
+    "Fb5"
+   ],
+   "root": "Fb5",
+   "type": "minor",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Cb5",
+    "Fb5",
+    "Abb5"
+   ],
+   "root": "Fb5",
+   "type": "minor",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Fb4",
+    "Abb4",
+    "Cbb5"
+   ],
+   "root": "Fb4",
+   "type": "diminished",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Abb4",
+    "Cbb5",
+    "Fb5"
+   ],
+   "root": "Fb5",
+   "type": "diminished",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Cbb5",
+    "Fb5",
+    "Abb5"
+   ],
+   "root": "Fb5",
+   "type": "diminished",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Fb4",
+    "Ab4",
+    "C5"
+   ],
+   "root": "Fb4",
+   "type": "augmented",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Ab4",
+    "C5",
+    "Fb5"
+   ],
+   "root": "Fb5",
+   "type": "augmented",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "C5",
+    "Fb5",
+    "Ab5"
+   ],
+   "root": "Fb5",
+   "type": "augmented",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Fb4",
+    "Ab4",
+    "Cb5",
+    "Eb5"
+   ],
+   "root": "Fb4",
+   "type": "major_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Ab4",
+    "Cb5",
+    "Eb5",
+    "Fb5"
+   ],
+   "root": "Fb5",
+   "type": "major_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Cb5",
+    "Eb5",
+    "Fb5",
+    "Ab5"
+   ],
+   "root": "Fb5",
+   "type": "major_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Eb5",
+    "Fb5",
+    "Ab5",
+    "Cb6"
+   ],
+   "root": "Fb5",
+   "type": "major_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "Fb4",
+    "Ab4",
+    "Cb5",
+    "Ebb5"
+   ],
+   "root": "Fb4",
+   "type": "dominant_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Ab4",
+    "Cb5",
+    "Ebb5",
+    "Fb5"
+   ],
+   "root": "Fb5",
+   "type": "dominant_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Cb5",
+    "Ebb5",
+    "Fb5",
+    "Ab5"
+   ],
+   "root": "Fb5",
+   "type": "dominant_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Ebb5",
+    "Fb5",
+    "Ab5",
+    "Cb6"
+   ],
+   "root": "Fb5",
+   "type": "dominant_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "Fb4",
+    "Abb4",
+    "Cb5",
+    "Ebb5"
+   ],
+   "root": "Fb4",
+   "type": "minor_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Abb4",
+    "Cb5",
+    "Ebb5",
+    "Fb5"
+   ],
+   "root": "Fb5",
+   "type": "minor_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Cb5",
+    "Ebb5",
+    "Fb5",
+    "Abb5"
+   ],
+   "root": "Fb5",
+   "type": "minor_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Ebb5",
+    "Fb5",
+    "Abb5",
+    "Cb6"
+   ],
+   "root": "Fb5",
+   "type": "minor_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "Fb4",
+    "Abb4",
+    "Cbb5",
+    "Ebb5"
+   ],
+   "root": "Fb4",
+   "type": "half_diminished_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Abb4",
+    "Cbb5",
+    "Ebb5",
+    "Fb5"
+   ],
+   "root": "Fb5",
+   "type": "half_diminished_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Cbb5",
+    "Ebb5",
+    "Fb5",
+    "Abb5"
+   ],
+   "root": "Fb5",
+   "type": "half_diminished_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Ebb5",
+    "Fb5",
+    "Abb5",
+    "Cbb6"
+   ],
+   "root": "Fb5",
+   "type": "half_diminished_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "Fb4",
+    "Abb4",
+    "Cb5",
+    "Eb5"
+   ],
+   "root": "Fb4",
+   "type": "minor_major_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Abb4",
+    "Cb5",
+    "Eb5",
+    "Fb5"
+   ],
+   "root": "Fb5",
+   "type": "minor_major_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Cb5",
+    "Eb5",
+    "Fb5",
+    "Abb5"
+   ],
+   "root": "Fb5",
+   "type": "minor_major_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Eb5",
+    "Fb5",
+    "Abb5",
+    "Cb6"
+   ],
+   "root": "Fb5",
+   "type": "minor_major_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "F4",
+    "A4",
+    "C5"
+   ],
+   "root": "F4",
+   "type": "major",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "A4",
+    "C5",
+    "F5"
+   ],
+   "root": "F5",
+   "type": "major",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "C5",
+    "F5",
+    "A5"
+   ],
+   "root": "F5",
+   "type": "major",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "F4",
+    "Ab4",
+    "C5"
+   ],
+   "root": "F4",
+   "type": "minor",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Ab4",
+    "C5",
+    "F5"
+   ],
+   "root": "F5",
+   "type": "minor",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "C5",
+    "F5",
+    "Ab5"
+   ],
+   "root": "F5",
+   "type": "minor",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "F4",
+    "Ab4",
+    "Cb5"
+   ],
+   "root": "F4",
+   "type": "diminished",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Ab4",
+    "Cb5",
+    "F5"
+   ],
+   "root": "F5",
+   "type": "diminished",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Cb5",
+    "F5",
+    "Ab5"
+   ],
+   "root": "F5",
+   "type": "diminished",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "F4",
+    "A4",
+    "C#5"
+   ],
+   "root": "F4",
+   "type": "augmented",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "A4",
+    "C#5",
+    "F5"
+   ],
+   "root": "F5",
+   "type": "augmented",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "C#5",
+    "F5",
+    "A5"
+   ],
+   "root": "F5",
+   "type": "augmented",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "F4",
+    "A4",
+    "C5",
+    "E5"
+   ],
+   "root": "F4",
+   "type": "major_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "A4",
+    "C5",
+    "E5",
+    "F5"
+   ],
+   "root": "F5",
+   "type": "major_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "C5",
+    "E5",
+    "F5",
+    "A5"
+   ],
+   "root": "F5",
+   "type": "major_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "E5",
+    "F5",
+    "A5",
+    "C6"
+   ],
+   "root": "F5",
+   "type": "major_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "F4",
+    "A4",
+    "C5",
+    "Eb5"
+   ],
+   "root": "F4",
+   "type": "dominant_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "A4",
+    "C5",
+    "Eb5",
+    "F5"
+   ],
+   "root": "F5",
+   "type": "dominant_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "C5",
+    "Eb5",
+    "F5",
+    "A5"
+   ],
+   "root": "F5",
+   "type": "dominant_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Eb5",
+    "F5",
+    "A5",
+    "C6"
+   ],
+   "root": "F5",
+   "type": "dominant_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "F4",
+    "Ab4",
+    "C5",
+    "Eb5"
+   ],
+   "root": "F4",
+   "type": "minor_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Ab4",
+    "C5",
+    "Eb5",
+    "F5"
+   ],
+   "root": "F5",
+   "type": "minor_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "C5",
+    "Eb5",
+    "F5",
+    "Ab5"
+   ],
+   "root": "F5",
+   "type": "minor_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Eb5",
+    "F5",
+    "Ab5",
+    "C6"
+   ],
+   "root": "F5",
+   "type": "minor_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "F4",
+    "Ab4",
+    "Cb5",
+    "Eb5"
+   ],
+   "root": "F4",
+   "type": "half_diminished_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Ab4",
+    "Cb5",
+    "Eb5",
+    "F5"
+   ],
+   "root": "F5",
+   "type": "half_diminished_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Cb5",
+    "Eb5",
+    "F5",
+    "Ab5"
+   ],
+   "root": "F5",
+   "type": "half_diminished_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Eb5",
+    "F5",
+    "Ab5",
+    "Cb6"
+   ],
+   "root": "F5",
+   "type": "half_diminished_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "F4",
+    "Ab4",
+    "Cb5",
+    "Ebb5"
+   ],
+   "root": "F4",
+   "type": "diminished_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Ab4",
+    "Cb5",
+    "Ebb5",
+    "F5"
+   ],
+   "root": "F5",
+   "type": "diminished_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Cb5",
+    "Ebb5",
+    "F5",
+    "Ab5"
+   ],
+   "root": "F5",
+   "type": "diminished_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Ebb5",
+    "F5",
+    "Ab5",
+    "Cb6"
+   ],
+   "root": "F5",
+   "type": "diminished_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "F4",
+    "Ab4",
+    "C5",
+    "E5"
+   ],
+   "root": "F4",
+   "type": "minor_major_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Ab4",
+    "C5",
+    "E5",
+    "F5"
+   ],
+   "root": "F5",
+   "type": "minor_major_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "C5",
+    "E5",
+    "F5",
+    "Ab5"
+   ],
+   "root": "F5",
+   "type": "minor_major_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "E5",
+    "F5",
+    "Ab5",
+    "C6"
+   ],
+   "root": "F5",
+   "type": "minor_major_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "F#4",
+    "A#4",
+    "C#5"
+   ],
+   "root": "F#4",
+   "type": "major",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "A#4",
+    "C#5",
+    "F#5"
+   ],
+   "root": "F#5",
+   "type": "major",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "C#5",
+    "F#5",
+    "A#5"
+   ],
+   "root": "F#5",
+   "type": "major",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "F#4",
+    "A4",
+    "C#5"
+   ],
+   "root": "F#4",
+   "type": "minor",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "A4",
+    "C#5",
+    "F#5"
+   ],
+   "root": "F#5",
+   "type": "minor",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "C#5",
+    "F#5",
+    "A5"
+   ],
+   "root": "F#5",
+   "type": "minor",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "F#4",
+    "A4",
+    "C5"
+   ],
+   "root": "F#4",
+   "type": "diminished",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "A4",
+    "C5",
+    "F#5"
+   ],
+   "root": "F#5",
+   "type": "diminished",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "C5",
+    "F#5",
+    "A5"
+   ],
+   "root": "F#5",
+   "type": "diminished",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "F#4",
+    "A#4",
+    "C##5"
+   ],
+   "root": "F#4",
+   "type": "augmented",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "A#4",
+    "C##5",
+    "F#5"
+   ],
+   "root": "F#5",
+   "type": "augmented",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "C##5",
+    "F#5",
+    "A#5"
+   ],
+   "root": "F#5",
+   "type": "augmented",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "F#4",
+    "A#4",
+    "C#5",
+    "E#5"
+   ],
+   "root": "F#4",
+   "type": "major_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "A#4",
+    "C#5",
+    "E#5",
+    "F#5"
+   ],
+   "root": "F#5",
+   "type": "major_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "C#5",
+    "E#5",
+    "F#5",
+    "A#5"
+   ],
+   "root": "F#5",
+   "type": "major_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "E#5",
+    "F#5",
+    "A#5",
+    "C#6"
+   ],
+   "root": "F#5",
+   "type": "major_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "F#4",
+    "A#4",
+    "C#5",
+    "E5"
+   ],
+   "root": "F#4",
+   "type": "dominant_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "A#4",
+    "C#5",
+    "E5",
+    "F#5"
+   ],
+   "root": "F#5",
+   "type": "dominant_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "C#5",
+    "E5",
+    "F#5",
+    "A#5"
+   ],
+   "root": "F#5",
+   "type": "dominant_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "E5",
+    "F#5",
+    "A#5",
+    "C#6"
+   ],
+   "root": "F#5",
+   "type": "dominant_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "F#4",
+    "A4",
+    "C#5",
+    "E5"
+   ],
+   "root": "F#4",
+   "type": "minor_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "A4",
+    "C#5",
+    "E5",
+    "F#5"
+   ],
+   "root": "F#5",
+   "type": "minor_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "C#5",
+    "E5",
+    "F#5",
+    "A5"
+   ],
+   "root": "F#5",
+   "type": "minor_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "E5",
+    "F#5",
+    "A5",
+    "C#6"
+   ],
+   "root": "F#5",
+   "type": "minor_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "F#4",
+    "A4",
+    "C5",
+    "E5"
+   ],
+   "root": "F#4",
+   "type": "half_diminished_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "A4",
+    "C5",
+    "E5",
+    "F#5"
+   ],
+   "root": "F#5",
+   "type": "half_diminished_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "C5",
+    "E5",
+    "F#5",
+    "A5"
+   ],
+   "root": "F#5",
+   "type": "half_diminished_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "E5",
+    "F#5",
+    "A5",
+    "C6"
+   ],
+   "root": "F#5",
+   "type": "half_diminished_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "F#4",
+    "A4",
+    "C5",
+    "Eb5"
+   ],
+   "root": "F#4",
+   "type": "diminished_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "A4",
+    "C5",
+    "Eb5",
+    "F#5"
+   ],
+   "root": "F#5",
+   "type": "diminished_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "C5",
+    "Eb5",
+    "F#5",
+    "A5"
+   ],
+   "root": "F#5",
+   "type": "diminished_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Eb5",
+    "F#5",
+    "A5",
+    "C6"
+   ],
+   "root": "F#5",
+   "type": "diminished_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "F#4",
+    "A4",
+    "C#5",
+    "E#5"
+   ],
+   "root": "F#4",
+   "type": "minor_major_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "A4",
+    "C#5",
+    "E#5",
+    "F#5"
+   ],
+   "root": "F#5",
+   "type": "minor_major_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "C#5",
+    "E#5",
+    "F#5",
+    "A5"
+   ],
+   "root": "F#5",
+   "type": "minor_major_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "E#5",
+    "F#5",
+    "A5",
+    "C#6"
+   ],
+   "root": "F#5",
+   "type": "minor_major_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "Gb4",
+    "Bb4",
+    "Db5"
+   ],
+   "root": "Gb4",
+   "type": "major",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Bb4",
+    "Db5",
+    "Gb5"
+   ],
+   "root": "Gb5",
+   "type": "major",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Db5",
+    "Gb5",
+    "Bb5"
+   ],
+   "root": "Gb5",
+   "type": "major",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Gb4",
+    "Bbb4",
+    "Db5"
+   ],
+   "root": "Gb4",
+   "type": "minor",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Bbb4",
+    "Db5",
+    "Gb5"
+   ],
+   "root": "Gb5",
+   "type": "minor",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Db5",
+    "Gb5",
+    "Bbb5"
+   ],
+   "root": "Gb5",
+   "type": "minor",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Gb4",
+    "Bbb4",
+    "Dbb5"
+   ],
+   "root": "Gb4",
+   "type": "diminished",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Bbb4",
+    "Dbb5",
+    "Gb5"
+   ],
+   "root": "Gb5",
+   "type": "diminished",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Dbb5",
+    "Gb5",
+    "Bbb5"
+   ],
+   "root": "Gb5",
+   "type": "diminished",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Gb4",
+    "Bb4",
+    "D5"
+   ],
+   "root": "Gb4",
+   "type": "augmented",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Bb4",
+    "D5",
+    "Gb5"
+   ],
+   "root": "Gb5",
+   "type": "augmented",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "D5",
+    "Gb5",
+    "Bb5"
+   ],
+   "root": "Gb5",
+   "type": "augmented",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Gb4",
+    "Bb4",
+    "Db5",
+    "F5"
+   ],
+   "root": "Gb4",
+   "type": "major_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Bb4",
+    "Db5",
+    "F5",
+    "Gb5"
+   ],
+   "root": "Gb5",
+   "type": "major_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Db5",
+    "F5",
+    "Gb5",
+    "Bb5"
+   ],
+   "root": "Gb5",
+   "type": "major_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "F5",
+    "Gb5",
+    "Bb5",
+    "Db6"
+   ],
+   "root": "Gb5",
+   "type": "major_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "Gb4",
+    "Bb4",
+    "Db5",
+    "Fb5"
+   ],
+   "root": "Gb4",
+   "type": "dominant_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Bb4",
+    "Db5",
+    "Fb5",
+    "Gb5"
+   ],
+   "root": "Gb5",
+   "type": "dominant_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Db5",
+    "Fb5",
+    "Gb5",
+    "Bb5"
+   ],
+   "root": "Gb5",
+   "type": "dominant_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Fb5",
+    "Gb5",
+    "Bb5",
+    "Db6"
+   ],
+   "root": "Gb5",
+   "type": "dominant_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "Gb4",
+    "Bbb4",
+    "Db5",
+    "Fb5"
+   ],
+   "root": "Gb4",
+   "type": "minor_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Bbb4",
+    "Db5",
+    "Fb5",
+    "Gb5"
+   ],
+   "root": "Gb5",
+   "type": "minor_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Db5",
+    "Fb5",
+    "Gb5",
+    "Bbb5"
+   ],
+   "root": "Gb5",
+   "type": "minor_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Fb5",
+    "Gb5",
+    "Bbb5",
+    "Db6"
+   ],
+   "root": "Gb5",
+   "type": "minor_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "Gb4",
+    "Bbb4",
+    "Dbb5",
+    "Fb5"
+   ],
+   "root": "Gb4",
+   "type": "half_diminished_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Bbb4",
+    "Dbb5",
+    "Fb5",
+    "Gb5"
+   ],
+   "root": "Gb5",
+   "type": "half_diminished_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Dbb5",
+    "Fb5",
+    "Gb5",
+    "Bbb5"
+   ],
+   "root": "Gb5",
+   "type": "half_diminished_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Fb5",
+    "Gb5",
+    "Bbb5",
+    "Dbb6"
+   ],
+   "root": "Gb5",
+   "type": "half_diminished_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "Gb4",
+    "Bbb4",
+    "Dbb5",
+    "Fbb5"
+   ],
+   "root": "Gb4",
+   "type": "diminished_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Bbb4",
+    "Dbb5",
+    "Fbb5",
+    "Gb5"
+   ],
+   "root": "Gb5",
+   "type": "diminished_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Dbb5",
+    "Fbb5",
+    "Gb5",
+    "Bbb5"
+   ],
+   "root": "Gb5",
+   "type": "diminished_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Fbb5",
+    "Gb5",
+    "Bbb5",
+    "Dbb6"
+   ],
+   "root": "Gb5",
+   "type": "diminished_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "Gb4",
+    "Bbb4",
+    "Db5",
+    "F5"
+   ],
+   "root": "Gb4",
+   "type": "minor_major_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Bbb4",
+    "Db5",
+    "F5",
+    "Gb5"
+   ],
+   "root": "Gb5",
+   "type": "minor_major_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Db5",
+    "F5",
+    "Gb5",
+    "Bbb5"
+   ],
+   "root": "Gb5",
+   "type": "minor_major_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "F5",
+    "Gb5",
+    "Bbb5",
+    "Db6"
+   ],
+   "root": "Gb5",
+   "type": "minor_major_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "G4",
+    "B4",
+    "D5"
+   ],
+   "root": "G4",
+   "type": "major",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "B4",
+    "D5",
+    "G5"
+   ],
+   "root": "G5",
+   "type": "major",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "D5",
+    "G5",
+    "B5"
+   ],
+   "root": "G5",
+   "type": "major",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "G4",
+    "Bb4",
+    "D5"
+   ],
+   "root": "G4",
+   "type": "minor",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Bb4",
+    "D5",
+    "G5"
+   ],
+   "root": "G5",
+   "type": "minor",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "D5",
+    "G5",
+    "Bb5"
+   ],
+   "root": "G5",
+   "type": "minor",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "G4",
+    "Bb4",
+    "Db5"
+   ],
+   "root": "G4",
+   "type": "diminished",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Bb4",
+    "Db5",
+    "G5"
+   ],
+   "root": "G5",
+   "type": "diminished",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Db5",
+    "G5",
+    "Bb5"
+   ],
+   "root": "G5",
+   "type": "diminished",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "G4",
+    "B4",
+    "D#5"
+   ],
+   "root": "G4",
+   "type": "augmented",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "B4",
+    "D#5",
+    "G5"
+   ],
+   "root": "G5",
+   "type": "augmented",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "D#5",
+    "G5",
+    "B5"
+   ],
+   "root": "G5",
+   "type": "augmented",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "G4",
+    "B4",
+    "D5",
+    "F#5"
+   ],
+   "root": "G4",
+   "type": "major_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "B4",
+    "D5",
+    "F#5",
+    "G5"
+   ],
+   "root": "G5",
+   "type": "major_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "D5",
+    "F#5",
+    "G5",
+    "B5"
+   ],
+   "root": "G5",
+   "type": "major_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "F#5",
+    "G5",
+    "B5",
+    "D6"
+   ],
+   "root": "G5",
+   "type": "major_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "G4",
+    "B4",
+    "D5",
+    "F5"
+   ],
+   "root": "G4",
+   "type": "dominant_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "B4",
+    "D5",
+    "F5",
+    "G5"
+   ],
+   "root": "G5",
+   "type": "dominant_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "D5",
+    "F5",
+    "G5",
+    "B5"
+   ],
+   "root": "G5",
+   "type": "dominant_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "F5",
+    "G5",
+    "B5",
+    "D6"
+   ],
+   "root": "G5",
+   "type": "dominant_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "G4",
+    "Bb4",
+    "D5",
+    "F5"
+   ],
+   "root": "G4",
+   "type": "minor_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Bb4",
+    "D5",
+    "F5",
+    "G5"
+   ],
+   "root": "G5",
+   "type": "minor_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "D5",
+    "F5",
+    "G5",
+    "Bb5"
+   ],
+   "root": "G5",
+   "type": "minor_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "F5",
+    "G5",
+    "Bb5",
+    "D6"
+   ],
+   "root": "G5",
+   "type": "minor_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "G4",
+    "Bb4",
+    "Db5",
+    "F5"
+   ],
+   "root": "G4",
+   "type": "half_diminished_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Bb4",
+    "Db5",
+    "F5",
+    "G5"
+   ],
+   "root": "G5",
+   "type": "half_diminished_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Db5",
+    "F5",
+    "G5",
+    "Bb5"
+   ],
+   "root": "G5",
+   "type": "half_diminished_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "F5",
+    "G5",
+    "Bb5",
+    "Db6"
+   ],
+   "root": "G5",
+   "type": "half_diminished_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "G4",
+    "Bb4",
+    "Db5",
+    "Fb5"
+   ],
+   "root": "G4",
+   "type": "diminished_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Bb4",
+    "Db5",
+    "Fb5",
+    "G5"
+   ],
+   "root": "G5",
+   "type": "diminished_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Db5",
+    "Fb5",
+    "G5",
+    "Bb5"
+   ],
+   "root": "G5",
+   "type": "diminished_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Fb5",
+    "G5",
+    "Bb5",
+    "Db6"
+   ],
+   "root": "G5",
+   "type": "diminished_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "G4",
+    "Bb4",
+    "D5",
+    "F#5"
+   ],
+   "root": "G4",
+   "type": "minor_major_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Bb4",
+    "D5",
+    "F#5",
+    "G5"
+   ],
+   "root": "G5",
+   "type": "minor_major_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "D5",
+    "F#5",
+    "G5",
+    "Bb5"
+   ],
+   "root": "G5",
+   "type": "minor_major_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "F#5",
+    "G5",
+    "Bb5",
+    "D6"
+   ],
+   "root": "G5",
+   "type": "minor_major_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "G#4",
+    "B#4",
+    "D#5"
+   ],
+   "root": "G#4",
+   "type": "major",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "B#4",
+    "D#5",
+    "G#5"
+   ],
+   "root": "G#5",
+   "type": "major",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "D#5",
+    "G#5",
+    "B#5"
+   ],
+   "root": "G#5",
+   "type": "major",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "G#4",
+    "B4",
+    "D#5"
+   ],
+   "root": "G#4",
+   "type": "minor",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "B4",
+    "D#5",
+    "G#5"
+   ],
+   "root": "G#5",
+   "type": "minor",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "D#5",
+    "G#5",
+    "B5"
+   ],
+   "root": "G#5",
+   "type": "minor",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "G#4",
+    "B4",
+    "D5"
+   ],
+   "root": "G#4",
+   "type": "diminished",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "B4",
+    "D5",
+    "G#5"
+   ],
+   "root": "G#5",
+   "type": "diminished",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "D5",
+    "G#5",
+    "B5"
+   ],
+   "root": "G#5",
+   "type": "diminished",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "G#4",
+    "B#4",
+    "D##5"
+   ],
+   "root": "G#4",
+   "type": "augmented",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "B#4",
+    "D##5",
+    "G#5"
+   ],
+   "root": "G#5",
+   "type": "augmented",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "D##5",
+    "G#5",
+    "B#5"
+   ],
+   "root": "G#5",
+   "type": "augmented",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "G#4",
+    "B#4",
+    "D#5",
+    "F##5"
+   ],
+   "root": "G#4",
+   "type": "major_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "B#4",
+    "D#5",
+    "F##5",
+    "G#5"
+   ],
+   "root": "G#5",
+   "type": "major_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "D#5",
+    "F##5",
+    "G#5",
+    "B#5"
+   ],
+   "root": "G#5",
+   "type": "major_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "F##5",
+    "G#5",
+    "B#5",
+    "D#6"
+   ],
+   "root": "G#5",
+   "type": "major_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "G#4",
+    "B#4",
+    "D#5",
+    "F#5"
+   ],
+   "root": "G#4",
+   "type": "dominant_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "B#4",
+    "D#5",
+    "F#5",
+    "G#5"
+   ],
+   "root": "G#5",
+   "type": "dominant_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "D#5",
+    "F#5",
+    "G#5",
+    "B#5"
+   ],
+   "root": "G#5",
+   "type": "dominant_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "F#5",
+    "G#5",
+    "B#5",
+    "D#6"
+   ],
+   "root": "G#5",
+   "type": "dominant_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "G#4",
+    "B4",
+    "D#5",
+    "F#5"
+   ],
+   "root": "G#4",
+   "type": "minor_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "B4",
+    "D#5",
+    "F#5",
+    "G#5"
+   ],
+   "root": "G#5",
+   "type": "minor_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "D#5",
+    "F#5",
+    "G#5",
+    "B5"
+   ],
+   "root": "G#5",
+   "type": "minor_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "F#5",
+    "G#5",
+    "B5",
+    "D#6"
+   ],
+   "root": "G#5",
+   "type": "minor_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "G#4",
+    "B4",
+    "D5",
+    "F#5"
+   ],
+   "root": "G#4",
+   "type": "half_diminished_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "B4",
+    "D5",
+    "F#5",
+    "G#5"
+   ],
+   "root": "G#5",
+   "type": "half_diminished_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "D5",
+    "F#5",
+    "G#5",
+    "B5"
+   ],
+   "root": "G#5",
+   "type": "half_diminished_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "F#5",
+    "G#5",
+    "B5",
+    "D6"
+   ],
+   "root": "G#5",
+   "type": "half_diminished_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "G#4",
+    "B4",
+    "D5",
+    "F5"
+   ],
+   "root": "G#4",
+   "type": "diminished_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "B4",
+    "D5",
+    "F5",
+    "G#5"
+   ],
+   "root": "G#5",
+   "type": "diminished_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "D5",
+    "F5",
+    "G#5",
+    "B5"
+   ],
+   "root": "G#5",
+   "type": "diminished_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "F5",
+    "G#5",
+    "B5",
+    "D6"
+   ],
+   "root": "G#5",
+   "type": "diminished_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "G#4",
+    "B4",
+    "D#5",
+    "F##5"
+   ],
+   "root": "G#4",
+   "type": "minor_major_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "B4",
+    "D#5",
+    "F##5",
+    "G#5"
+   ],
+   "root": "G#5",
+   "type": "minor_major_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "D#5",
+    "F##5",
+    "G#5",
+    "B5"
+   ],
+   "root": "G#5",
+   "type": "minor_major_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "F##5",
+    "G#5",
+    "B5",
+    "D#6"
+   ],
+   "root": "G#5",
+   "type": "minor_major_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "Ab4",
+    "C5",
+    "Eb5"
+   ],
+   "root": "Ab4",
+   "type": "major",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "C5",
+    "Eb5",
+    "Ab5"
+   ],
+   "root": "Ab5",
+   "type": "major",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Eb5",
+    "Ab5",
+    "C6"
+   ],
+   "root": "Ab5",
+   "type": "major",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Ab4",
+    "Cb5",
+    "Eb5"
+   ],
+   "root": "Ab4",
+   "type": "minor",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Cb5",
+    "Eb5",
+    "Ab5"
+   ],
+   "root": "Ab5",
+   "type": "minor",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Eb5",
+    "Ab5",
+    "Cb6"
+   ],
+   "root": "Ab5",
+   "type": "minor",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Ab4",
+    "Cb5",
+    "Ebb5"
+   ],
+   "root": "Ab4",
+   "type": "diminished",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Cb5",
+    "Ebb5",
+    "Ab5"
+   ],
+   "root": "Ab5",
+   "type": "diminished",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Ebb5",
+    "Ab5",
+    "Cb6"
+   ],
+   "root": "Ab5",
+   "type": "diminished",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Ab4",
+    "C5",
+    "E5"
+   ],
+   "root": "Ab4",
+   "type": "augmented",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "C5",
+    "E5",
+    "Ab5"
+   ],
+   "root": "Ab5",
+   "type": "augmented",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "E5",
+    "Ab5",
+    "C6"
+   ],
+   "root": "Ab5",
+   "type": "augmented",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Ab4",
+    "C5",
+    "Eb5",
+    "G5"
+   ],
+   "root": "Ab4",
+   "type": "major_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "C5",
+    "Eb5",
+    "G5",
+    "Ab5"
+   ],
+   "root": "Ab5",
+   "type": "major_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Eb5",
+    "G5",
+    "Ab5",
+    "C6"
+   ],
+   "root": "Ab5",
+   "type": "major_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "G5",
+    "Ab5",
+    "C6",
+    "Eb6"
+   ],
+   "root": "Ab5",
+   "type": "major_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "Ab4",
+    "C5",
+    "Eb5",
+    "Gb5"
+   ],
+   "root": "Ab4",
+   "type": "dominant_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "C5",
+    "Eb5",
+    "Gb5",
+    "Ab5"
+   ],
+   "root": "Ab5",
+   "type": "dominant_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Eb5",
+    "Gb5",
+    "Ab5",
+    "C6"
+   ],
+   "root": "Ab5",
+   "type": "dominant_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Gb5",
+    "Ab5",
+    "C6",
+    "Eb6"
+   ],
+   "root": "Ab5",
+   "type": "dominant_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "Ab4",
+    "Cb5",
+    "Eb5",
+    "Gb5"
+   ],
+   "root": "Ab4",
+   "type": "minor_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Cb5",
+    "Eb5",
+    "Gb5",
+    "Ab5"
+   ],
+   "root": "Ab5",
+   "type": "minor_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Eb5",
+    "Gb5",
+    "Ab5",
+    "Cb6"
+   ],
+   "root": "Ab5",
+   "type": "minor_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Gb5",
+    "Ab5",
+    "Cb6",
+    "Eb6"
+   ],
+   "root": "Ab5",
+   "type": "minor_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "Ab4",
+    "Cb5",
+    "Ebb5",
+    "Gb5"
+   ],
+   "root": "Ab4",
+   "type": "half_diminished_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Cb5",
+    "Ebb5",
+    "Gb5",
+    "Ab5"
+   ],
+   "root": "Ab5",
+   "type": "half_diminished_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Ebb5",
+    "Gb5",
+    "Ab5",
+    "Cb6"
+   ],
+   "root": "Ab5",
+   "type": "half_diminished_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Gb5",
+    "Ab5",
+    "Cb6",
+    "Ebb6"
+   ],
+   "root": "Ab5",
+   "type": "half_diminished_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "Ab4",
+    "Cb5",
+    "Ebb5",
+    "Gbb5"
+   ],
+   "root": "Ab4",
+   "type": "diminished_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Cb5",
+    "Ebb5",
+    "Gbb5",
+    "Ab5"
+   ],
+   "root": "Ab5",
+   "type": "diminished_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Ebb5",
+    "Gbb5",
+    "Ab5",
+    "Cb6"
+   ],
+   "root": "Ab5",
+   "type": "diminished_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Gbb5",
+    "Ab5",
+    "Cb6",
+    "Ebb6"
+   ],
+   "root": "Ab5",
+   "type": "diminished_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "Ab4",
+    "Cb5",
+    "Eb5",
+    "G5"
+   ],
+   "root": "Ab4",
+   "type": "minor_major_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Cb5",
+    "Eb5",
+    "G5",
+    "Ab5"
+   ],
+   "root": "Ab5",
+   "type": "minor_major_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Eb5",
+    "G5",
+    "Ab5",
+    "Cb6"
+   ],
+   "root": "Ab5",
+   "type": "minor_major_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "G5",
+    "Ab5",
+    "Cb6",
+    "Eb6"
+   ],
+   "root": "Ab5",
+   "type": "minor_major_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "A4",
+    "C#5",
+    "E5"
+   ],
+   "root": "A4",
+   "type": "major",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "C#5",
+    "E5",
+    "A5"
+   ],
+   "root": "A5",
+   "type": "major",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "E5",
+    "A5",
+    "C#6"
+   ],
+   "root": "A5",
+   "type": "major",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "A4",
+    "C5",
+    "E5"
+   ],
+   "root": "A4",
+   "type": "minor",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "C5",
+    "E5",
+    "A5"
+   ],
+   "root": "A5",
+   "type": "minor",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "E5",
+    "A5",
+    "C6"
+   ],
+   "root": "A5",
+   "type": "minor",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "A4",
+    "C5",
+    "Eb5"
+   ],
+   "root": "A4",
+   "type": "diminished",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "C5",
+    "Eb5",
+    "A5"
+   ],
+   "root": "A5",
+   "type": "diminished",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Eb5",
+    "A5",
+    "C6"
+   ],
+   "root": "A5",
+   "type": "diminished",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "A4",
+    "C#5",
+    "E#5"
+   ],
+   "root": "A4",
+   "type": "augmented",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "C#5",
+    "E#5",
+    "A5"
+   ],
+   "root": "A5",
+   "type": "augmented",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "E#5",
+    "A5",
+    "C#6"
+   ],
+   "root": "A5",
+   "type": "augmented",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "A4",
+    "C#5",
+    "E5",
+    "G#5"
+   ],
+   "root": "A4",
+   "type": "major_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "C#5",
+    "E5",
+    "G#5",
+    "A5"
+   ],
+   "root": "A5",
+   "type": "major_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "E5",
+    "G#5",
+    "A5",
+    "C#6"
+   ],
+   "root": "A5",
+   "type": "major_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "G#5",
+    "A5",
+    "C#6",
+    "E6"
+   ],
+   "root": "A5",
+   "type": "major_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "A4",
+    "C#5",
+    "E5",
+    "G5"
+   ],
+   "root": "A4",
+   "type": "dominant_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "C#5",
+    "E5",
+    "G5",
+    "A5"
+   ],
+   "root": "A5",
+   "type": "dominant_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "E5",
+    "G5",
+    "A5",
+    "C#6"
+   ],
+   "root": "A5",
+   "type": "dominant_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "G5",
+    "A5",
+    "C#6",
+    "E6"
+   ],
+   "root": "A5",
+   "type": "dominant_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "A4",
+    "C5",
+    "E5",
+    "G5"
+   ],
+   "root": "A4",
+   "type": "minor_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "C5",
+    "E5",
+    "G5",
+    "A5"
+   ],
+   "root": "A5",
+   "type": "minor_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "E5",
+    "G5",
+    "A5",
+    "C6"
+   ],
+   "root": "A5",
+   "type": "minor_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "G5",
+    "A5",
+    "C6",
+    "E6"
+   ],
+   "root": "A5",
+   "type": "minor_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "A4",
+    "C5",
+    "Eb5",
+    "G5"
+   ],
+   "root": "A4",
+   "type": "half_diminished_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "C5",
+    "Eb5",
+    "G5",
+    "A5"
+   ],
+   "root": "A5",
+   "type": "half_diminished_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Eb5",
+    "G5",
+    "A5",
+    "C6"
+   ],
+   "root": "A5",
+   "type": "half_diminished_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "G5",
+    "A5",
+    "C6",
+    "Eb6"
+   ],
+   "root": "A5",
+   "type": "half_diminished_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "A4",
+    "C5",
+    "Eb5",
+    "Gb5"
+   ],
+   "root": "A4",
+   "type": "diminished_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "C5",
+    "Eb5",
+    "Gb5",
+    "A5"
+   ],
+   "root": "A5",
+   "type": "diminished_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Eb5",
+    "Gb5",
+    "A5",
+    "C6"
+   ],
+   "root": "A5",
+   "type": "diminished_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Gb5",
+    "A5",
+    "C6",
+    "Eb6"
+   ],
+   "root": "A5",
+   "type": "diminished_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "A4",
+    "C5",
+    "E5",
+    "G#5"
+   ],
+   "root": "A4",
+   "type": "minor_major_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "C5",
+    "E5",
+    "G#5",
+    "A5"
+   ],
+   "root": "A5",
+   "type": "minor_major_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "E5",
+    "G#5",
+    "A5",
+    "C6"
+   ],
+   "root": "A5",
+   "type": "minor_major_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "G#5",
+    "A5",
+    "C6",
+    "E6"
+   ],
+   "root": "A5",
+   "type": "minor_major_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "A#4",
+    "C##5",
+    "E#5"
+   ],
+   "root": "A#4",
+   "type": "major",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "C##5",
+    "E#5",
+    "A#5"
+   ],
+   "root": "A#5",
+   "type": "major",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "E#5",
+    "A#5",
+    "C##6"
+   ],
+   "root": "A#5",
+   "type": "major",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "A#4",
+    "C#5",
+    "E#5"
+   ],
+   "root": "A#4",
+   "type": "minor",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "C#5",
+    "E#5",
+    "A#5"
+   ],
+   "root": "A#5",
+   "type": "minor",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "E#5",
+    "A#5",
+    "C#6"
+   ],
+   "root": "A#5",
+   "type": "minor",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "A#4",
+    "C#5",
+    "E5"
+   ],
+   "root": "A#4",
+   "type": "diminished",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "C#5",
+    "E5",
+    "A#5"
+   ],
+   "root": "A#5",
+   "type": "diminished",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "E5",
+    "A#5",
+    "C#6"
+   ],
+   "root": "A#5",
+   "type": "diminished",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "A#4",
+    "C##5",
+    "E##5"
+   ],
+   "root": "A#4",
+   "type": "augmented",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "C##5",
+    "E##5",
+    "A#5"
+   ],
+   "root": "A#5",
+   "type": "augmented",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "E##5",
+    "A#5",
+    "C##6"
+   ],
+   "root": "A#5",
+   "type": "augmented",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "A#4",
+    "C##5",
+    "E#5",
+    "G##5"
+   ],
+   "root": "A#4",
+   "type": "major_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "C##5",
+    "E#5",
+    "G##5",
+    "A#5"
+   ],
+   "root": "A#5",
+   "type": "major_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "E#5",
+    "G##5",
+    "A#5",
+    "C##6"
+   ],
+   "root": "A#5",
+   "type": "major_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "G##5",
+    "A#5",
+    "C##6",
+    "E#6"
+   ],
+   "root": "A#5",
+   "type": "major_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "A#4",
+    "C##5",
+    "E#5",
+    "G#5"
+   ],
+   "root": "A#4",
+   "type": "dominant_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "C##5",
+    "E#5",
+    "G#5",
+    "A#5"
+   ],
+   "root": "A#5",
+   "type": "dominant_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "E#5",
+    "G#5",
+    "A#5",
+    "C##6"
+   ],
+   "root": "A#5",
+   "type": "dominant_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "G#5",
+    "A#5",
+    "C##6",
+    "E#6"
+   ],
+   "root": "A#5",
+   "type": "dominant_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "A#4",
+    "C#5",
+    "E#5",
+    "G#5"
+   ],
+   "root": "A#4",
+   "type": "minor_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "C#5",
+    "E#5",
+    "G#5",
+    "A#5"
+   ],
+   "root": "A#5",
+   "type": "minor_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "E#5",
+    "G#5",
+    "A#5",
+    "C#6"
+   ],
+   "root": "A#5",
+   "type": "minor_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "G#5",
+    "A#5",
+    "C#6",
+    "E#6"
+   ],
+   "root": "A#5",
+   "type": "minor_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "A#4",
+    "C#5",
+    "E5",
+    "G#5"
+   ],
+   "root": "A#4",
+   "type": "half_diminished_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "C#5",
+    "E5",
+    "G#5",
+    "A#5"
+   ],
+   "root": "A#5",
+   "type": "half_diminished_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "E5",
+    "G#5",
+    "A#5",
+    "C#6"
+   ],
+   "root": "A#5",
+   "type": "half_diminished_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "G#5",
+    "A#5",
+    "C#6",
+    "E6"
+   ],
+   "root": "A#5",
+   "type": "half_diminished_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "A#4",
+    "C#5",
+    "E5",
+    "G5"
+   ],
+   "root": "A#4",
+   "type": "diminished_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "C#5",
+    "E5",
+    "G5",
+    "A#5"
+   ],
+   "root": "A#5",
+   "type": "diminished_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "E5",
+    "G5",
+    "A#5",
+    "C#6"
+   ],
+   "root": "A#5",
+   "type": "diminished_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "G5",
+    "A#5",
+    "C#6",
+    "E6"
+   ],
+   "root": "A#5",
+   "type": "diminished_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "A#4",
+    "C#5",
+    "E#5",
+    "G##5"
+   ],
+   "root": "A#4",
+   "type": "minor_major_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "C#5",
+    "E#5",
+    "G##5",
+    "A#5"
+   ],
+   "root": "A#5",
+   "type": "minor_major_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "E#5",
+    "G##5",
+    "A#5",
+    "C#6"
+   ],
+   "root": "A#5",
+   "type": "minor_major_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "G##5",
+    "A#5",
+    "C#6",
+    "E#6"
+   ],
+   "root": "A#5",
+   "type": "minor_major_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "Bb4",
+    "D5",
+    "F5"
+   ],
+   "root": "Bb4",
+   "type": "major",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "D5",
+    "F5",
+    "Bb5"
+   ],
+   "root": "Bb5",
+   "type": "major",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "F5",
+    "Bb5",
+    "D6"
+   ],
+   "root": "Bb5",
+   "type": "major",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Bb4",
+    "Db5",
+    "F5"
+   ],
+   "root": "Bb4",
+   "type": "minor",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Db5",
+    "F5",
+    "Bb5"
+   ],
+   "root": "Bb5",
+   "type": "minor",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "F5",
+    "Bb5",
+    "Db6"
+   ],
+   "root": "Bb5",
+   "type": "minor",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Bb4",
+    "Db5",
+    "Fb5"
+   ],
+   "root": "Bb4",
+   "type": "diminished",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Db5",
+    "Fb5",
+    "Bb5"
+   ],
+   "root": "Bb5",
+   "type": "diminished",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Fb5",
+    "Bb5",
+    "Db6"
+   ],
+   "root": "Bb5",
+   "type": "diminished",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Bb4",
+    "D5",
+    "F#5"
+   ],
+   "root": "Bb4",
+   "type": "augmented",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "D5",
+    "F#5",
+    "Bb5"
+   ],
+   "root": "Bb5",
+   "type": "augmented",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "F#5",
+    "Bb5",
+    "D6"
+   ],
+   "root": "Bb5",
+   "type": "augmented",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Bb4",
+    "D5",
+    "F5",
+    "A5"
+   ],
+   "root": "Bb4",
+   "type": "major_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "D5",
+    "F5",
+    "A5",
+    "Bb5"
+   ],
+   "root": "Bb5",
+   "type": "major_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "F5",
+    "A5",
+    "Bb5",
+    "D6"
+   ],
+   "root": "Bb5",
+   "type": "major_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "A5",
+    "Bb5",
+    "D6",
+    "F6"
+   ],
+   "root": "Bb5",
+   "type": "major_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "Bb4",
+    "D5",
+    "F5",
+    "Ab5"
+   ],
+   "root": "Bb4",
+   "type": "dominant_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "D5",
+    "F5",
+    "Ab5",
+    "Bb5"
+   ],
+   "root": "Bb5",
+   "type": "dominant_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "F5",
+    "Ab5",
+    "Bb5",
+    "D6"
+   ],
+   "root": "Bb5",
+   "type": "dominant_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Ab5",
+    "Bb5",
+    "D6",
+    "F6"
+   ],
+   "root": "Bb5",
+   "type": "dominant_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "Bb4",
+    "Db5",
+    "F5",
+    "Ab5"
+   ],
+   "root": "Bb4",
+   "type": "minor_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Db5",
+    "F5",
+    "Ab5",
+    "Bb5"
+   ],
+   "root": "Bb5",
+   "type": "minor_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "F5",
+    "Ab5",
+    "Bb5",
+    "Db6"
+   ],
+   "root": "Bb5",
+   "type": "minor_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Ab5",
+    "Bb5",
+    "Db6",
+    "F6"
+   ],
+   "root": "Bb5",
+   "type": "minor_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "Bb4",
+    "Db5",
+    "Fb5",
+    "Ab5"
+   ],
+   "root": "Bb4",
+   "type": "half_diminished_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Db5",
+    "Fb5",
+    "Ab5",
+    "Bb5"
+   ],
+   "root": "Bb5",
+   "type": "half_diminished_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Fb5",
+    "Ab5",
+    "Bb5",
+    "Db6"
+   ],
+   "root": "Bb5",
+   "type": "half_diminished_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Ab5",
+    "Bb5",
+    "Db6",
+    "Fb6"
+   ],
+   "root": "Bb5",
+   "type": "half_diminished_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "Bb4",
+    "Db5",
+    "Fb5",
+    "Abb5"
+   ],
+   "root": "Bb4",
+   "type": "diminished_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Db5",
+    "Fb5",
+    "Abb5",
+    "Bb5"
+   ],
+   "root": "Bb5",
+   "type": "diminished_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "Fb5",
+    "Abb5",
+    "Bb5",
+    "Db6"
+   ],
+   "root": "Bb5",
+   "type": "diminished_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Abb5",
+    "Bb5",
+    "Db6",
+    "Fb6"
+   ],
+   "root": "Bb5",
+   "type": "diminished_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "Bb4",
+    "Db5",
+    "F5",
+    "A5"
+   ],
+   "root": "Bb4",
+   "type": "minor_major_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "Db5",
+    "F5",
+    "A5",
+    "Bb5"
+   ],
+   "root": "Bb5",
+   "type": "minor_major_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "F5",
+    "A5",
+    "Bb5",
+    "Db6"
+   ],
+   "root": "Bb5",
+   "type": "minor_major_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "A5",
+    "Bb5",
+    "Db6",
+    "F6"
+   ],
+   "root": "Bb5",
+   "type": "minor_major_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "B4",
+    "D#5",
+    "F#5"
+   ],
+   "root": "B4",
+   "type": "major",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "D#5",
+    "F#5",
+    "B5"
+   ],
+   "root": "B5",
+   "type": "major",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "F#5",
+    "B5",
+    "D#6"
+   ],
+   "root": "B5",
+   "type": "major",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "B4",
+    "D5",
+    "F#5"
+   ],
+   "root": "B4",
+   "type": "minor",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "D5",
+    "F#5",
+    "B5"
+   ],
+   "root": "B5",
+   "type": "minor",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "F#5",
+    "B5",
+    "D6"
+   ],
+   "root": "B5",
+   "type": "minor",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "B4",
+    "D5",
+    "F5"
+   ],
+   "root": "B4",
+   "type": "diminished",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "D5",
+    "F5",
+    "B5"
+   ],
+   "root": "B5",
+   "type": "diminished",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "F5",
+    "B5",
+    "D6"
+   ],
+   "root": "B5",
+   "type": "diminished",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "B4",
+    "D#5",
+    "F##5"
+   ],
+   "root": "B4",
+   "type": "augmented",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "D#5",
+    "F##5",
+    "B5"
+   ],
+   "root": "B5",
+   "type": "augmented",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "F##5",
+    "B5",
+    "D#6"
+   ],
+   "root": "B5",
+   "type": "augmented",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "B4",
+    "D#5",
+    "F#5",
+    "A#5"
+   ],
+   "root": "B4",
+   "type": "major_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "D#5",
+    "F#5",
+    "A#5",
+    "B5"
+   ],
+   "root": "B5",
+   "type": "major_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "F#5",
+    "A#5",
+    "B5",
+    "D#6"
+   ],
+   "root": "B5",
+   "type": "major_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "A#5",
+    "B5",
+    "D#6",
+    "F#6"
+   ],
+   "root": "B5",
+   "type": "major_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "B4",
+    "D#5",
+    "F#5",
+    "A5"
+   ],
+   "root": "B4",
+   "type": "dominant_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "D#5",
+    "F#5",
+    "A5",
+    "B5"
+   ],
+   "root": "B5",
+   "type": "dominant_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "F#5",
+    "A5",
+    "B5",
+    "D#6"
+   ],
+   "root": "B5",
+   "type": "dominant_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "A5",
+    "B5",
+    "D#6",
+    "F#6"
+   ],
+   "root": "B5",
+   "type": "dominant_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "B4",
+    "D5",
+    "F#5",
+    "A5"
+   ],
+   "root": "B4",
+   "type": "minor_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "D5",
+    "F#5",
+    "A5",
+    "B5"
+   ],
+   "root": "B5",
+   "type": "minor_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "F#5",
+    "A5",
+    "B5",
+    "D6"
+   ],
+   "root": "B5",
+   "type": "minor_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "A5",
+    "B5",
+    "D6",
+    "F#6"
+   ],
+   "root": "B5",
+   "type": "minor_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "B4",
+    "D5",
+    "F5",
+    "A5"
+   ],
+   "root": "B4",
+   "type": "half_diminished_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "D5",
+    "F5",
+    "A5",
+    "B5"
+   ],
+   "root": "B5",
+   "type": "half_diminished_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "F5",
+    "A5",
+    "B5",
+    "D6"
+   ],
+   "root": "B5",
+   "type": "half_diminished_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "A5",
+    "B5",
+    "D6",
+    "F6"
+   ],
+   "root": "B5",
+   "type": "half_diminished_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "B4",
+    "D5",
+    "F5",
+    "Ab5"
+   ],
+   "root": "B4",
+   "type": "diminished_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "D5",
+    "F5",
+    "Ab5",
+    "B5"
+   ],
+   "root": "B5",
+   "type": "diminished_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "F5",
+    "Ab5",
+    "B5",
+    "D6"
+   ],
+   "root": "B5",
+   "type": "diminished_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "Ab5",
+    "B5",
+    "D6",
+    "F6"
+   ],
+   "root": "B5",
+   "type": "diminished_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "B4",
+    "D5",
+    "F#5",
+    "A#5"
+   ],
+   "root": "B4",
+   "type": "minor_major_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "D5",
+    "F#5",
+    "A#5",
+    "B5"
+   ],
+   "root": "B5",
+   "type": "minor_major_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "F#5",
+    "A#5",
+    "B5",
+    "D6"
+   ],
+   "root": "B5",
+   "type": "minor_major_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "A#5",
+    "B5",
+    "D6",
+    "F#6"
+   ],
+   "root": "B5",
+   "type": "minor_major_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "B#4",
+    "D##5",
+    "F##5"
+   ],
+   "root": "B#4",
+   "type": "major",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "D##5",
+    "F##5",
+    "B#5"
+   ],
+   "root": "B#5",
+   "type": "major",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "F##5",
+    "B#5",
+    "D##6"
+   ],
+   "root": "B#5",
+   "type": "major",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "B#4",
+    "D#5",
+    "F##5"
+   ],
+   "root": "B#4",
+   "type": "minor",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "D#5",
+    "F##5",
+    "B#5"
+   ],
+   "root": "B#5",
+   "type": "minor",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "F##5",
+    "B#5",
+    "D#6"
+   ],
+   "root": "B#5",
+   "type": "minor",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "B#4",
+    "D#5",
+    "F#5"
+   ],
+   "root": "B#4",
+   "type": "diminished",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "D#5",
+    "F#5",
+    "B#5"
+   ],
+   "root": "B#5",
+   "type": "diminished",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "F#5",
+    "B#5",
+    "D#6"
+   ],
+   "root": "B#5",
+   "type": "diminished",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "B#4",
+    "D##5",
+    "F##5",
+    "A##5"
+   ],
+   "root": "B#4",
+   "type": "major_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "D##5",
+    "F##5",
+    "A##5",
+    "B#5"
+   ],
+   "root": "B#5",
+   "type": "major_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "F##5",
+    "A##5",
+    "B#5",
+    "D##6"
+   ],
+   "root": "B#5",
+   "type": "major_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "A##5",
+    "B#5",
+    "D##6",
+    "F##6"
+   ],
+   "root": "B#5",
+   "type": "major_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "B#4",
+    "D##5",
+    "F##5",
+    "A#5"
+   ],
+   "root": "B#4",
+   "type": "dominant_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "D##5",
+    "F##5",
+    "A#5",
+    "B#5"
+   ],
+   "root": "B#5",
+   "type": "dominant_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "F##5",
+    "A#5",
+    "B#5",
+    "D##6"
+   ],
+   "root": "B#5",
+   "type": "dominant_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "A#5",
+    "B#5",
+    "D##6",
+    "F##6"
+   ],
+   "root": "B#5",
+   "type": "dominant_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "B#4",
+    "D#5",
+    "F##5",
+    "A#5"
+   ],
+   "root": "B#4",
+   "type": "minor_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "D#5",
+    "F##5",
+    "A#5",
+    "B#5"
+   ],
+   "root": "B#5",
+   "type": "minor_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "F##5",
+    "A#5",
+    "B#5",
+    "D#6"
+   ],
+   "root": "B#5",
+   "type": "minor_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "A#5",
+    "B#5",
+    "D#6",
+    "F##6"
+   ],
+   "root": "B#5",
+   "type": "minor_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "B#4",
+    "D#5",
+    "F#5",
+    "A#5"
+   ],
+   "root": "B#4",
+   "type": "half_diminished_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "D#5",
+    "F#5",
+    "A#5",
+    "B#5"
+   ],
+   "root": "B#5",
+   "type": "half_diminished_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "F#5",
+    "A#5",
+    "B#5",
+    "D#6"
+   ],
+   "root": "B#5",
+   "type": "half_diminished_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "A#5",
+    "B#5",
+    "D#6",
+    "F#6"
+   ],
+   "root": "B#5",
+   "type": "half_diminished_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "B#4",
+    "D#5",
+    "F#5",
+    "A5"
+   ],
+   "root": "B#4",
+   "type": "diminished_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "D#5",
+    "F#5",
+    "A5",
+    "B#5"
+   ],
+   "root": "B#5",
+   "type": "diminished_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "F#5",
+    "A5",
+    "B#5",
+    "D#6"
+   ],
+   "root": "B#5",
+   "type": "diminished_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "A5",
+    "B#5",
+    "D#6",
+    "F#6"
+   ],
+   "root": "B#5",
+   "type": "diminished_seventh",
+   "inversion": 3
+  },
+  {
+   "notes": [
+    "B#4",
+    "D#5",
+    "F##5",
+    "A##5"
+   ],
+   "root": "B#4",
+   "type": "minor_major_seventh",
+   "inversion": 0
+  },
+  {
+   "notes": [
+    "D#5",
+    "F##5",
+    "A##5",
+    "B#5"
+   ],
+   "root": "B#5",
+   "type": "minor_major_seventh",
+   "inversion": 1
+  },
+  {
+   "notes": [
+    "F##5",
+    "A##5",
+    "B#5",
+    "D#6"
+   ],
+   "root": "B#5",
+   "type": "minor_major_seventh",
+   "inversion": 2
+  },
+  {
+   "notes": [
+    "A##5",
+    "B#5",
+    "D#6",
+    "F##6"
+   ],
+   "root": "B#5",
+   "type": "minor_major_seventh",
+   "inversion": 3
+  }
+ ]
+}

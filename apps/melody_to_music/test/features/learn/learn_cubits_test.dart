@@ -124,6 +124,69 @@ void main() {
   group('ExerciseCubit', () {
     const generator = FindWhiteKeyExercise(firstMidi: 60, lastMidi: 72);
 
+    group('multi-key questions (build a chord)', () {
+      const build = BuildChordExercise(
+        rootNames: ['D4'],
+        typeIds: ['major'],
+        count: 2,
+        firstMidi: 60,
+        lastMidi: 84,
+      );
+
+      test('keys toggle; checking a wrong set explains and keeps the keys', () {
+        final audio = FakeAudioEngine();
+        final c = ExerciseCubit(build, audio, random: Random(1))
+          ..toggleKey(62)
+          ..toggleKey(65)
+          ..toggleKey(69);
+        expect(c.state.selectedKeys, {62, 65, 69});
+        c.checkKeys();
+        expect(c.state.feedback!.correct, isFalse);
+        expect(c.state.feedback!.message, contains('Missing: F♯.'));
+        expect(c.state.selectedKeys, {62, 65, 69});
+        c
+          ..toggleKey(65) // deselect F
+          ..toggleKey(66) // F♯
+          ..checkKeys();
+        expect(c.state.feedback!.correct, isTrue);
+        expect(c.state.firstTryCorrect, 0);
+      });
+
+      test('a right first try scores, plays the chord, and resets for the next '
+          'question', () async {
+        final audio = FakeAudioEngine();
+        await audio.initialize();
+        final c = ExerciseCubit(build, audio, random: Random(1))
+          ..toggleKey(62)
+          ..toggleKey(66)
+          ..toggleKey(69)
+          ..checkKeys();
+        expect(c.state.answeredCorrectly, isTrue);
+        expect(audio.log.last, 'schedule 3');
+        c
+          ..toggleKey(70) // ignored once answered
+          ..next();
+        expect(c.state.firstTryCorrect, 1);
+        expect(c.state.selectedKeys, isEmpty);
+      });
+
+      test('checking with nothing selected does nothing; clear empties', () {
+        final c = ExerciseCubit(build, FakeAudioEngine(), random: Random(1))
+          ..checkKeys();
+        expect(c.state.feedback, isNull);
+        c
+          ..toggleKey(62)
+          ..clearKeys();
+        expect(c.state.selectedKeys, isEmpty);
+      });
+
+      test('key selection is ignored for other question kinds', () {
+        final c = ExerciseCubit(generator, FakeAudioEngine(), random: Random(1))
+          ..toggleKey(60);
+        expect(c.state.selectedKeys, isEmpty);
+      });
+    });
+
     int keyFor(NoteLetter letter) => [
       60,
       62,

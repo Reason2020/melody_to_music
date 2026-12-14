@@ -57,6 +57,32 @@ mention the alternative when a learner is likely to meet it.
   natural minor. The blues scale is left out for now: its added note is spelled
   ♭5 or ♯4 depending on the source.
 
+## Chords
+- Chord tones are spelled by **interval from the root**, so a tertian chord in
+  root position skips one letter between tones: E major is E G♯ B (not A♭),
+  B°7 is B D F A♭ (not G♯). Roots that would need a triple accidental (B♯+)
+  are rejected, not re-spelled.
+- **Symbols are lead-sheet style**: C, Cm, C°, C+, Csus2, Csus4, Cmaj7, C7,
+  Cm7, Cø7, C°7, Cm(maj7). Inversions are slash chords with the bass after the
+  slash (C/E). Lessons should mention common alternatives: Cmin/C−, Cdim,
+  Caug, CΔ7, Cm7♭5 (= Cø7), Cdim7, CmM7. The ° and ø match the Roman numerals
+  planned for M8.
+- Quality names: "dominant seventh" is the name of the chord quality
+  (major triad + minor 7th) wherever it occurs; Kostka/Payne also call it
+  "major-minor seventh". "Diminished seventh" means fully diminished.
+- **Inversion** is decided by the lowest note only (1st inversion = 3rd in
+  the bass, 2nd = 5th, 3rd = 7th); the order and doubling of the upper notes
+  does not matter. Close position stacks the tones upward from the bass.
+- **Naming a chord from notes** goes by spelling, like intervals: C E G♯ is
+  C+, C E A♭ is A♭+/C; B D F A♭ is B°7, B D F G♯ is G♯°7/B. Keys pressed on the
+  keyboard have no spelling, so exercises check them by sound (same pitch
+  classes, any octave).
+- **Suspended chords** have no third and can be read two ways: C D G is Csus2
+  and also Gsus4/C. The engine reports both, root position first. music21 cannot
+  identify them, so they are hand-tested.
+- Not yet covered: 6th chords (C6 sounds like Am7/C, which is what the engine
+  reports), extended chords (9, 11, 13), added-note chords, power chords.
+
 ## To be decided in later milestones
 - Roman numerals: case shows quality (I, ii, vii°), ° for diminished, ø for
   half-diminished, figured-bass inversion symbols — following Kostka/Payne style.

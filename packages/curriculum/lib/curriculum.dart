@@ -3,6 +3,8 @@ library;
 
 export 'src/catalog.dart';
 export 'src/exercises/accidental_exercises.dart';
+export 'src/exercises/chord_exercises.dart';
+export 'src/exercises/chord_teaching.dart';
 export 'src/exercises/exercise.dart';
 export 'src/exercises/interval_exercises.dart';
 export 'src/exercises/interval_teaching.dart';
@@ -11,6 +13,7 @@ export 'src/exercises/melody_rule.dart';
 export 'src/exercises/quiz.dart';
 export 'src/exercises/scale_exercises.dart';
 export 'src/exercises/scale_teaching.dart';
+export 'src/lessons/chords_triads.dart';
 export 'src/lessons/intervals_basics.dart';
 export 'src/lessons/keyboard_and_alphabet.dart';
 export 'src/lessons/scales_major_minor.dart';

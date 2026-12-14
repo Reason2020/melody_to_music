@@ -191,6 +191,61 @@ final class IncludesNote extends MelodyRule {
       : 'Include ${_note.displayName} at least once.';
 }
 
+/// Every note is a tone of [root] [typeId] (checked by sound, any octave):
+/// a melody that outlines the chord, like an arpeggio.
+final class StaysInChord extends MelodyRule {
+  const StaysInChord(this.root, this.typeId);
+
+  /// Spelled root, e.g. 'F4'.
+  final String root;
+  final String typeId;
+
+  Chord get chord => Chord(Note.parse(root), ChordType.byId(typeId)!);
+
+  @override
+  String get description =>
+      'Use only notes of ${chord.symbol} '
+      '(${chord.tones.map((n) => n.displayName).join(' ')}).';
+
+  @override
+  String? problemWith(List<int> melody) {
+    final c = chord;
+    for (final m in melody) {
+      if (!c.pitchClasses.contains(PitchClass(m))) {
+        final names = c.tones.map((n) => n.displayName).join(' ');
+        return '${Note.fromMidi(m).displayName} is not in ${c.symbol}. '
+            'Its notes are $names.';
+      }
+    }
+    return null;
+  }
+}
+
+/// Uses every tone of [root] [typeId] at least once, in any octave.
+final class UsesEveryChordTone extends MelodyRule {
+  const UsesEveryChordTone(this.root, this.typeId);
+
+  final String root;
+  final String typeId;
+
+  Chord get chord => Chord(Note.parse(root), ChordType.byId(typeId)!);
+
+  @override
+  String get description => 'Use every note of ${chord.symbol} at least once.';
+
+  @override
+  String? problemWith(List<int> melody) {
+    final played = {for (final m in melody) PitchClass(m)};
+    final missing = [
+      for (final t in chord.tones)
+        if (!played.contains(t.pitchClass)) t.displayName,
+    ];
+    return missing.isEmpty
+        ? null
+        : 'It does not use ${missing.join(' or ')} yet.';
+  }
+}
+
 bool _isNatural(Note note, NoteLetter letter) =>
     note.letter == letter && note.accidental == Accidental.natural;
 

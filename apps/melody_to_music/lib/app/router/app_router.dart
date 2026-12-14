@@ -9,6 +9,8 @@ import '../../features/learn/application/lesson_player_cubit.dart';
 import '../../features/learn/domain/progress_repository.dart';
 import '../../features/learn/presentation/learn_page.dart';
 import '../../features/learn/presentation/lesson_page.dart';
+import '../../features/playground/chord_explorer/application/chord_explorer_cubit.dart';
+import '../../features/playground/chord_explorer/presentation/chord_explorer_page.dart';
 import '../../features/playground/interval_explorer/application/interval_explorer_cubit.dart';
 import '../../features/playground/interval_explorer/presentation/interval_explorer_page.dart';
 import '../../features/playground/keyboard_explorer/application/keyboard_explorer_cubit.dart';
@@ -97,6 +99,14 @@ GoRouter createAppRouter() {
                     builder: (context, state) => BlocProvider(
                       create: (_) => ScaleExplorerCubit(getIt<AudioEngine>()),
                       child: const ScaleExplorerPage(),
+                    ),
+                  ),
+                  GoRoute(
+                    path: 'chords',
+                    parentNavigatorKey: rootKey,
+                    builder: (context, state) => BlocProvider(
+                      create: (_) => ChordExplorerCubit(getIt<AudioEngine>()),
+                      child: const ChordExplorerPage(),
                     ),
                   ),
                   GoRoute(

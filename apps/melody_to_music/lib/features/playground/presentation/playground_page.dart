@@ -47,6 +47,17 @@ class PlaygroundPage extends StatelessWidget {
               onTap: () => context.push(AppRoutes.scales),
             ),
           ),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.piano),
+              title: const Text('Chords'),
+              subtitle: const Text(
+                'Pick a root and a chord: see it spelled, invert it, hear it.',
+              ),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push(AppRoutes.chords),
+            ),
+          ),
           const SizedBox(height: 24),
           ListTile(
             leading: const Icon(Icons.science_outlined),

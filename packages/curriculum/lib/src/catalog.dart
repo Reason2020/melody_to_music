@@ -1,3 +1,4 @@
+import 'lessons/chords_triads.dart';
 import 'lessons/intervals_basics.dart';
 import 'lessons/keyboard_and_alphabet.dart';
 import 'lessons/scales_major_minor.dart';
@@ -11,6 +12,7 @@ abstract final class Curriculum {
     sharpsFlatsSteps,
     intervalsBasics,
     scalesMajorMinor,
+    chordsTriads,
   ];
 
   static Lesson? byId(String id) {

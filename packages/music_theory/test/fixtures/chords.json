@@ -1,0 +1,3704 @@
+{
+ "meta": {
+  "generator": "music21",
+  "music21Version": "10.5.2"
+ },
+ "cases": [
+  {
+   "root": "Cbb4",
+   "type": "major",
+   "tones": [
+    "Cbb",
+    "Ebb",
+    "Gbb"
+   ]
+  },
+  {
+   "root": "Cbb4",
+   "type": "minor",
+   "tones": null
+  },
+  {
+   "root": "Cbb4",
+   "type": "diminished",
+   "tones": null
+  },
+  {
+   "root": "Cbb4",
+   "type": "augmented",
+   "tones": [
+    "Cbb",
+    "Ebb",
+    "Gb"
+   ]
+  },
+  {
+   "root": "Cbb4",
+   "type": "sus2",
+   "tones": [
+    "Cbb",
+    "Dbb",
+    "Gbb"
+   ]
+  },
+  {
+   "root": "Cbb4",
+   "type": "sus4",
+   "tones": [
+    "Cbb",
+    "Fbb",
+    "Gbb"
+   ]
+  },
+  {
+   "root": "Cbb4",
+   "type": "major_seventh",
+   "tones": [
+    "Cbb",
+    "Ebb",
+    "Gbb",
+    "Bbb"
+   ]
+  },
+  {
+   "root": "Cbb4",
+   "type": "dominant_seventh",
+   "tones": null
+  },
+  {
+   "root": "Cbb4",
+   "type": "minor_seventh",
+   "tones": null
+  },
+  {
+   "root": "Cbb4",
+   "type": "half_diminished_seventh",
+   "tones": null
+  },
+  {
+   "root": "Cbb4",
+   "type": "diminished_seventh",
+   "tones": null
+  },
+  {
+   "root": "Cbb4",
+   "type": "minor_major_seventh",
+   "tones": null
+  },
+  {
+   "root": "Cb4",
+   "type": "major",
+   "tones": [
+    "Cb",
+    "Eb",
+    "Gb"
+   ]
+  },
+  {
+   "root": "Cb4",
+   "type": "minor",
+   "tones": [
+    "Cb",
+    "Ebb",
+    "Gb"
+   ]
+  },
+  {
+   "root": "Cb4",
+   "type": "diminished",
+   "tones": [
+    "Cb",
+    "Ebb",
+    "Gbb"
+   ]
+  },
+  {
+   "root": "Cb4",
+   "type": "augmented",
+   "tones": [
+    "Cb",
+    "Eb",
+    "G"
+   ]
+  },
+  {
+   "root": "Cb4",
+   "type": "sus2",
+   "tones": [
+    "Cb",
+    "Db",
+    "Gb"
+   ]
+  },
+  {
+   "root": "Cb4",
+   "type": "sus4",
+   "tones": [
+    "Cb",
+    "Fb",
+    "Gb"
+   ]
+  },
+  {
+   "root": "Cb4",
+   "type": "major_seventh",
+   "tones": [
+    "Cb",
+    "Eb",
+    "Gb",
+    "Bb"
+   ]
+  },
+  {
+   "root": "Cb4",
+   "type": "dominant_seventh",
+   "tones": [
+    "Cb",
+    "Eb",
+    "Gb",
+    "Bbb"
+   ]
+  },
+  {
+   "root": "Cb4",
+   "type": "minor_seventh",
+   "tones": [
+    "Cb",
+    "Ebb",
+    "Gb",
+    "Bbb"
+   ]
+  },
+  {
+   "root": "Cb4",
+   "type": "half_diminished_seventh",
+   "tones": [
+    "Cb",
+    "Ebb",
+    "Gbb",
+    "Bbb"
+   ]
+  },
+  {
+   "root": "Cb4",
+   "type": "diminished_seventh",
+   "tones": null
+  },
+  {
+   "root": "Cb4",
+   "type": "minor_major_seventh",
+   "tones": [
+    "Cb",
+    "Ebb",
+    "Gb",
+    "Bb"
+   ]
+  },
+  {
+   "root": "C4",
+   "type": "major",
+   "tones": [
+    "C",
+    "E",
+    "G"
+   ]
+  },
+  {
+   "root": "C4",
+   "type": "minor",
+   "tones": [
+    "C",
+    "Eb",
+    "G"
+   ]
+  },
+  {
+   "root": "C4",
+   "type": "diminished",
+   "tones": [
+    "C",
+    "Eb",
+    "Gb"
+   ]
+  },
+  {
+   "root": "C4",
+   "type": "augmented",
+   "tones": [
+    "C",
+    "E",
+    "G#"
+   ]
+  },
+  {
+   "root": "C4",
+   "type": "sus2",
+   "tones": [
+    "C",
+    "D",
+    "G"
+   ]
+  },
+  {
+   "root": "C4",
+   "type": "sus4",
+   "tones": [
+    "C",
+    "F",
+    "G"
+   ]
+  },
+  {
+   "root": "C4",
+   "type": "major_seventh",
+   "tones": [
+    "C",
+    "E",
+    "G",
+    "B"
+   ]
+  },
+  {
+   "root": "C4",
+   "type": "dominant_seventh",
+   "tones": [
+    "C",
+    "E",
+    "G",
+    "Bb"
+   ]
+  },
+  {
+   "root": "C4",
+   "type": "minor_seventh",
+   "tones": [
+    "C",
+    "Eb",
+    "G",
+    "Bb"
+   ]
+  },
+  {
+   "root": "C4",
+   "type": "half_diminished_seventh",
+   "tones": [
+    "C",
+    "Eb",
+    "Gb",
+    "Bb"
+   ]
+  },
+  {
+   "root": "C4",
+   "type": "diminished_seventh",
+   "tones": [
+    "C",
+    "Eb",
+    "Gb",
+    "Bbb"
+   ]
+  },
+  {
+   "root": "C4",
+   "type": "minor_major_seventh",
+   "tones": [
+    "C",
+    "Eb",
+    "G",
+    "B"
+   ]
+  },
+  {
+   "root": "C#4",
+   "type": "major",
+   "tones": [
+    "C#",
+    "E#",
+    "G#"
+   ]
+  },
+  {
+   "root": "C#4",
+   "type": "minor",
+   "tones": [
+    "C#",
+    "E",
+    "G#"
+   ]
+  },
+  {
+   "root": "C#4",
+   "type": "diminished",
+   "tones": [
+    "C#",
+    "E",
+    "G"
+   ]
+  },
+  {
+   "root": "C#4",
+   "type": "augmented",
+   "tones": [
+    "C#",
+    "E#",
+    "G##"
+   ]
+  },
+  {
+   "root": "C#4",
+   "type": "sus2",
+   "tones": [
+    "C#",
+    "D#",
+    "G#"
+   ]
+  },
+  {
+   "root": "C#4",
+   "type": "sus4",
+   "tones": [
+    "C#",
+    "F#",
+    "G#"
+   ]
+  },
+  {
+   "root": "C#4",
+   "type": "major_seventh",
+   "tones": [
+    "C#",
+    "E#",
+    "G#",
+    "B#"
+   ]
+  },
+  {
+   "root": "C#4",
+   "type": "dominant_seventh",
+   "tones": [
+    "C#",
+    "E#",
+    "G#",
+    "B"
+   ]
+  },
+  {
+   "root": "C#4",
+   "type": "minor_seventh",
+   "tones": [
+    "C#",
+    "E",
+    "G#",
+    "B"
+   ]
+  },
+  {
+   "root": "C#4",
+   "type": "half_diminished_seventh",
+   "tones": [
+    "C#",
+    "E",
+    "G",
+    "B"
+   ]
+  },
+  {
+   "root": "C#4",
+   "type": "diminished_seventh",
+   "tones": [
+    "C#",
+    "E",
+    "G",
+    "Bb"
+   ]
+  },
+  {
+   "root": "C#4",
+   "type": "minor_major_seventh",
+   "tones": [
+    "C#",
+    "E",
+    "G#",
+    "B#"
+   ]
+  },
+  {
+   "root": "C##4",
+   "type": "major",
+   "tones": [
+    "C##",
+    "E##",
+    "G##"
+   ]
+  },
+  {
+   "root": "C##4",
+   "type": "minor",
+   "tones": [
+    "C##",
+    "E#",
+    "G##"
+   ]
+  },
+  {
+   "root": "C##4",
+   "type": "diminished",
+   "tones": [
+    "C##",
+    "E#",
+    "G#"
+   ]
+  },
+  {
+   "root": "C##4",
+   "type": "augmented",
+   "tones": null
+  },
+  {
+   "root": "C##4",
+   "type": "sus2",
+   "tones": [
+    "C##",
+    "D##",
+    "G##"
+   ]
+  },
+  {
+   "root": "C##4",
+   "type": "sus4",
+   "tones": [
+    "C##",
+    "F##",
+    "G##"
+   ]
+  },
+  {
+   "root": "C##4",
+   "type": "major_seventh",
+   "tones": [
+    "C##",
+    "E##",
+    "G##",
+    "B##"
+   ]
+  },
+  {
+   "root": "C##4",
+   "type": "dominant_seventh",
+   "tones": [
+    "C##",
+    "E##",
+    "G##",
+    "B#"
+   ]
+  },
+  {
+   "root": "C##4",
+   "type": "minor_seventh",
+   "tones": [
+    "C##",
+    "E#",
+    "G##",
+    "B#"
+   ]
+  },
+  {
+   "root": "C##4",
+   "type": "half_diminished_seventh",
+   "tones": [
+    "C##",
+    "E#",
+    "G#",
+    "B#"
+   ]
+  },
+  {
+   "root": "C##4",
+   "type": "diminished_seventh",
+   "tones": [
+    "C##",
+    "E#",
+    "G#",
+    "B"
+   ]
+  },
+  {
+   "root": "C##4",
+   "type": "minor_major_seventh",
+   "tones": [
+    "C##",
+    "E#",
+    "G##",
+    "B##"
+   ]
+  },
+  {
+   "root": "Dbb4",
+   "type": "major",
+   "tones": [
+    "Dbb",
+    "Fb",
+    "Abb"
+   ]
+  },
+  {
+   "root": "Dbb4",
+   "type": "minor",
+   "tones": [
+    "Dbb",
+    "Fbb",
+    "Abb"
+   ]
+  },
+  {
+   "root": "Dbb4",
+   "type": "diminished",
+   "tones": null
+  },
+  {
+   "root": "Dbb4",
+   "type": "augmented",
+   "tones": [
+    "Dbb",
+    "Fb",
+    "Ab"
+   ]
+  },
+  {
+   "root": "Dbb4",
+   "type": "sus2",
+   "tones": [
+    "Dbb",
+    "Ebb",
+    "Abb"
+   ]
+  },
+  {
+   "root": "Dbb4",
+   "type": "sus4",
+   "tones": [
+    "Dbb",
+    "Gbb",
+    "Abb"
+   ]
+  },
+  {
+   "root": "Dbb4",
+   "type": "major_seventh",
+   "tones": [
+    "Dbb",
+    "Fb",
+    "Abb",
+    "Cb"
+   ]
+  },
+  {
+   "root": "Dbb4",
+   "type": "dominant_seventh",
+   "tones": [
+    "Dbb",
+    "Fb",
+    "Abb",
+    "Cbb"
+   ]
+  },
+  {
+   "root": "Dbb4",
+   "type": "minor_seventh",
+   "tones": [
+    "Dbb",
+    "Fbb",
+    "Abb",
+    "Cbb"
+   ]
+  },
+  {
+   "root": "Dbb4",
+   "type": "half_diminished_seventh",
+   "tones": null
+  },
+  {
+   "root": "Dbb4",
+   "type": "diminished_seventh",
+   "tones": null
+  },
+  {
+   "root": "Dbb4",
+   "type": "minor_major_seventh",
+   "tones": [
+    "Dbb",
+    "Fbb",
+    "Abb",
+    "Cb"
+   ]
+  },
+  {
+   "root": "Db4",
+   "type": "major",
+   "tones": [
+    "Db",
+    "F",
+    "Ab"
+   ]
+  },
+  {
+   "root": "Db4",
+   "type": "minor",
+   "tones": [
+    "Db",
+    "Fb",
+    "Ab"
+   ]
+  },
+  {
+   "root": "Db4",
+   "type": "diminished",
+   "tones": [
+    "Db",
+    "Fb",
+    "Abb"
+   ]
+  },
+  {
+   "root": "Db4",
+   "type": "augmented",
+   "tones": [
+    "Db",
+    "F",
+    "A"
+   ]
+  },
+  {
+   "root": "Db4",
+   "type": "sus2",
+   "tones": [
+    "Db",
+    "Eb",
+    "Ab"
+   ]
+  },
+  {
+   "root": "Db4",
+   "type": "sus4",
+   "tones": [
+    "Db",
+    "Gb",
+    "Ab"
+   ]
+  },
+  {
+   "root": "Db4",
+   "type": "major_seventh",
+   "tones": [
+    "Db",
+    "F",
+    "Ab",
+    "C"
+   ]
+  },
+  {
+   "root": "Db4",
+   "type": "dominant_seventh",
+   "tones": [
+    "Db",
+    "F",
+    "Ab",
+    "Cb"
+   ]
+  },
+  {
+   "root": "Db4",
+   "type": "minor_seventh",
+   "tones": [
+    "Db",
+    "Fb",
+    "Ab",
+    "Cb"
+   ]
+  },
+  {
+   "root": "Db4",
+   "type": "half_diminished_seventh",
+   "tones": [
+    "Db",
+    "Fb",
+    "Abb",
+    "Cb"
+   ]
+  },
+  {
+   "root": "Db4",
+   "type": "diminished_seventh",
+   "tones": [
+    "Db",
+    "Fb",
+    "Abb",
+    "Cbb"
+   ]
+  },
+  {
+   "root": "Db4",
+   "type": "minor_major_seventh",
+   "tones": [
+    "Db",
+    "Fb",
+    "Ab",
+    "C"
+   ]
+  },
+  {
+   "root": "D4",
+   "type": "major",
+   "tones": [
+    "D",
+    "F#",
+    "A"
+   ]
+  },
+  {
+   "root": "D4",
+   "type": "minor",
+   "tones": [
+    "D",
+    "F",
+    "A"
+   ]
+  },
+  {
+   "root": "D4",
+   "type": "diminished",
+   "tones": [
+    "D",
+    "F",
+    "Ab"
+   ]
+  },
+  {
+   "root": "D4",
+   "type": "augmented",
+   "tones": [
+    "D",
+    "F#",
+    "A#"
+   ]
+  },
+  {
+   "root": "D4",
+   "type": "sus2",
+   "tones": [
+    "D",
+    "E",
+    "A"
+   ]
+  },
+  {
+   "root": "D4",
+   "type": "sus4",
+   "tones": [
+    "D",
+    "G",
+    "A"
+   ]
+  },
+  {
+   "root": "D4",
+   "type": "major_seventh",
+   "tones": [
+    "D",
+    "F#",
+    "A",
+    "C#"
+   ]
+  },
+  {
+   "root": "D4",
+   "type": "dominant_seventh",
+   "tones": [
+    "D",
+    "F#",
+    "A",
+    "C"
+   ]
+  },
+  {
+   "root": "D4",
+   "type": "minor_seventh",
+   "tones": [
+    "D",
+    "F",
+    "A",
+    "C"
+   ]
+  },
+  {
+   "root": "D4",
+   "type": "half_diminished_seventh",
+   "tones": [
+    "D",
+    "F",
+    "Ab",
+    "C"
+   ]
+  },
+  {
+   "root": "D4",
+   "type": "diminished_seventh",
+   "tones": [
+    "D",
+    "F",
+    "Ab",
+    "Cb"
+   ]
+  },
+  {
+   "root": "D4",
+   "type": "minor_major_seventh",
+   "tones": [
+    "D",
+    "F",
+    "A",
+    "C#"
+   ]
+  },
+  {
+   "root": "D#4",
+   "type": "major",
+   "tones": [
+    "D#",
+    "F##",
+    "A#"
+   ]
+  },
+  {
+   "root": "D#4",
+   "type": "minor",
+   "tones": [
+    "D#",
+    "F#",
+    "A#"
+   ]
+  },
+  {
+   "root": "D#4",
+   "type": "diminished",
+   "tones": [
+    "D#",
+    "F#",
+    "A"
+   ]
+  },
+  {
+   "root": "D#4",
+   "type": "augmented",
+   "tones": [
+    "D#",
+    "F##",
+    "A##"
+   ]
+  },
+  {
+   "root": "D#4",
+   "type": "sus2",
+   "tones": [
+    "D#",
+    "E#",
+    "A#"
+   ]
+  },
+  {
+   "root": "D#4",
+   "type": "sus4",
+   "tones": [
+    "D#",
+    "G#",
+    "A#"
+   ]
+  },
+  {
+   "root": "D#4",
+   "type": "major_seventh",
+   "tones": [
+    "D#",
+    "F##",
+    "A#",
+    "C##"
+   ]
+  },
+  {
+   "root": "D#4",
+   "type": "dominant_seventh",
+   "tones": [
+    "D#",
+    "F##",
+    "A#",
+    "C#"
+   ]
+  },
+  {
+   "root": "D#4",
+   "type": "minor_seventh",
+   "tones": [
+    "D#",
+    "F#",
+    "A#",
+    "C#"
+   ]
+  },
+  {
+   "root": "D#4",
+   "type": "half_diminished_seventh",
+   "tones": [
+    "D#",
+    "F#",
+    "A",
+    "C#"
+   ]
+  },
+  {
+   "root": "D#4",
+   "type": "diminished_seventh",
+   "tones": [
+    "D#",
+    "F#",
+    "A",
+    "C"
+   ]
+  },
+  {
+   "root": "D#4",
+   "type": "minor_major_seventh",
+   "tones": [
+    "D#",
+    "F#",
+    "A#",
+    "C##"
+   ]
+  },
+  {
+   "root": "D##4",
+   "type": "major",
+   "tones": null
+  },
+  {
+   "root": "D##4",
+   "type": "minor",
+   "tones": [
+    "D##",
+    "F##",
+    "A##"
+   ]
+  },
+  {
+   "root": "D##4",
+   "type": "diminished",
+   "tones": [
+    "D##",
+    "F##",
+    "A#"
+   ]
+  },
+  {
+   "root": "D##4",
+   "type": "augmented",
+   "tones": null
+  },
+  {
+   "root": "D##4",
+   "type": "sus2",
+   "tones": [
+    "D##",
+    "E##",
+    "A##"
+   ]
+  },
+  {
+   "root": "D##4",
+   "type": "sus4",
+   "tones": [
+    "D##",
+    "G##",
+    "A##"
+   ]
+  },
+  {
+   "root": "D##4",
+   "type": "major_seventh",
+   "tones": null
+  },
+  {
+   "root": "D##4",
+   "type": "dominant_seventh",
+   "tones": null
+  },
+  {
+   "root": "D##4",
+   "type": "minor_seventh",
+   "tones": [
+    "D##",
+    "F##",
+    "A##",
+    "C##"
+   ]
+  },
+  {
+   "root": "D##4",
+   "type": "half_diminished_seventh",
+   "tones": [
+    "D##",
+    "F##",
+    "A#",
+    "C##"
+   ]
+  },
+  {
+   "root": "D##4",
+   "type": "diminished_seventh",
+   "tones": [
+    "D##",
+    "F##",
+    "A#",
+    "C#"
+   ]
+  },
+  {
+   "root": "D##4",
+   "type": "minor_major_seventh",
+   "tones": null
+  },
+  {
+   "root": "Ebb4",
+   "type": "major",
+   "tones": [
+    "Ebb",
+    "Gb",
+    "Bbb"
+   ]
+  },
+  {
+   "root": "Ebb4",
+   "type": "minor",
+   "tones": [
+    "Ebb",
+    "Gbb",
+    "Bbb"
+   ]
+  },
+  {
+   "root": "Ebb4",
+   "type": "diminished",
+   "tones": null
+  },
+  {
+   "root": "Ebb4",
+   "type": "augmented",
+   "tones": [
+    "Ebb",
+    "Gb",
+    "Bb"
+   ]
+  },
+  {
+   "root": "Ebb4",
+   "type": "sus2",
+   "tones": [
+    "Ebb",
+    "Fb",
+    "Bbb"
+   ]
+  },
+  {
+   "root": "Ebb4",
+   "type": "sus4",
+   "tones": [
+    "Ebb",
+    "Abb",
+    "Bbb"
+   ]
+  },
+  {
+   "root": "Ebb4",
+   "type": "major_seventh",
+   "tones": [
+    "Ebb",
+    "Gb",
+    "Bbb",
+    "Db"
+   ]
+  },
+  {
+   "root": "Ebb4",
+   "type": "dominant_seventh",
+   "tones": [
+    "Ebb",
+    "Gb",
+    "Bbb",
+    "Dbb"
+   ]
+  },
+  {
+   "root": "Ebb4",
+   "type": "minor_seventh",
+   "tones": [
+    "Ebb",
+    "Gbb",
+    "Bbb",
+    "Dbb"
+   ]
+  },
+  {
+   "root": "Ebb4",
+   "type": "half_diminished_seventh",
+   "tones": null
+  },
+  {
+   "root": "Ebb4",
+   "type": "diminished_seventh",
+   "tones": null
+  },
+  {
+   "root": "Ebb4",
+   "type": "minor_major_seventh",
+   "tones": [
+    "Ebb",
+    "Gbb",
+    "Bbb",
+    "Db"
+   ]
+  },
+  {
+   "root": "Eb4",
+   "type": "major",
+   "tones": [
+    "Eb",
+    "G",
+    "Bb"
+   ]
+  },
+  {
+   "root": "Eb4",
+   "type": "minor",
+   "tones": [
+    "Eb",
+    "Gb",
+    "Bb"
+   ]
+  },
+  {
+   "root": "Eb4",
+   "type": "diminished",
+   "tones": [
+    "Eb",
+    "Gb",
+    "Bbb"
+   ]
+  },
+  {
+   "root": "Eb4",
+   "type": "augmented",
+   "tones": [
+    "Eb",
+    "G",
+    "B"
+   ]
+  },
+  {
+   "root": "Eb4",
+   "type": "sus2",
+   "tones": [
+    "Eb",
+    "F",
+    "Bb"
+   ]
+  },
+  {
+   "root": "Eb4",
+   "type": "sus4",
+   "tones": [
+    "Eb",
+    "Ab",
+    "Bb"
+   ]
+  },
+  {
+   "root": "Eb4",
+   "type": "major_seventh",
+   "tones": [
+    "Eb",
+    "G",
+    "Bb",
+    "D"
+   ]
+  },
+  {
+   "root": "Eb4",
+   "type": "dominant_seventh",
+   "tones": [
+    "Eb",
+    "G",
+    "Bb",
+    "Db"
+   ]
+  },
+  {
+   "root": "Eb4",
+   "type": "minor_seventh",
+   "tones": [
+    "Eb",
+    "Gb",
+    "Bb",
+    "Db"
+   ]
+  },
+  {
+   "root": "Eb4",
+   "type": "half_diminished_seventh",
+   "tones": [
+    "Eb",
+    "Gb",
+    "Bbb",
+    "Db"
+   ]
+  },
+  {
+   "root": "Eb4",
+   "type": "diminished_seventh",
+   "tones": [
+    "Eb",
+    "Gb",
+    "Bbb",
+    "Dbb"
+   ]
+  },
+  {
+   "root": "Eb4",
+   "type": "minor_major_seventh",
+   "tones": [
+    "Eb",
+    "Gb",
+    "Bb",
+    "D"
+   ]
+  },
+  {
+   "root": "E4",
+   "type": "major",
+   "tones": [
+    "E",
+    "G#",
+    "B"
+   ]
+  },
+  {
+   "root": "E4",
+   "type": "minor",
+   "tones": [
+    "E",
+    "G",
+    "B"
+   ]
+  },
+  {
+   "root": "E4",
+   "type": "diminished",
+   "tones": [
+    "E",
+    "G",
+    "Bb"
+   ]
+  },
+  {
+   "root": "E4",
+   "type": "augmented",
+   "tones": [
+    "E",
+    "G#",
+    "B#"
+   ]
+  },
+  {
+   "root": "E4",
+   "type": "sus2",
+   "tones": [
+    "E",
+    "F#",
+    "B"
+   ]
+  },
+  {
+   "root": "E4",
+   "type": "sus4",
+   "tones": [
+    "E",
+    "A",
+    "B"
+   ]
+  },
+  {
+   "root": "E4",
+   "type": "major_seventh",
+   "tones": [
+    "E",
+    "G#",
+    "B",
+    "D#"
+   ]
+  },
+  {
+   "root": "E4",
+   "type": "dominant_seventh",
+   "tones": [
+    "E",
+    "G#",
+    "B",
+    "D"
+   ]
+  },
+  {
+   "root": "E4",
+   "type": "minor_seventh",
+   "tones": [
+    "E",
+    "G",
+    "B",
+    "D"
+   ]
+  },
+  {
+   "root": "E4",
+   "type": "half_diminished_seventh",
+   "tones": [
+    "E",
+    "G",
+    "Bb",
+    "D"
+   ]
+  },
+  {
+   "root": "E4",
+   "type": "diminished_seventh",
+   "tones": [
+    "E",
+    "G",
+    "Bb",
+    "Db"
+   ]
+  },
+  {
+   "root": "E4",
+   "type": "minor_major_seventh",
+   "tones": [
+    "E",
+    "G",
+    "B",
+    "D#"
+   ]
+  },
+  {
+   "root": "E#4",
+   "type": "major",
+   "tones": [
+    "E#",
+    "G##",
+    "B#"
+   ]
+  },
+  {
+   "root": "E#4",
+   "type": "minor",
+   "tones": [
+    "E#",
+    "G#",
+    "B#"
+   ]
+  },
+  {
+   "root": "E#4",
+   "type": "diminished",
+   "tones": [
+    "E#",
+    "G#",
+    "B"
+   ]
+  },
+  {
+   "root": "E#4",
+   "type": "augmented",
+   "tones": [
+    "E#",
+    "G##",
+    "B##"
+   ]
+  },
+  {
+   "root": "E#4",
+   "type": "sus2",
+   "tones": [
+    "E#",
+    "F##",
+    "B#"
+   ]
+  },
+  {
+   "root": "E#4",
+   "type": "sus4",
+   "tones": [
+    "E#",
+    "A#",
+    "B#"
+   ]
+  },
+  {
+   "root": "E#4",
+   "type": "major_seventh",
+   "tones": [
+    "E#",
+    "G##",
+    "B#",
+    "D##"
+   ]
+  },
+  {
+   "root": "E#4",
+   "type": "dominant_seventh",
+   "tones": [
+    "E#",
+    "G##",
+    "B#",
+    "D#"
+   ]
+  },
+  {
+   "root": "E#4",
+   "type": "minor_seventh",
+   "tones": [
+    "E#",
+    "G#",
+    "B#",
+    "D#"
+   ]
+  },
+  {
+   "root": "E#4",
+   "type": "half_diminished_seventh",
+   "tones": [
+    "E#",
+    "G#",
+    "B",
+    "D#"
+   ]
+  },
+  {
+   "root": "E#4",
+   "type": "diminished_seventh",
+   "tones": [
+    "E#",
+    "G#",
+    "B",
+    "D"
+   ]
+  },
+  {
+   "root": "E#4",
+   "type": "minor_major_seventh",
+   "tones": [
+    "E#",
+    "G#",
+    "B#",
+    "D##"
+   ]
+  },
+  {
+   "root": "E##4",
+   "type": "major",
+   "tones": null
+  },
+  {
+   "root": "E##4",
+   "type": "minor",
+   "tones": [
+    "E##",
+    "G##",
+    "B##"
+   ]
+  },
+  {
+   "root": "E##4",
+   "type": "diminished",
+   "tones": [
+    "E##",
+    "G##",
+    "B#"
+   ]
+  },
+  {
+   "root": "E##4",
+   "type": "augmented",
+   "tones": null
+  },
+  {
+   "root": "E##4",
+   "type": "sus2",
+   "tones": null
+  },
+  {
+   "root": "E##4",
+   "type": "sus4",
+   "tones": [
+    "E##",
+    "A##",
+    "B##"
+   ]
+  },
+  {
+   "root": "E##4",
+   "type": "major_seventh",
+   "tones": null
+  },
+  {
+   "root": "E##4",
+   "type": "dominant_seventh",
+   "tones": null
+  },
+  {
+   "root": "E##4",
+   "type": "minor_seventh",
+   "tones": [
+    "E##",
+    "G##",
+    "B##",
+    "D##"
+   ]
+  },
+  {
+   "root": "E##4",
+   "type": "half_diminished_seventh",
+   "tones": [
+    "E##",
+    "G##",
+    "B#",
+    "D##"
+   ]
+  },
+  {
+   "root": "E##4",
+   "type": "diminished_seventh",
+   "tones": [
+    "E##",
+    "G##",
+    "B#",
+    "D#"
+   ]
+  },
+  {
+   "root": "E##4",
+   "type": "minor_major_seventh",
+   "tones": null
+  },
+  {
+   "root": "Fbb4",
+   "type": "major",
+   "tones": [
+    "Fbb",
+    "Abb",
+    "Cbb"
+   ]
+  },
+  {
+   "root": "Fbb4",
+   "type": "minor",
+   "tones": null
+  },
+  {
+   "root": "Fbb4",
+   "type": "diminished",
+   "tones": null
+  },
+  {
+   "root": "Fbb4",
+   "type": "augmented",
+   "tones": [
+    "Fbb",
+    "Abb",
+    "Cb"
+   ]
+  },
+  {
+   "root": "Fbb4",
+   "type": "sus2",
+   "tones": [
+    "Fbb",
+    "Gbb",
+    "Cbb"
+   ]
+  },
+  {
+   "root": "Fbb4",
+   "type": "sus4",
+   "tones": null
+  },
+  {
+   "root": "Fbb4",
+   "type": "major_seventh",
+   "tones": [
+    "Fbb",
+    "Abb",
+    "Cbb",
+    "Ebb"
+   ]
+  },
+  {
+   "root": "Fbb4",
+   "type": "dominant_seventh",
+   "tones": null
+  },
+  {
+   "root": "Fbb4",
+   "type": "minor_seventh",
+   "tones": null
+  },
+  {
+   "root": "Fbb4",
+   "type": "half_diminished_seventh",
+   "tones": null
+  },
+  {
+   "root": "Fbb4",
+   "type": "diminished_seventh",
+   "tones": null
+  },
+  {
+   "root": "Fbb4",
+   "type": "minor_major_seventh",
+   "tones": null
+  },
+  {
+   "root": "Fb4",
+   "type": "major",
+   "tones": [
+    "Fb",
+    "Ab",
+    "Cb"
+   ]
+  },
+  {
+   "root": "Fb4",
+   "type": "minor",
+   "tones": [
+    "Fb",
+    "Abb",
+    "Cb"
+   ]
+  },
+  {
+   "root": "Fb4",
+   "type": "diminished",
+   "tones": [
+    "Fb",
+    "Abb",
+    "Cbb"
+   ]
+  },
+  {
+   "root": "Fb4",
+   "type": "augmented",
+   "tones": [
+    "Fb",
+    "Ab",
+    "C"
+   ]
+  },
+  {
+   "root": "Fb4",
+   "type": "sus2",
+   "tones": [
+    "Fb",
+    "Gb",
+    "Cb"
+   ]
+  },
+  {
+   "root": "Fb4",
+   "type": "sus4",
+   "tones": [
+    "Fb",
+    "Bbb",
+    "Cb"
+   ]
+  },
+  {
+   "root": "Fb4",
+   "type": "major_seventh",
+   "tones": [
+    "Fb",
+    "Ab",
+    "Cb",
+    "Eb"
+   ]
+  },
+  {
+   "root": "Fb4",
+   "type": "dominant_seventh",
+   "tones": [
+    "Fb",
+    "Ab",
+    "Cb",
+    "Ebb"
+   ]
+  },
+  {
+   "root": "Fb4",
+   "type": "minor_seventh",
+   "tones": [
+    "Fb",
+    "Abb",
+    "Cb",
+    "Ebb"
+   ]
+  },
+  {
+   "root": "Fb4",
+   "type": "half_diminished_seventh",
+   "tones": [
+    "Fb",
+    "Abb",
+    "Cbb",
+    "Ebb"
+   ]
+  },
+  {
+   "root": "Fb4",
+   "type": "diminished_seventh",
+   "tones": null
+  },
+  {
+   "root": "Fb4",
+   "type": "minor_major_seventh",
+   "tones": [
+    "Fb",
+    "Abb",
+    "Cb",
+    "Eb"
+   ]
+  },
+  {
+   "root": "F4",
+   "type": "major",
+   "tones": [
+    "F",
+    "A",
+    "C"
+   ]
+  },
+  {
+   "root": "F4",
+   "type": "minor",
+   "tones": [
+    "F",
+    "Ab",
+    "C"
+   ]
+  },
+  {
+   "root": "F4",
+   "type": "diminished",
+   "tones": [
+    "F",
+    "Ab",
+    "Cb"
+   ]
+  },
+  {
+   "root": "F4",
+   "type": "augmented",
+   "tones": [
+    "F",
+    "A",
+    "C#"
+   ]
+  },
+  {
+   "root": "F4",
+   "type": "sus2",
+   "tones": [
+    "F",
+    "G",
+    "C"
+   ]
+  },
+  {
+   "root": "F4",
+   "type": "sus4",
+   "tones": [
+    "F",
+    "Bb",
+    "C"
+   ]
+  },
+  {
+   "root": "F4",
+   "type": "major_seventh",
+   "tones": [
+    "F",
+    "A",
+    "C",
+    "E"
+   ]
+  },
+  {
+   "root": "F4",
+   "type": "dominant_seventh",
+   "tones": [
+    "F",
+    "A",
+    "C",
+    "Eb"
+   ]
+  },
+  {
+   "root": "F4",
+   "type": "minor_seventh",
+   "tones": [
+    "F",
+    "Ab",
+    "C",
+    "Eb"
+   ]
+  },
+  {
+   "root": "F4",
+   "type": "half_diminished_seventh",
+   "tones": [
+    "F",
+    "Ab",
+    "Cb",
+    "Eb"
+   ]
+  },
+  {
+   "root": "F4",
+   "type": "diminished_seventh",
+   "tones": [
+    "F",
+    "Ab",
+    "Cb",
+    "Ebb"
+   ]
+  },
+  {
+   "root": "F4",
+   "type": "minor_major_seventh",
+   "tones": [
+    "F",
+    "Ab",
+    "C",
+    "E"
+   ]
+  },
+  {
+   "root": "F#4",
+   "type": "major",
+   "tones": [
+    "F#",
+    "A#",
+    "C#"
+   ]
+  },
+  {
+   "root": "F#4",
+   "type": "minor",
+   "tones": [
+    "F#",
+    "A",
+    "C#"
+   ]
+  },
+  {
+   "root": "F#4",
+   "type": "diminished",
+   "tones": [
+    "F#",
+    "A",
+    "C"
+   ]
+  },
+  {
+   "root": "F#4",
+   "type": "augmented",
+   "tones": [
+    "F#",
+    "A#",
+    "C##"
+   ]
+  },
+  {
+   "root": "F#4",
+   "type": "sus2",
+   "tones": [
+    "F#",
+    "G#",
+    "C#"
+   ]
+  },
+  {
+   "root": "F#4",
+   "type": "sus4",
+   "tones": [
+    "F#",
+    "B",
+    "C#"
+   ]
+  },
+  {
+   "root": "F#4",
+   "type": "major_seventh",
+   "tones": [
+    "F#",
+    "A#",
+    "C#",
+    "E#"
+   ]
+  },
+  {
+   "root": "F#4",
+   "type": "dominant_seventh",
+   "tones": [
+    "F#",
+    "A#",
+    "C#",
+    "E"
+   ]
+  },
+  {
+   "root": "F#4",
+   "type": "minor_seventh",
+   "tones": [
+    "F#",
+    "A",
+    "C#",
+    "E"
+   ]
+  },
+  {
+   "root": "F#4",
+   "type": "half_diminished_seventh",
+   "tones": [
+    "F#",
+    "A",
+    "C",
+    "E"
+   ]
+  },
+  {
+   "root": "F#4",
+   "type": "diminished_seventh",
+   "tones": [
+    "F#",
+    "A",
+    "C",
+    "Eb"
+   ]
+  },
+  {
+   "root": "F#4",
+   "type": "minor_major_seventh",
+   "tones": [
+    "F#",
+    "A",
+    "C#",
+    "E#"
+   ]
+  },
+  {
+   "root": "F##4",
+   "type": "major",
+   "tones": [
+    "F##",
+    "A##",
+    "C##"
+   ]
+  },
+  {
+   "root": "F##4",
+   "type": "minor",
+   "tones": [
+    "F##",
+    "A#",
+    "C##"
+   ]
+  },
+  {
+   "root": "F##4",
+   "type": "diminished",
+   "tones": [
+    "F##",
+    "A#",
+    "C#"
+   ]
+  },
+  {
+   "root": "F##4",
+   "type": "augmented",
+   "tones": null
+  },
+  {
+   "root": "F##4",
+   "type": "sus2",
+   "tones": [
+    "F##",
+    "G##",
+    "C##"
+   ]
+  },
+  {
+   "root": "F##4",
+   "type": "sus4",
+   "tones": [
+    "F##",
+    "B#",
+    "C##"
+   ]
+  },
+  {
+   "root": "F##4",
+   "type": "major_seventh",
+   "tones": [
+    "F##",
+    "A##",
+    "C##",
+    "E##"
+   ]
+  },
+  {
+   "root": "F##4",
+   "type": "dominant_seventh",
+   "tones": [
+    "F##",
+    "A##",
+    "C##",
+    "E#"
+   ]
+  },
+  {
+   "root": "F##4",
+   "type": "minor_seventh",
+   "tones": [
+    "F##",
+    "A#",
+    "C##",
+    "E#"
+   ]
+  },
+  {
+   "root": "F##4",
+   "type": "half_diminished_seventh",
+   "tones": [
+    "F##",
+    "A#",
+    "C#",
+    "E#"
+   ]
+  },
+  {
+   "root": "F##4",
+   "type": "diminished_seventh",
+   "tones": [
+    "F##",
+    "A#",
+    "C#",
+    "E"
+   ]
+  },
+  {
+   "root": "F##4",
+   "type": "minor_major_seventh",
+   "tones": [
+    "F##",
+    "A#",
+    "C##",
+    "E##"
+   ]
+  },
+  {
+   "root": "Gbb4",
+   "type": "major",
+   "tones": [
+    "Gbb",
+    "Bbb",
+    "Dbb"
+   ]
+  },
+  {
+   "root": "Gbb4",
+   "type": "minor",
+   "tones": null
+  },
+  {
+   "root": "Gbb4",
+   "type": "diminished",
+   "tones": null
+  },
+  {
+   "root": "Gbb4",
+   "type": "augmented",
+   "tones": [
+    "Gbb",
+    "Bbb",
+    "Db"
+   ]
+  },
+  {
+   "root": "Gbb4",
+   "type": "sus2",
+   "tones": [
+    "Gbb",
+    "Abb",
+    "Dbb"
+   ]
+  },
+  {
+   "root": "Gbb4",
+   "type": "sus4",
+   "tones": [
+    "Gbb",
+    "Cbb",
+    "Dbb"
+   ]
+  },
+  {
+   "root": "Gbb4",
+   "type": "major_seventh",
+   "tones": [
+    "Gbb",
+    "Bbb",
+    "Dbb",
+    "Fb"
+   ]
+  },
+  {
+   "root": "Gbb4",
+   "type": "dominant_seventh",
+   "tones": [
+    "Gbb",
+    "Bbb",
+    "Dbb",
+    "Fbb"
+   ]
+  },
+  {
+   "root": "Gbb4",
+   "type": "minor_seventh",
+   "tones": null
+  },
+  {
+   "root": "Gbb4",
+   "type": "half_diminished_seventh",
+   "tones": null
+  },
+  {
+   "root": "Gbb4",
+   "type": "diminished_seventh",
+   "tones": null
+  },
+  {
+   "root": "Gbb4",
+   "type": "minor_major_seventh",
+   "tones": null
+  },
+  {
+   "root": "Gb4",
+   "type": "major",
+   "tones": [
+    "Gb",
+    "Bb",
+    "Db"
+   ]
+  },
+  {
+   "root": "Gb4",
+   "type": "minor",
+   "tones": [
+    "Gb",
+    "Bbb",
+    "Db"
+   ]
+  },
+  {
+   "root": "Gb4",
+   "type": "diminished",
+   "tones": [
+    "Gb",
+    "Bbb",
+    "Dbb"
+   ]
+  },
+  {
+   "root": "Gb4",
+   "type": "augmented",
+   "tones": [
+    "Gb",
+    "Bb",
+    "D"
+   ]
+  },
+  {
+   "root": "Gb4",
+   "type": "sus2",
+   "tones": [
+    "Gb",
+    "Ab",
+    "Db"
+   ]
+  },
+  {
+   "root": "Gb4",
+   "type": "sus4",
+   "tones": [
+    "Gb",
+    "Cb",
+    "Db"
+   ]
+  },
+  {
+   "root": "Gb4",
+   "type": "major_seventh",
+   "tones": [
+    "Gb",
+    "Bb",
+    "Db",
+    "F"
+   ]
+  },
+  {
+   "root": "Gb4",
+   "type": "dominant_seventh",
+   "tones": [
+    "Gb",
+    "Bb",
+    "Db",
+    "Fb"
+   ]
+  },
+  {
+   "root": "Gb4",
+   "type": "minor_seventh",
+   "tones": [
+    "Gb",
+    "Bbb",
+    "Db",
+    "Fb"
+   ]
+  },
+  {
+   "root": "Gb4",
+   "type": "half_diminished_seventh",
+   "tones": [
+    "Gb",
+    "Bbb",
+    "Dbb",
+    "Fb"
+   ]
+  },
+  {
+   "root": "Gb4",
+   "type": "diminished_seventh",
+   "tones": [
+    "Gb",
+    "Bbb",
+    "Dbb",
+    "Fbb"
+   ]
+  },
+  {
+   "root": "Gb4",
+   "type": "minor_major_seventh",
+   "tones": [
+    "Gb",
+    "Bbb",
+    "Db",
+    "F"
+   ]
+  },
+  {
+   "root": "G4",
+   "type": "major",
+   "tones": [
+    "G",
+    "B",
+    "D"
+   ]
+  },
+  {
+   "root": "G4",
+   "type": "minor",
+   "tones": [
+    "G",
+    "Bb",
+    "D"
+   ]
+  },
+  {
+   "root": "G4",
+   "type": "diminished",
+   "tones": [
+    "G",
+    "Bb",
+    "Db"
+   ]
+  },
+  {
+   "root": "G4",
+   "type": "augmented",
+   "tones": [
+    "G",
+    "B",
+    "D#"
+   ]
+  },
+  {
+   "root": "G4",
+   "type": "sus2",
+   "tones": [
+    "G",
+    "A",
+    "D"
+   ]
+  },
+  {
+   "root": "G4",
+   "type": "sus4",
+   "tones": [
+    "G",
+    "C",
+    "D"
+   ]
+  },
+  {
+   "root": "G4",
+   "type": "major_seventh",
+   "tones": [
+    "G",
+    "B",
+    "D",
+    "F#"
+   ]
+  },
+  {
+   "root": "G4",
+   "type": "dominant_seventh",
+   "tones": [
+    "G",
+    "B",
+    "D",
+    "F"
+   ]
+  },
+  {
+   "root": "G4",
+   "type": "minor_seventh",
+   "tones": [
+    "G",
+    "Bb",
+    "D",
+    "F"
+   ]
+  },
+  {
+   "root": "G4",
+   "type": "half_diminished_seventh",
+   "tones": [
+    "G",
+    "Bb",
+    "Db",
+    "F"
+   ]
+  },
+  {
+   "root": "G4",
+   "type": "diminished_seventh",
+   "tones": [
+    "G",
+    "Bb",
+    "Db",
+    "Fb"
+   ]
+  },
+  {
+   "root": "G4",
+   "type": "minor_major_seventh",
+   "tones": [
+    "G",
+    "Bb",
+    "D",
+    "F#"
+   ]
+  },
+  {
+   "root": "G#4",
+   "type": "major",
+   "tones": [
+    "G#",
+    "B#",
+    "D#"
+   ]
+  },
+  {
+   "root": "G#4",
+   "type": "minor",
+   "tones": [
+    "G#",
+    "B",
+    "D#"
+   ]
+  },
+  {
+   "root": "G#4",
+   "type": "diminished",
+   "tones": [
+    "G#",
+    "B",
+    "D"
+   ]
+  },
+  {
+   "root": "G#4",
+   "type": "augmented",
+   "tones": [
+    "G#",
+    "B#",
+    "D##"
+   ]
+  },
+  {
+   "root": "G#4",
+   "type": "sus2",
+   "tones": [
+    "G#",
+    "A#",
+    "D#"
+   ]
+  },
+  {
+   "root": "G#4",
+   "type": "sus4",
+   "tones": [
+    "G#",
+    "C#",
+    "D#"
+   ]
+  },
+  {
+   "root": "G#4",
+   "type": "major_seventh",
+   "tones": [
+    "G#",
+    "B#",
+    "D#",
+    "F##"
+   ]
+  },
+  {
+   "root": "G#4",
+   "type": "dominant_seventh",
+   "tones": [
+    "G#",
+    "B#",
+    "D#",
+    "F#"
+   ]
+  },
+  {
+   "root": "G#4",
+   "type": "minor_seventh",
+   "tones": [
+    "G#",
+    "B",
+    "D#",
+    "F#"
+   ]
+  },
+  {
+   "root": "G#4",
+   "type": "half_diminished_seventh",
+   "tones": [
+    "G#",
+    "B",
+    "D",
+    "F#"
+   ]
+  },
+  {
+   "root": "G#4",
+   "type": "diminished_seventh",
+   "tones": [
+    "G#",
+    "B",
+    "D",
+    "F"
+   ]
+  },
+  {
+   "root": "G#4",
+   "type": "minor_major_seventh",
+   "tones": [
+    "G#",
+    "B",
+    "D#",
+    "F##"
+   ]
+  },
+  {
+   "root": "G##4",
+   "type": "major",
+   "tones": [
+    "G##",
+    "B##",
+    "D##"
+   ]
+  },
+  {
+   "root": "G##4",
+   "type": "minor",
+   "tones": [
+    "G##",
+    "B#",
+    "D##"
+   ]
+  },
+  {
+   "root": "G##4",
+   "type": "diminished",
+   "tones": [
+    "G##",
+    "B#",
+    "D#"
+   ]
+  },
+  {
+   "root": "G##4",
+   "type": "augmented",
+   "tones": null
+  },
+  {
+   "root": "G##4",
+   "type": "sus2",
+   "tones": [
+    "G##",
+    "A##",
+    "D##"
+   ]
+  },
+  {
+   "root": "G##4",
+   "type": "sus4",
+   "tones": [
+    "G##",
+    "C##",
+    "D##"
+   ]
+  },
+  {
+   "root": "G##4",
+   "type": "major_seventh",
+   "tones": null
+  },
+  {
+   "root": "G##4",
+   "type": "dominant_seventh",
+   "tones": [
+    "G##",
+    "B##",
+    "D##",
+    "F##"
+   ]
+  },
+  {
+   "root": "G##4",
+   "type": "minor_seventh",
+   "tones": [
+    "G##",
+    "B#",
+    "D##",
+    "F##"
+   ]
+  },
+  {
+   "root": "G##4",
+   "type": "half_diminished_seventh",
+   "tones": [
+    "G##",
+    "B#",
+    "D#",
+    "F##"
+   ]
+  },
+  {
+   "root": "G##4",
+   "type": "diminished_seventh",
+   "tones": [
+    "G##",
+    "B#",
+    "D#",
+    "F#"
+   ]
+  },
+  {
+   "root": "G##4",
+   "type": "minor_major_seventh",
+   "tones": null
+  },
+  {
+   "root": "Abb4",
+   "type": "major",
+   "tones": [
+    "Abb",
+    "Cb",
+    "Ebb"
+   ]
+  },
+  {
+   "root": "Abb4",
+   "type": "minor",
+   "tones": [
+    "Abb",
+    "Cbb",
+    "Ebb"
+   ]
+  },
+  {
+   "root": "Abb4",
+   "type": "diminished",
+   "tones": null
+  },
+  {
+   "root": "Abb4",
+   "type": "augmented",
+   "tones": [
+    "Abb",
+    "Cb",
+    "Eb"
+   ]
+  },
+  {
+   "root": "Abb4",
+   "type": "sus2",
+   "tones": [
+    "Abb",
+    "Bbb",
+    "Ebb"
+   ]
+  },
+  {
+   "root": "Abb4",
+   "type": "sus4",
+   "tones": [
+    "Abb",
+    "Dbb",
+    "Ebb"
+   ]
+  },
+  {
+   "root": "Abb4",
+   "type": "major_seventh",
+   "tones": [
+    "Abb",
+    "Cb",
+    "Ebb",
+    "Gb"
+   ]
+  },
+  {
+   "root": "Abb4",
+   "type": "dominant_seventh",
+   "tones": [
+    "Abb",
+    "Cb",
+    "Ebb",
+    "Gbb"
+   ]
+  },
+  {
+   "root": "Abb4",
+   "type": "minor_seventh",
+   "tones": [
+    "Abb",
+    "Cbb",
+    "Ebb",
+    "Gbb"
+   ]
+  },
+  {
+   "root": "Abb4",
+   "type": "half_diminished_seventh",
+   "tones": null
+  },
+  {
+   "root": "Abb4",
+   "type": "diminished_seventh",
+   "tones": null
+  },
+  {
+   "root": "Abb4",
+   "type": "minor_major_seventh",
+   "tones": [
+    "Abb",
+    "Cbb",
+    "Ebb",
+    "Gb"
+   ]
+  },
+  {
+   "root": "Ab4",
+   "type": "major",
+   "tones": [
+    "Ab",
+    "C",
+    "Eb"
+   ]
+  },
+  {
+   "root": "Ab4",
+   "type": "minor",
+   "tones": [
+    "Ab",
+    "Cb",
+    "Eb"
+   ]
+  },
+  {
+   "root": "Ab4",
+   "type": "diminished",
+   "tones": [
+    "Ab",
+    "Cb",
+    "Ebb"
+   ]
+  },
+  {
+   "root": "Ab4",
+   "type": "augmented",
+   "tones": [
+    "Ab",
+    "C",
+    "E"
+   ]
+  },
+  {
+   "root": "Ab4",
+   "type": "sus2",
+   "tones": [
+    "Ab",
+    "Bb",
+    "Eb"
+   ]
+  },
+  {
+   "root": "Ab4",
+   "type": "sus4",
+   "tones": [
+    "Ab",
+    "Db",
+    "Eb"
+   ]
+  },
+  {
+   "root": "Ab4",
+   "type": "major_seventh",
+   "tones": [
+    "Ab",
+    "C",
+    "Eb",
+    "G"
+   ]
+  },
+  {
+   "root": "Ab4",
+   "type": "dominant_seventh",
+   "tones": [
+    "Ab",
+    "C",
+    "Eb",
+    "Gb"
+   ]
+  },
+  {
+   "root": "Ab4",
+   "type": "minor_seventh",
+   "tones": [
+    "Ab",
+    "Cb",
+    "Eb",
+    "Gb"
+   ]
+  },
+  {
+   "root": "Ab4",
+   "type": "half_diminished_seventh",
+   "tones": [
+    "Ab",
+    "Cb",
+    "Ebb",
+    "Gb"
+   ]
+  },
+  {
+   "root": "Ab4",
+   "type": "diminished_seventh",
+   "tones": [
+    "Ab",
+    "Cb",
+    "Ebb",
+    "Gbb"
+   ]
+  },
+  {
+   "root": "Ab4",
+   "type": "minor_major_seventh",
+   "tones": [
+    "Ab",
+    "Cb",
+    "Eb",
+    "G"
+   ]
+  },
+  {
+   "root": "A4",
+   "type": "major",
+   "tones": [
+    "A",
+    "C#",
+    "E"
+   ]
+  },
+  {
+   "root": "A4",
+   "type": "minor",
+   "tones": [
+    "A",
+    "C",
+    "E"
+   ]
+  },
+  {
+   "root": "A4",
+   "type": "diminished",
+   "tones": [
+    "A",
+    "C",
+    "Eb"
+   ]
+  },
+  {
+   "root": "A4",
+   "type": "augmented",
+   "tones": [
+    "A",
+    "C#",
+    "E#"
+   ]
+  },
+  {
+   "root": "A4",
+   "type": "sus2",
+   "tones": [
+    "A",
+    "B",
+    "E"
+   ]
+  },
+  {
+   "root": "A4",
+   "type": "sus4",
+   "tones": [
+    "A",
+    "D",
+    "E"
+   ]
+  },
+  {
+   "root": "A4",
+   "type": "major_seventh",
+   "tones": [
+    "A",
+    "C#",
+    "E",
+    "G#"
+   ]
+  },
+  {
+   "root": "A4",
+   "type": "dominant_seventh",
+   "tones": [
+    "A",
+    "C#",
+    "E",
+    "G"
+   ]
+  },
+  {
+   "root": "A4",
+   "type": "minor_seventh",
+   "tones": [
+    "A",
+    "C",
+    "E",
+    "G"
+   ]
+  },
+  {
+   "root": "A4",
+   "type": "half_diminished_seventh",
+   "tones": [
+    "A",
+    "C",
+    "Eb",
+    "G"
+   ]
+  },
+  {
+   "root": "A4",
+   "type": "diminished_seventh",
+   "tones": [
+    "A",
+    "C",
+    "Eb",
+    "Gb"
+   ]
+  },
+  {
+   "root": "A4",
+   "type": "minor_major_seventh",
+   "tones": [
+    "A",
+    "C",
+    "E",
+    "G#"
+   ]
+  },
+  {
+   "root": "A#4",
+   "type": "major",
+   "tones": [
+    "A#",
+    "C##",
+    "E#"
+   ]
+  },
+  {
+   "root": "A#4",
+   "type": "minor",
+   "tones": [
+    "A#",
+    "C#",
+    "E#"
+   ]
+  },
+  {
+   "root": "A#4",
+   "type": "diminished",
+   "tones": [
+    "A#",
+    "C#",
+    "E"
+   ]
+  },
+  {
+   "root": "A#4",
+   "type": "augmented",
+   "tones": [
+    "A#",
+    "C##",
+    "E##"
+   ]
+  },
+  {
+   "root": "A#4",
+   "type": "sus2",
+   "tones": [
+    "A#",
+    "B#",
+    "E#"
+   ]
+  },
+  {
+   "root": "A#4",
+   "type": "sus4",
+   "tones": [
+    "A#",
+    "D#",
+    "E#"
+   ]
+  },
+  {
+   "root": "A#4",
+   "type": "major_seventh",
+   "tones": [
+    "A#",
+    "C##",
+    "E#",
+    "G##"
+   ]
+  },
+  {
+   "root": "A#4",
+   "type": "dominant_seventh",
+   "tones": [
+    "A#",
+    "C##",
+    "E#",
+    "G#"
+   ]
+  },
+  {
+   "root": "A#4",
+   "type": "minor_seventh",
+   "tones": [
+    "A#",
+    "C#",
+    "E#",
+    "G#"
+   ]
+  },
+  {
+   "root": "A#4",
+   "type": "half_diminished_seventh",
+   "tones": [
+    "A#",
+    "C#",
+    "E",
+    "G#"
+   ]
+  },
+  {
+   "root": "A#4",
+   "type": "diminished_seventh",
+   "tones": [
+    "A#",
+    "C#",
+    "E",
+    "G"
+   ]
+  },
+  {
+   "root": "A#4",
+   "type": "minor_major_seventh",
+   "tones": [
+    "A#",
+    "C#",
+    "E#",
+    "G##"
+   ]
+  },
+  {
+   "root": "A##4",
+   "type": "major",
+   "tones": null
+  },
+  {
+   "root": "A##4",
+   "type": "minor",
+   "tones": [
+    "A##",
+    "C##",
+    "E##"
+   ]
+  },
+  {
+   "root": "A##4",
+   "type": "diminished",
+   "tones": [
+    "A##",
+    "C##",
+    "E#"
+   ]
+  },
+  {
+   "root": "A##4",
+   "type": "augmented",
+   "tones": null
+  },
+  {
+   "root": "A##4",
+   "type": "sus2",
+   "tones": [
+    "A##",
+    "B##",
+    "E##"
+   ]
+  },
+  {
+   "root": "A##4",
+   "type": "sus4",
+   "tones": [
+    "A##",
+    "D##",
+    "E##"
+   ]
+  },
+  {
+   "root": "A##4",
+   "type": "major_seventh",
+   "tones": null
+  },
+  {
+   "root": "A##4",
+   "type": "dominant_seventh",
+   "tones": null
+  },
+  {
+   "root": "A##4",
+   "type": "minor_seventh",
+   "tones": [
+    "A##",
+    "C##",
+    "E##",
+    "G##"
+   ]
+  },
+  {
+   "root": "A##4",
+   "type": "half_diminished_seventh",
+   "tones": [
+    "A##",
+    "C##",
+    "E#",
+    "G##"
+   ]
+  },
+  {
+   "root": "A##4",
+   "type": "diminished_seventh",
+   "tones": [
+    "A##",
+    "C##",
+    "E#",
+    "G#"
+   ]
+  },
+  {
+   "root": "A##4",
+   "type": "minor_major_seventh",
+   "tones": null
+  },
+  {
+   "root": "Bbb4",
+   "type": "major",
+   "tones": [
+    "Bbb",
+    "Db",
+    "Fb"
+   ]
+  },
+  {
+   "root": "Bbb4",
+   "type": "minor",
+   "tones": [
+    "Bbb",
+    "Dbb",
+    "Fb"
+   ]
+  },
+  {
+   "root": "Bbb4",
+   "type": "diminished",
+   "tones": [
+    "Bbb",
+    "Dbb",
+    "Fbb"
+   ]
+  },
+  {
+   "root": "Bbb4",
+   "type": "augmented",
+   "tones": [
+    "Bbb",
+    "Db",
+    "F"
+   ]
+  },
+  {
+   "root": "Bbb4",
+   "type": "sus2",
+   "tones": [
+    "Bbb",
+    "Cb",
+    "Fb"
+   ]
+  },
+  {
+   "root": "Bbb4",
+   "type": "sus4",
+   "tones": [
+    "Bbb",
+    "Ebb",
+    "Fb"
+   ]
+  },
+  {
+   "root": "Bbb4",
+   "type": "major_seventh",
+   "tones": [
+    "Bbb",
+    "Db",
+    "Fb",
+    "Ab"
+   ]
+  },
+  {
+   "root": "Bbb4",
+   "type": "dominant_seventh",
+   "tones": [
+    "Bbb",
+    "Db",
+    "Fb",
+    "Abb"
+   ]
+  },
+  {
+   "root": "Bbb4",
+   "type": "minor_seventh",
+   "tones": [
+    "Bbb",
+    "Dbb",
+    "Fb",
+    "Abb"
+   ]
+  },
+  {
+   "root": "Bbb4",
+   "type": "half_diminished_seventh",
+   "tones": [
+    "Bbb",
+    "Dbb",
+    "Fbb",
+    "Abb"
+   ]
+  },
+  {
+   "root": "Bbb4",
+   "type": "diminished_seventh",
+   "tones": null
+  },
+  {
+   "root": "Bbb4",
+   "type": "minor_major_seventh",
+   "tones": [
+    "Bbb",
+    "Dbb",
+    "Fb",
+    "Ab"
+   ]
+  },
+  {
+   "root": "Bb4",
+   "type": "major",
+   "tones": [
+    "Bb",
+    "D",
+    "F"
+   ]
+  },
+  {
+   "root": "Bb4",
+   "type": "minor",
+   "tones": [
+    "Bb",
+    "Db",
+    "F"
+   ]
+  },
+  {
+   "root": "Bb4",
+   "type": "diminished",
+   "tones": [
+    "Bb",
+    "Db",
+    "Fb"
+   ]
+  },
+  {
+   "root": "Bb4",
+   "type": "augmented",
+   "tones": [
+    "Bb",
+    "D",
+    "F#"
+   ]
+  },
+  {
+   "root": "Bb4",
+   "type": "sus2",
+   "tones": [
+    "Bb",
+    "C",
+    "F"
+   ]
+  },
+  {
+   "root": "Bb4",
+   "type": "sus4",
+   "tones": [
+    "Bb",
+    "Eb",
+    "F"
+   ]
+  },
+  {
+   "root": "Bb4",
+   "type": "major_seventh",
+   "tones": [
+    "Bb",
+    "D",
+    "F",
+    "A"
+   ]
+  },
+  {
+   "root": "Bb4",
+   "type": "dominant_seventh",
+   "tones": [
+    "Bb",
+    "D",
+    "F",
+    "Ab"
+   ]
+  },
+  {
+   "root": "Bb4",
+   "type": "minor_seventh",
+   "tones": [
+    "Bb",
+    "Db",
+    "F",
+    "Ab"
+   ]
+  },
+  {
+   "root": "Bb4",
+   "type": "half_diminished_seventh",
+   "tones": [
+    "Bb",
+    "Db",
+    "Fb",
+    "Ab"
+   ]
+  },
+  {
+   "root": "Bb4",
+   "type": "diminished_seventh",
+   "tones": [
+    "Bb",
+    "Db",
+    "Fb",
+    "Abb"
+   ]
+  },
+  {
+   "root": "Bb4",
+   "type": "minor_major_seventh",
+   "tones": [
+    "Bb",
+    "Db",
+    "F",
+    "A"
+   ]
+  },
+  {
+   "root": "B4",
+   "type": "major",
+   "tones": [
+    "B",
+    "D#",
+    "F#"
+   ]
+  },
+  {
+   "root": "B4",
+   "type": "minor",
+   "tones": [
+    "B",
+    "D",
+    "F#"
+   ]
+  },
+  {
+   "root": "B4",
+   "type": "diminished",
+   "tones": [
+    "B",
+    "D",
+    "F"
+   ]
+  },
+  {
+   "root": "B4",
+   "type": "augmented",
+   "tones": [
+    "B",
+    "D#",
+    "F##"
+   ]
+  },
+  {
+   "root": "B4",
+   "type": "sus2",
+   "tones": [
+    "B",
+    "C#",
+    "F#"
+   ]
+  },
+  {
+   "root": "B4",
+   "type": "sus4",
+   "tones": [
+    "B",
+    "E",
+    "F#"
+   ]
+  },
+  {
+   "root": "B4",
+   "type": "major_seventh",
+   "tones": [
+    "B",
+    "D#",
+    "F#",
+    "A#"
+   ]
+  },
+  {
+   "root": "B4",
+   "type": "dominant_seventh",
+   "tones": [
+    "B",
+    "D#",
+    "F#",
+    "A"
+   ]
+  },
+  {
+   "root": "B4",
+   "type": "minor_seventh",
+   "tones": [
+    "B",
+    "D",
+    "F#",
+    "A"
+   ]
+  },
+  {
+   "root": "B4",
+   "type": "half_diminished_seventh",
+   "tones": [
+    "B",
+    "D",
+    "F",
+    "A"
+   ]
+  },
+  {
+   "root": "B4",
+   "type": "diminished_seventh",
+   "tones": [
+    "B",
+    "D",
+    "F",
+    "Ab"
+   ]
+  },
+  {
+   "root": "B4",
+   "type": "minor_major_seventh",
+   "tones": [
+    "B",
+    "D",
+    "F#",
+    "A#"
+   ]
+  },
+  {
+   "root": "B#4",
+   "type": "major",
+   "tones": [
+    "B#",
+    "D##",
+    "F##"
+   ]
+  },
+  {
+   "root": "B#4",
+   "type": "minor",
+   "tones": [
+    "B#",
+    "D#",
+    "F##"
+   ]
+  },
+  {
+   "root": "B#4",
+   "type": "diminished",
+   "tones": [
+    "B#",
+    "D#",
+    "F#"
+   ]
+  },
+  {
+   "root": "B#4",
+   "type": "augmented",
+   "tones": null
+  },
+  {
+   "root": "B#4",
+   "type": "sus2",
+   "tones": [
+    "B#",
+    "C##",
+    "F##"
+   ]
+  },
+  {
+   "root": "B#4",
+   "type": "sus4",
+   "tones": [
+    "B#",
+    "E#",
+    "F##"
+   ]
+  },
+  {
+   "root": "B#4",
+   "type": "major_seventh",
+   "tones": [
+    "B#",
+    "D##",
+    "F##",
+    "A##"
+   ]
+  },
+  {
+   "root": "B#4",
+   "type": "dominant_seventh",
+   "tones": [
+    "B#",
+    "D##",
+    "F##",
+    "A#"
+   ]
+  },
+  {
+   "root": "B#4",
+   "type": "minor_seventh",
+   "tones": [
+    "B#",
+    "D#",
+    "F##",
+    "A#"
+   ]
+  },
+  {
+   "root": "B#4",
+   "type": "half_diminished_seventh",
+   "tones": [
+    "B#",
+    "D#",
+    "F#",
+    "A#"
+   ]
+  },
+  {
+   "root": "B#4",
+   "type": "diminished_seventh",
+   "tones": [
+    "B#",
+    "D#",
+    "F#",
+    "A"
+   ]
+  },
+  {
+   "root": "B#4",
+   "type": "minor_major_seventh",
+   "tones": [
+    "B#",
+    "D#",
+    "F##",
+    "A##"
+   ]
+  },
+  {
+   "root": "B##4",
+   "type": "major",
+   "tones": null
+  },
+  {
+   "root": "B##4",
+   "type": "minor",
+   "tones": null
+  },
+  {
+   "root": "B##4",
+   "type": "diminished",
+   "tones": [
+    "B##",
+    "D##",
+    "F##"
+   ]
+  },
+  {
+   "root": "B##4",
+   "type": "augmented",
+   "tones": null
+  },
+  {
+   "root": "B##4",
+   "type": "sus2",
+   "tones": null
+  },
+  {
+   "root": "B##4",
+   "type": "sus4",
+   "tones": null
+  },
+  {
+   "root": "B##4",
+   "type": "major_seventh",
+   "tones": null
+  },
+  {
+   "root": "B##4",
+   "type": "dominant_seventh",
+   "tones": null
+  },
+  {
+   "root": "B##4",
+   "type": "minor_seventh",
+   "tones": null
+  },
+  {
+   "root": "B##4",
+   "type": "half_diminished_seventh",
+   "tones": [
+    "B##",
+    "D##",
+    "F##",
+    "A##"
+   ]
+  },
+  {
+   "root": "B##4",
+   "type": "diminished_seventh",
+   "tones": [
+    "B##",
+    "D##",
+    "F##",
+    "A#"
+   ]
+  },
+  {
+   "root": "B##4",
+   "type": "minor_major_seventh",
+   "tones": null
+  }
+ ]
+}

@@ -111,4 +111,68 @@ void main() {
       });
     }
   });
+
+  group('oracle: chord spelling', () {
+    final cases = loadCases('chords.json');
+
+    // 35 roots (C𝄫 … B𝄪) × 12 types.
+    test('has cases', () => expect(cases, hasLength(420)));
+
+    for (final c in cases) {
+      final root = Note.parse(c['root']! as String);
+      final type = ChordType.byId(c['type']! as String)!;
+      final tones = (c['tones'] as List<Object?>?)?.cast<String>();
+      test('${c['root']} ${c['type']}', () {
+        if (tones == null) {
+          expect(
+            () => Chord(root, type),
+            throwsA(isA<SpellingOutOfRangeException>()),
+          );
+          return;
+        }
+        final chord = Chord(root, type);
+        expect([
+          for (final n in chord.tones)
+            '${n.letter.symbol}${n.accidental.ascii}',
+        ], tones);
+      });
+    }
+  });
+
+  group('oracle: chord identification', () {
+    final cases = loadCases('chord_identification.json');
+
+    // 21 roots (single accidentals) × 10 tertian types × every inversion,
+    // less the 11 voicings that need a triple accidental.
+    test('has cases', () => expect(cases, hasLength(745)));
+
+    for (final c in cases) {
+      final notes = [
+        for (final n in (c['notes']! as List<Object?>).cast<String>())
+          Note.parse(n),
+      ];
+      final type = ChordType.byId(c['type']! as String)!;
+      final inversion = c['inversion']! as int;
+      test('${c['notes']} = ${c['root']} ${c['type']} inv $inversion', () {
+        // music21 gives the root where it sounds in the voicing (an octave up
+        // once it is no longer the bass); ours is the root-position root.
+        final m21Root = Note.parse(c['root']! as String);
+        final found = Chord.identify(notes);
+        expect(found, hasLength(1));
+        final chord = found.single;
+        expect(chord.type, type);
+        expect(chord.inversion, inversion);
+        expect(
+          chord.root,
+          Note(
+            m21Root.letter,
+            m21Root.accidental,
+            m21Root.octave - (inversion == 0 ? 0 : 1),
+          ),
+        );
+        // Building the chord gives back the same voicing.
+        expect(chord.notes, notes);
+      });
+    }
+  });
 }

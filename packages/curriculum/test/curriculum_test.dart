@@ -95,6 +95,21 @@ void main() {
         }
       });
 
+      test('chord demos can be spelled and fit their keyboards', () {
+        for (final block in blocks.whereType<ChordDemoBlock>()) {
+          expect(block.chords, isNotEmpty);
+          for (final ref in block.chords) {
+            for (final note in ref.chord.notes) {
+              expect(
+                note.midi,
+                inInclusiveRange(block.firstMidi, block.lastMidi),
+                reason: '${ref.root} ${ref.typeId}',
+              );
+            }
+          }
+        }
+      });
+
       test('scale demos can be spelled and fit their keyboards', () {
         for (final block in blocks.whereType<ScaleDemoBlock>()) {
           expect(block.scales, isNotEmpty);
@@ -119,6 +134,13 @@ void main() {
             for (final q in questions) {
               for (final k in {...q.markedKeys, ...q.sound}) {
                 expect(k, inInclusiveRange(g.firstMidi, g.lastMidi));
+              }
+              if (q is KeysQuestion) {
+                for (final k in q.exampleAnswer) {
+                  expect(k, inInclusiveRange(g.firstMidi, g.lastMidi));
+                }
+                expect(q.check(q.exampleAnswer).correct, isTrue);
+                expect(q.check(const {}).correct, isFalse);
               }
               if (q is ChoiceQuestion) {
                 expect(q.options.toSet(), hasLength(q.options.length));

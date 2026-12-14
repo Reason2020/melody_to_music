@@ -15,6 +15,7 @@ final class ExerciseState extends Equatable {
     this.firstTryCorrect = 0,
     this.missedCurrent = false,
     this.wrongChoices = const {},
+    this.selectedKeys = const {},
   });
 
   final List<ExerciseQuestion> questions;
@@ -29,6 +30,9 @@ final class ExerciseState extends Equatable {
 
   /// Options already tried (wrongly) for the current choice question.
   final Set<int> wrongChoices;
+
+  /// Keys selected so far for the current [KeysQuestion].
+  final Set<int> selectedKeys;
 
   bool get done => index >= questions.length;
   ExerciseQuestion? get current => done ? null : questions[index];
@@ -46,6 +50,7 @@ final class ExerciseState extends Equatable {
     firstTryCorrect,
     missedCurrent,
     wrongChoices,
+    selectedKeys,
   ];
 }
 
@@ -85,6 +90,58 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     if (q is KeyQuestion && !state.answeredCorrectly) _apply(q.check(midi));
   }
 
+  /// Selects or deselects a key for a [KeysQuestion]; the key sounds either
+  /// way (the keyboard plays it).
+  void toggleKey(int midi) {
+    if (state.current is! KeysQuestion || state.answeredCorrectly) return;
+    final keys = state.selectedKeys.contains(midi)
+        ? ({...state.selectedKeys}..remove(midi))
+        : {...state.selectedKeys, midi};
+    emit(_copy(selectedKeys: keys));
+  }
+
+  void clearKeys() {
+    if (state.answeredCorrectly) return;
+    emit(_copy(selectedKeys: const {}));
+  }
+
+  /// Checks the selected keys; plays them together when they are right.
+  void checkKeys() {
+    final q = state.current;
+    if (q is! KeysQuestion ||
+        state.answeredCorrectly ||
+        state.selectedKeys.isEmpty) {
+      return;
+    }
+    final feedback = q.check(state.selectedKeys);
+    _apply(feedback);
+    if (feedback.correct) _playTogether(state.selectedKeys);
+  }
+
+  void _playTogether(Set<int> keys) {
+    if (!_audio.isReady) return;
+    _playback?.cancel();
+    _playback = _audio.schedule([
+      for (final midi in keys.toList()..sort())
+        ScheduledNote(
+          midi: midi,
+          offset: Duration.zero,
+          duration: const Duration(milliseconds: 1500),
+        ),
+    ]);
+  }
+
+  /// The current state with a new key selection.
+  ExerciseState _copy({required Set<int> selectedKeys}) => ExerciseState(
+    questions: state.questions,
+    index: state.index,
+    feedback: state.feedback,
+    firstTryCorrect: state.firstTryCorrect,
+    missedCurrent: state.missedCurrent,
+    wrongChoices: state.wrongChoices,
+    selectedKeys: selectedKeys,
+  );
+
   void choose(int option) {
     final q = state.current;
     if (q is ChoiceQuestion &&
@@ -106,6 +163,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
         wrongChoices: !feedback.correct && option != null
             ? {...state.wrongChoices, option}
             : state.wrongChoices,
+        selectedKeys: state.selectedKeys,
       ),
     );
   }
