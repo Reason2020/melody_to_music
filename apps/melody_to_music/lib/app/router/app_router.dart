@@ -9,6 +9,8 @@ import '../../features/learn/application/lesson_player_cubit.dart';
 import '../../features/learn/domain/progress_repository.dart';
 import '../../features/learn/presentation/learn_page.dart';
 import '../../features/learn/presentation/lesson_page.dart';
+import '../../features/playground/interval_explorer/application/interval_explorer_cubit.dart';
+import '../../features/playground/interval_explorer/presentation/interval_explorer_page.dart';
 import '../../features/playground/keyboard_explorer/application/keyboard_explorer_cubit.dart';
 import '../../features/playground/keyboard_explorer/presentation/keyboard_explorer_page.dart';
 import '../../features/playground/presentation/playground_page.dart';
@@ -76,6 +78,15 @@ GoRouter createAppRouter() {
                       create: (_) =>
                           KeyboardExplorerCubit(getIt<AudioEngine>()),
                       child: const KeyboardExplorerPage(),
+                    ),
+                  ),
+                  GoRoute(
+                    path: 'intervals',
+                    parentNavigatorKey: rootKey,
+                    builder: (context, state) => BlocProvider(
+                      create: (_) =>
+                          IntervalExplorerCubit(getIt<AudioEngine>()),
+                      child: const IntervalExplorerPage(),
                     ),
                   ),
                   GoRoute(

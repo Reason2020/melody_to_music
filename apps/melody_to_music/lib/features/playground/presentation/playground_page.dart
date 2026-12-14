@@ -25,6 +25,17 @@ class PlaygroundPage extends StatelessWidget {
               onTap: () => context.push(AppRoutes.keyboard),
             ),
           ),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.straighten),
+              title: const Text('Intervals'),
+              subtitle: const Text(
+                'Pick a note and an interval: see it spelled, hear it, invert it.',
+              ),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push(AppRoutes.intervals),
+            ),
+          ),
           const SizedBox(height: 24),
           ListTile(
             leading: const Icon(Icons.science_outlined),

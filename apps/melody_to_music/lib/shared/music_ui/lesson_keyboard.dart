@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:audio_engine/audio_engine.dart';
+import 'package:flutter/foundation.dart' show setEquals;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:music_theory/music_theory.dart';
@@ -42,10 +45,69 @@ class _LessonKeyboardState extends State<LessonKeyboard> {
   final _pan = ScrollController();
 
   @override
+  void initState() {
+    super.initState();
+    _scheduleReveal();
+  }
+
+  @override
+  void didUpdateWidget(LessonKeyboard old) {
+    super.didUpdateWidget(old);
+    if (!setEquals(
+      old.highlights.keys.toSet(),
+      widget.highlights.keys.toSet(),
+    )) {
+      _scheduleReveal();
+    }
+  }
+
+  @override
   void dispose() {
     _sounder.releaseAll();
     _pan.dispose();
     super.dispose();
+  }
+
+  /// When the keyboard pans, scrolls so the marked keys are in view (centred
+  /// on them), so a question never marks a key the learner cannot see.
+  void _scheduleReveal() {
+    if (widget.highlights.isEmpty) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_pan.hasClients) return;
+      final position = _pan.position;
+      final xs = [
+        for (final m in widget.highlights.keys)
+          if (m >= widget.firstMidi && m <= widget.lastMidi) _keyCentre(m),
+      ];
+      if (xs.isEmpty) return;
+      final lo = xs.reduce((a, b) => a < b ? a : b);
+      final hi = xs.reduce((a, b) => a > b ? a : b);
+      final view = position.viewportDimension;
+      final visible =
+          lo >= position.pixels + 20 && hi <= position.pixels + view - 20;
+      if (visible) return;
+      final target = ((lo + hi) / 2 - view / 2).clamp(
+        0.0,
+        position.maxScrollExtent,
+      );
+      unawaited(
+        _pan.animateTo(
+          target,
+          duration: const Duration(milliseconds: 250),
+          curve: Curves.easeOut,
+        ),
+      );
+    });
+  }
+
+  /// Horizontal centre of [midi] at the panned (minimum) key width.
+  double _keyCentre(int midi) {
+    var whites = 0;
+    for (var m = widget.firstMidi; m < midi; m++) {
+      if (!PitchClass(m).isBlackKey) whites++;
+    }
+    final w = widget.minWhiteKeyWidth;
+    return PitchClass(midi).isBlackKey ? whites * w : whites * w + w / 2;
   }
 
   static String? _label(int midi) {

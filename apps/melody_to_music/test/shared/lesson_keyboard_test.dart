@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:melody_to_music/shared/music_ui/lesson_keyboard.dart';
+import 'package:melody_to_music/shared/music_ui/piano_keyboard/piano_keyboard.dart';
 
 import '../helpers/fake_audio_engine.dart';
 
@@ -73,5 +74,35 @@ void main() {
     await tester.dragFrom(start + const Offset(40, 158), const Offset(150, 0));
     await tester.pumpAndSettle();
     expect(position.pixels, greaterThan(0));
+  });
+
+  testWidgets('scrolls marked keys into view', (tester) async {
+    audio = FakeAudioEngine();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: RepositoryProvider<AudioEngine>.value(
+          value: audio,
+          child: const Scaffold(
+            body: Center(
+              child: SizedBox(
+                width: 300,
+                child: LessonKeyboard(
+                  firstMidi: 48,
+                  lastMidi: 72,
+                  highlights: {
+                    72: KeyHighlight(color: Color(0xFF00FF00)), // C5, far right
+                  },
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final position = tester
+        .state<ScrollableState>(find.byType(Scrollable).last)
+        .position;
+    expect(position.pixels, position.maxScrollExtent);
   });
 }

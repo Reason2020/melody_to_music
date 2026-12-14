@@ -135,7 +135,7 @@ void main() {
     ].firstWhere((m) => Note.fromMidi(m).letter == letter);
 
     test('a wrong answer explains, allows retry, and does not score', () {
-      final c = ExerciseCubit(generator, random: Random(1));
+      final c = ExerciseCubit(generator, FakeAudioEngine(), random: Random(1));
       final q = c.state.current! as FindKeyQuestion;
       final wrong = keyFor(q.letter) == 60 ? 62 : 60;
       c.answerKey(wrong);
@@ -150,7 +150,7 @@ void main() {
     });
 
     test('all right first time scores 7 of 7', () {
-      final c = ExerciseCubit(generator, random: Random(2));
+      final c = ExerciseCubit(generator, FakeAudioEngine(), random: Random(2));
       while (!c.state.done) {
         c
           ..answerKey(keyFor((c.state.current! as FindKeyQuestion).letter))
@@ -162,11 +162,35 @@ void main() {
     test('name-the-key questions are answered with letters', () {
       final c = ExerciseCubit(
         const NameWhiteKeyExercise(firstMidi: 60, lastMidi: 72),
+        FakeAudioEngine(),
         random: Random(3),
       );
       final q = c.state.current! as NameKeyQuestion;
-      c.answerLetter(q.answer);
+      final wrong = (q.letters.indexOf(q.answer) + 1) % 7;
+      c
+        ..choose(wrong)
+        ..choose(wrong); // a repeated wrong choice is ignored
+      expect(c.state.wrongChoices, {wrong});
+      c.choose(q.letters.indexOf(q.answer));
       expect(c.state.answeredCorrectly, isTrue);
+    });
+
+    test('ear questions play when shown and on replay', () async {
+      final audio = FakeAudioEngine();
+      await audio.initialize();
+      final c = ExerciseCubit(
+        const HearIntervalExercise(intervalNames: ['M3', 'P5']),
+        audio,
+        random: Random(5),
+      )..start();
+      expect(audio.log, ['schedule 2']);
+      c.playCurrent();
+      expect(audio.log, ['schedule 2', 'schedule 2']);
+      final q = c.state.current! as HearIntervalQuestion;
+      c
+        ..choose(q.choices.indexOf(q.interval))
+        ..next();
+      expect(audio.log, hasLength(3));
     });
   });
 

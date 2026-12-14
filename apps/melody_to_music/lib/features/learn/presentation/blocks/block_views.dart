@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:audio_engine/audio_engine.dart';
 import 'package:curriculum/curriculum.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -12,6 +14,7 @@ import '../../application/keyboard_task_cubit.dart';
 import '../../application/listen_cubit.dart';
 import '../../application/quiz_cubit.dart';
 import '../../domain/lesson_progress.dart';
+import 'interval_block_views.dart';
 
 /// Builds the view for any lesson block.
 ///
@@ -41,6 +44,8 @@ class LessonBlockView extends StatelessWidget {
       final ExerciseBlock b => _ExerciseView(b, onCompleted, onScore),
       final QuizBlock b => _QuizView(b, onCompleted),
       final CompositionBlock b => _CompositionView(b, onCompleted),
+      final IntervalDemoBlock b => IntervalDemoView(b),
+      final IntervalTableBlock b => IntervalTableView(b),
     };
   }
 }
@@ -274,7 +279,7 @@ class _TaskView extends StatelessWidget {
   }
 }
 
-class _ExerciseView extends StatelessWidget {
+class _ExerciseView extends StatefulWidget {
   const _ExerciseView(this.block, this.onCompleted, this.onScore);
 
   final ExerciseBlock block;
@@ -282,17 +287,34 @@ class _ExerciseView extends StatelessWidget {
   final void Function(String exerciseId, ExerciseScore score) onScore;
 
   @override
+  State<_ExerciseView> createState() => _ExerciseViewState();
+}
+
+class _ExerciseViewState extends State<_ExerciseView> {
+  late final ExerciseCubit _cubit = ExerciseCubit(
+    widget.block.generator,
+    context.read<AudioEngine>(),
+  );
+
+  @override
+  void dispose() {
+    unawaited(_cubit.close());
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => ExerciseCubit(block.generator),
+    final block = widget.block;
+    return BlocProvider.value(
+      value: _cubit,
       child: BlocConsumer<ExerciseCubit, ExerciseState>(
         listenWhen: (before, after) => !before.done && after.done,
         listener: (_, state) {
-          onScore(block.id, state.score);
-          onCompleted();
+          widget.onScore(block.id, state.score);
+          widget.onCompleted();
         },
         builder: (context, state) {
-          final cubit = context.read<ExerciseCubit>();
+          final cubit = _cubit;
           final scheme = Theme.of(context).colorScheme;
           final text = Theme.of(context).textTheme;
           if (state.done) {
@@ -302,13 +324,13 @@ class _ExerciseView extends StatelessWidget {
                 positive: true,
                 text:
                     'Done: ${state.firstTryCorrect} of ${state.questions.length} '
-                    'right first time. Every mistake was a chance to learn the '
-                    'landmarks.',
+                    'right first time. Every mistake was a chance to learn.',
               ),
             );
           }
           final question = state.current!;
           final g = block.generator;
+          final hasStarted = state.index > 0 || state.feedback != null;
           return _ActivityCard(
             title:
                 '${block.title} · ${state.index + 1} of '
@@ -316,44 +338,52 @@ class _ExerciseView extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(question.prompt, style: text.titleMedium),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(question.prompt, style: text.titleMedium),
+                    ),
+                    if (question.sound.isNotEmpty)
+                      IconButton.filledTonal(
+                        tooltip: hasStarted ? 'Play again' : 'Play',
+                        onPressed: cubit.playCurrent,
+                        icon: const Icon(Icons.volume_up),
+                      ),
+                  ],
+                ),
                 const SizedBox(height: 8),
-                switch (question) {
-                  FindKeyQuestion() => LessonKeyboard(
+                if (question.showKeyboard)
+                  LessonKeyboard(
                     firstMidi: g.firstMidi,
                     lastMidi: g.lastMidi,
                     showLabels: false,
-                    onPlayed: cubit.answerKey,
+                    highlights: {
+                      for (final m in question.markedKeys)
+                        m: KeyHighlight(
+                          color: scheme.tertiaryContainer,
+                          badge: question is NameKeyQuestion ? '?' : null,
+                        ),
+                    },
+                    onPlayed: question is KeyQuestion ? cubit.answerKey : null,
                   ),
-                  NameKeyQuestion(:final midi) => Column(
+                if (question is ChoiceQuestion) ...[
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
                     children: [
-                      LessonKeyboard(
-                        firstMidi: g.firstMidi,
-                        lastMidi: g.lastMidi,
-                        showLabels: false,
-                        highlights: {
-                          midi: KeyHighlight(
-                            color: scheme.tertiaryContainer,
-                            badge: '?',
-                          ),
-                        },
-                      ),
-                      const SizedBox(height: 8),
-                      Wrap(
-                        spacing: 6,
-                        children: [
-                          for (final letter in question.options)
-                            OutlinedButton(
-                              onPressed: state.answeredCorrectly
-                                  ? null
-                                  : () => cubit.answerLetter(letter),
-                              child: Text(letter.symbol),
-                            ),
-                        ],
-                      ),
+                      for (final (i, option) in question.options.indexed)
+                        OutlinedButton(
+                          onPressed:
+                              state.answeredCorrectly ||
+                                  state.wrongChoices.contains(i)
+                              ? null
+                              : () => cubit.choose(i),
+                          child: Text(option),
+                        ),
                     ],
                   ),
-                },
+                ],
                 if (state.feedback case final f?)
                   FeedbackMessage(text: f.message, positive: f.correct),
                 if (state.answeredCorrectly)
