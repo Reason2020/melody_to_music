@@ -1,15 +1,39 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../shared/widgets/placeholder_view.dart';
+import '../../../app/router/app_routes.dart';
 
+/// Entry point to the Playground tools. Each milestone adds one.
 class PlaygroundPage extends StatelessWidget {
   const PlaygroundPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const PlaceholderView(
-      title: 'Playground',
-      message: 'The interactive keyboard arrives in milestone M3.',
+    return Scaffold(
+      appBar: AppBar(title: const Text('Playground')),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.piano),
+              title: const Text('Keyboard'),
+              subtitle: const Text(
+                'Play, name every key, and count half and whole steps.',
+              ),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push(AppRoutes.keyboard),
+            ),
+          ),
+          const SizedBox(height: 24),
+          ListTile(
+            leading: const Icon(Icons.science_outlined),
+            title: const Text('Audio Lab'),
+            subtitle: const Text('Developer test page for the audio engine'),
+            onTap: () => context.push(AppRoutes.audioLab),
+          ),
+        ],
+      ),
     );
   }
 }

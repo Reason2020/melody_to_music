@@ -8,6 +8,10 @@ environment:
   sdk: ^3.14.3
 
 dependencies:
+  audio_engine:
+    path: ../../packages/audio_engine
+  curriculum:
+    path: ../../packages/curriculum
   equatable: ^3.0.0
   flutter:
     sdk: flutter
@@ -17,12 +21,16 @@ dependencies:
   material_ui: ^1.1.0
   music_theory:
     path: ../../packages/music_theory
+  shared_preferences: ^2.5.6
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
   bloc_test: ^10.0.2
+  integration_test:
+    sdk: flutter
+  flutter_soloud: ^5.5.2
 
 flutter:
   uses-material-design: true

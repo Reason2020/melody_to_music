@@ -1,0 +1,227 @@
+import 'dart:math';
+
+import 'package:curriculum/curriculum.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:melody_to_music/core/error/failure.dart';
+import 'package:melody_to_music/core/error/result.dart';
+import 'package:melody_to_music/features/learn/application/composition_cubit.dart';
+import 'package:melody_to_music/features/learn/application/exercise_cubit.dart';
+import 'package:melody_to_music/features/learn/application/keyboard_task_cubit.dart';
+import 'package:melody_to_music/features/learn/application/lesson_player_cubit.dart';
+import 'package:melody_to_music/features/learn/application/quiz_cubit.dart';
+import 'package:melody_to_music/features/learn/data/key_value_store.dart';
+import 'package:melody_to_music/features/learn/data/local_progress_repository.dart';
+import 'package:melody_to_music/features/learn/domain/lesson_progress.dart';
+import 'package:melody_to_music/features/learn/domain/progress_repository.dart';
+import 'package:music_theory/music_theory.dart';
+
+import '../../helpers/fake_audio_engine.dart';
+
+class _FailingRepository implements ProgressRepository {
+  @override
+  Future<Result<LessonProgress>> load(String lessonId) async =>
+      const Err(StorageFailure('disk'));
+
+  @override
+  Future<Result<void>> save(LessonProgress progress) async =>
+      const Err(StorageFailure('disk'));
+}
+
+void main() {
+  const lesson = keyboardAndAlphabet;
+  final now = DateTime.utc(2026, 12, 14);
+
+  group('LessonPlayerCubit', () {
+    late LocalProgressRepository repo;
+
+    LessonPlayerCubit player() =>
+        LessonPlayerCubit(lesson: lesson, repository: repo, clock: () => now);
+
+    setUp(() => repo = LocalProgressRepository(InMemoryKeyValueStore()));
+
+    test(
+      'Learn has no required activities, so it can continue at once',
+      () async {
+        final c = player();
+        await c.start();
+        expect(c.state.sectionIndex, 0);
+        expect(c.state.canContinue, isTrue);
+      },
+    );
+
+    test('Experiment is gated until both keyboard tasks are done', () async {
+      final c = player();
+      await c.start();
+      await c.next();
+      expect(c.state.section.kind, SectionKind.experiment);
+      expect(c.state.remainingInSection, 2);
+      await c.next(); // ignored
+      expect(c.state.section.kind, SectionKind.experiment);
+      c
+        ..completeBlock(0)
+        ..completeBlock(1);
+      expect(c.state.canContinue, isTrue);
+    });
+
+    test('progress is saved and the lesson resumes where it stopped', () async {
+      final c = player();
+      await c.start();
+      await c.next(); // Learn done
+      final resumed = player();
+      await resumed.start();
+      expect(resumed.state.sectionIndex, 1);
+      expect(resumed.state.progress.completedSections, {0});
+    });
+
+    test('finishing the last section completes the lesson', () async {
+      final c = player();
+      await c.start();
+      for (var s = 0; s < lesson.sections.length; s++) {
+        for (final (i, b) in c.state.section.blocks.indexed) {
+          if (b.requiresCompletion) c.completeBlock(i);
+        }
+        await c.next();
+      }
+      expect(c.state.finished, isTrue);
+      expect(c.state.progress.completedAt, now);
+      final stored = (await repo.load(lesson.id)) as Ok<LessonProgress>;
+      expect(stored.value.isComplete, isTrue);
+    });
+
+    test('completed sections can be revisited without redoing them', () async {
+      final c = player();
+      await c.start();
+      await c.next();
+      c
+        ..completeBlock(0)
+        ..completeBlock(1);
+      await c.next();
+      c.goToSection(1);
+      expect(c.state.canContinue, isTrue);
+    });
+
+    test('sections not yet reached cannot be jumped to', () async {
+      final c = player();
+      await c.start();
+      c.goToSection(3);
+      expect(c.state.sectionIndex, 0);
+    });
+
+    test('storage failure is reported but the lesson still works', () async {
+      final c = LessonPlayerCubit(
+        lesson: lesson,
+        repository: _FailingRepository(),
+        clock: () => now,
+      );
+      await c.start();
+      expect(c.state.saveError, isNotNull);
+      await c.next();
+      expect(c.state.sectionIndex, 1);
+      expect(c.state.saveError, 'Progress could not be saved.');
+    });
+  });
+
+  group('ExerciseCubit', () {
+    const generator = FindWhiteKeyExercise(firstMidi: 60, lastMidi: 72);
+
+    int keyFor(NoteLetter letter) => [
+      60,
+      62,
+      64,
+      65,
+      67,
+      69,
+      71,
+    ].firstWhere((m) => Note.fromMidi(m).letter == letter);
+
+    test('a wrong answer explains, allows retry, and does not score', () {
+      final c = ExerciseCubit(generator, random: Random(1));
+      final q = c.state.current! as FindKeyQuestion;
+      final wrong = keyFor(q.letter) == 60 ? 62 : 60;
+      c.answerKey(wrong);
+      expect(c.state.feedback!.correct, isFalse);
+      c.next(); // cannot move on yet
+      expect(c.state.index, 0);
+      c
+        ..answerKey(keyFor(q.letter))
+        ..next();
+      expect(c.state.index, 1);
+      expect(c.state.firstTryCorrect, 0);
+    });
+
+    test('all right first time scores 7 of 7', () {
+      final c = ExerciseCubit(generator, random: Random(2));
+      while (!c.state.done) {
+        c
+          ..answerKey(keyFor((c.state.current! as FindKeyQuestion).letter))
+          ..next();
+      }
+      expect(c.state.score, const ExerciseScore(firstTryCorrect: 7, total: 7));
+    });
+
+    test('name-the-key questions are answered with letters', () {
+      final c = ExerciseCubit(
+        const NameWhiteKeyExercise(firstMidi: 60, lastMidi: 72),
+        random: Random(3),
+      );
+      final q = c.state.current! as NameKeyQuestion;
+      c.answerLetter(q.answer);
+      expect(c.state.answeredCorrectly, isTrue);
+    });
+  });
+
+  test('QuizCubit: wrong choices are remembered; right one moves on', () {
+    final quiz = keyboardAndAlphabet.sections[2].blocks
+        .whereType<QuizBlock>()
+        .single;
+    final c = QuizCubit(quiz.questions)..choose(0);
+    expect(c.state.wrongChoices, {0});
+    expect(c.state.answeredCorrectly, isFalse);
+    c
+      ..choose(quiz.questions[0].correctIndex)
+      ..next();
+    expect(c.state.index, 1);
+    expect(c.state.wrongChoices, isEmpty);
+  });
+
+  test('KeyboardTaskCubit: done when every target is played', () {
+    final c = KeyboardTaskCubit({48, 60, 72})
+      ..played(60)
+      ..played(61)
+      ..played(48);
+    expect(c.done, isFalse);
+    c.played(72);
+    expect(c.done, isTrue);
+  });
+
+  group('CompositionCubit', () {
+    const rules = [
+      LengthBetween(4, 8),
+      StartsOn(NoteLetter.c),
+      EndsOn(NoteLetter.c),
+    ];
+
+    test('a valid melody succeeds and is played back', () async {
+      final audio = FakeAudioEngine();
+      await audio.initialize();
+      final c = CompositionCubit(rules, audio);
+      [60, 64, 67, 72].forEach(c.addNote);
+      c.check();
+      expect(c.state.succeeded, isTrue);
+      expect(c.state.problems, isEmpty);
+      expect(audio.log, ['schedule 4']);
+    });
+
+    test('problems are listed; undo and clear edit the melody', () async {
+      final c = CompositionCubit(rules, FakeAudioEngine());
+      [62, 64].forEach(c.addNote);
+      c.check();
+      expect(c.state.succeeded, isFalse);
+      expect(c.state.problems, hasLength(3));
+      c.undo();
+      expect(c.state.notes, [62]);
+      c.clear();
+      expect(c.state.notes, isEmpty);
+    });
+  });
+}

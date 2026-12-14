@@ -1,0 +1,259 @@
+import 'dart:async';
+
+import 'package:audio_engine/audio_engine.dart';
+import 'package:curriculum/curriculum.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../application/lesson_player_cubit.dart';
+import 'blocks/block_views.dart';
+
+/// Plays one lesson: Learn → Experiment → Practice → Apply.
+class LessonPage extends StatefulWidget {
+  const LessonPage({super.key});
+
+  @override
+  State<LessonPage> createState() => _LessonPageState();
+}
+
+class _LessonPageState extends State<LessonPage> {
+  final _scroll = ScrollController();
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(context.read<AudioEngine>().initialize());
+    unawaited(context.read<LessonPlayerCubit>().start());
+  }
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocConsumer<LessonPlayerCubit, LessonPlayerState>(
+      listenWhen: (a, b) => a.sectionIndex != b.sectionIndex,
+      listener: (_, _) {
+        if (_scroll.hasClients) _scroll.jumpTo(0);
+      },
+      builder: (context, state) {
+        return Scaffold(
+          appBar: AppBar(
+            leading: const CloseButton(),
+            title: Text(state.lesson.title),
+          ),
+          body: state.loading
+              ? const Center(child: CircularProgressIndicator())
+              : state.finished
+              ? _Summary(state: state)
+              : _SectionView(state: state, scroll: _scroll),
+          bottomNavigationBar: state.loading || state.finished
+              ? null
+              : _BottomBar(state: state),
+        );
+      },
+    );
+  }
+}
+
+class _SectionView extends StatelessWidget {
+  const _SectionView({required this.state, required this.scroll});
+
+  final LessonPlayerState state;
+  final ScrollController scroll;
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<LessonPlayerCubit>();
+    final section = state.section;
+    return ListView(
+      controller: scroll,
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+      children: [
+        _Steps(state: state),
+        const SizedBox(height: 12),
+        if (state.sectionIndex == 0) ...[
+          _Objectives(lesson: state.lesson),
+          const SizedBox(height: 12),
+        ],
+        Text(section.title, style: Theme.of(context).textTheme.headlineSmall),
+        const SizedBox(height: 12),
+        for (final (i, block) in section.blocks.indexed)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: LessonBlockView(
+              key: ValueKey('${state.sectionIndex}:$i'),
+              block: block,
+              done: state.isBlockDone(i),
+              onCompleted: () => cubit.completeBlock(i),
+              onScore: cubit.recordScore,
+            ),
+          ),
+        if (state.saveError case final error?)
+          Text(
+            error,
+            style: TextStyle(color: Theme.of(context).colorScheme.error),
+          ),
+      ],
+    );
+  }
+}
+
+class _Steps extends StatelessWidget {
+  const _Steps({required this.state});
+
+  final LessonPlayerState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<LessonPlayerCubit>();
+    return Wrap(
+      spacing: 6,
+      runSpacing: 6,
+      children: [
+        for (final (i, section) in state.lesson.sections.indexed)
+          ChoiceChip(
+            label: Text(section.kind.label),
+            avatar: state.progress.completedSections.contains(i)
+                ? const Icon(Icons.check, size: 16)
+                : null,
+            selected: i == state.sectionIndex,
+            onSelected: (_) => cubit.goToSection(i),
+          ),
+      ],
+    );
+  }
+}
+
+class _Objectives extends StatelessWidget {
+  const _Objectives({required this.lesson});
+
+  final Lesson lesson;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card.filled(
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'In this lesson you will',
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
+            const SizedBox(height: 4),
+            for (final objective in lesson.objectives) Text('•  $objective'),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _BottomBar extends StatelessWidget {
+  const _BottomBar({required this.state});
+
+  final LessonPlayerState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<LessonPlayerCubit>();
+    final remaining = state.remainingInSection;
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (remaining > 0)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 4),
+                child: Text(
+                  'Finish $remaining more '
+                  '${remaining == 1 ? 'activity' : 'activities'} to continue',
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ),
+            Row(
+              children: [
+                if (state.sectionIndex > 0)
+                  TextButton(
+                    onPressed: () => cubit.goToSection(state.sectionIndex - 1),
+                    child: const Text('Back'),
+                  ),
+                const Spacer(),
+                FilledButton(
+                  onPressed: state.canContinue ? cubit.next : null,
+                  child: Text(
+                    state.isLastSection ? 'Finish lesson' : 'Continue',
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Summary extends StatelessWidget {
+  const _Summary({required this.state});
+
+  final LessonPlayerState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    final lesson = state.lesson;
+    final exercises = [
+      for (final s in lesson.sections) ...s.blocks.whereType<ExerciseBlock>(),
+    ];
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        Icon(
+          Icons.celebration_outlined,
+          size: 48,
+          color: Theme.of(context).colorScheme.primary,
+        ),
+        const SizedBox(height: 8),
+        Text(
+          'Lesson complete',
+          style: text.headlineSmall,
+          textAlign: TextAlign.center,
+        ),
+        const SizedBox(height: 16),
+        Text('You can now', style: text.titleSmall),
+        for (final objective in lesson.objectives) Text('✓  $objective'),
+        if (exercises.isNotEmpty) ...[
+          const SizedBox(height: 16),
+          Text('Your best scores', style: text.titleSmall),
+          for (final e in exercises)
+            if (state.progress.exerciseScores[e.id] case final s?)
+              Text(
+                '${e.title}: ${s.firstTryCorrect} of ${s.total} right first '
+                'time',
+              ),
+        ],
+        const SizedBox(height: 16),
+        Text('Sources', style: text.titleSmall),
+        for (final r in lesson.references)
+          Text('${r.title}: ${r.url}', style: text.bodySmall),
+        const SizedBox(height: 24),
+        FilledButton(
+          onPressed: () => Navigator.of(context).maybePop(),
+          child: const Text('Back to lessons'),
+        ),
+        TextButton(
+          onPressed: context.read<LessonPlayerCubit>().reviewFromStart,
+          child: const Text('Review this lesson'),
+        ),
+      ],
+    );
+  }
+}

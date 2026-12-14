@@ -12,4 +12,5 @@ history.
 | [0004](0004-local-first-no-backend.md) | Local-first; no backend in the MVP | Accepted |
 | [0005](0005-platforms-and-toolchain.md) | Target platforms and toolchain | Accepted |
 | [0006](0006-theory-oracle.md) | music21 as an independent test oracle | Accepted |
-| — | Audio playback technology | Pending M2 spike |
+| [0007](0007-audio-playback.md) | Audio playback: SoLoud with a sampled piano | Accepted (device listening tests pending) |
+| [0008](0008-curriculum-and-progress.md) | Lesson content as typed Dart; progress in shared_preferences | Accepted |

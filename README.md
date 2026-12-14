@@ -14,6 +14,9 @@ as learn → experiment → exercise → apply.
 |---|---|
 | `apps/melody_to_music` | Flutter app (iOS, Android, macOS) |
 | `packages/music_theory` | Pure Dart theory engine with its own test suite |
+| `packages/curriculum` | Lessons (typed Dart), exercise generators, answer checking |
+| `packages/audio_engine` | Note playback (`AudioEngine` interface, SoLoud + sampled piano) |
+| `tools/audio_assets` | Scripts that build and measure the audio assets |
 | `tools/theory_oracle` | music21 script that generates independent test fixtures |
 | `tools/check.sh` | Format + analyze + test for the whole workspace |
 | `docs/adr` | Architecture decisions |
@@ -26,7 +29,8 @@ Requires [FVM](https://fvm.app). The Flutter version is pinned in `.fvmrc`.
 ```sh
 fvm install            # installs the pinned Flutter
 fvm flutter pub get    # resolves the whole workspace
-tools/check.sh         # format, analyze, test
+tools/check.sh         # format, analyze, unit tests
+cd apps/melody_to_music && fvm flutter test integration_test -d macos  # real audio engine
 cd apps/melody_to_music && fvm flutter run -d macos
 ```
 

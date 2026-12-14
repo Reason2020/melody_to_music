@@ -1,0 +1,18 @@
+name: curriculum
+description: >-
+  Lesson content and exercise logic for Melody to Music: a typed lesson format,
+  seeded exercise generators and answer checking. Pure Dart.
+version: 0.1.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  music_theory:
+    path: ../music_theory
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  test: ^1.25.6

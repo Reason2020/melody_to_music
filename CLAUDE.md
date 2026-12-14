@@ -6,8 +6,11 @@
 - `packages/music_theory` must stay pure Dart with no runtime dependencies.
 - Theory changes need oracle fixtures (tools/theory_oracle) or hand tests that explain the source/convention.
 - Run `tools/check.sh` before reporting a milestone done; report actual results.
+- Audio: features use the `AudioEngine` interface only. Device tests: `cd apps/melody_to_music && fvm flutter test integration_test -d macos`.
+- Piano keys have fixed colours (`PianoColors`), never theme colours: dark mode inverted them once.
+- Lessons live in `packages/curriculum` (typed Dart, ADR 0008). Every musical claim in a lesson gets a test against `music_theory`.
 - Work milestone by milestone (roadmap below) and ask before major architectural commitments.
 
 ## Roadmap
-M0 foundation ✅ · M1 engine core (pitch ✅, interval ✅) · M2 audio spike · M3 keyboard + note ID ·
-M4 vertical-slice lesson · M5 intervals · M6 scales · M7 chords · M8 progressions · M9 lessons + polish
+M0 foundation ✅ · M1 engine core (pitch ✅, interval ✅) · M2 audio ✅ (Android untested) · M3 keyboard + note ID ✅ ·
+M4 vertical-slice lesson ✅ (see docs/milestones) · M5 intervals · M6 scales · M7 chords · M8 progressions · M9 lessons + polish

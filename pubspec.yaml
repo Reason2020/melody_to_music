@@ -8,3 +8,5 @@ environment:
 workspace:
   - apps/melody_to_music
   - packages/music_theory
+  - packages/audio_engine
+  - packages/curriculum

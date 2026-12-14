@@ -1,0 +1,124 @@
+import '../exercises/exercise.dart';
+import '../exercises/melody_rule.dart';
+import '../exercises/quiz.dart';
+
+/// One piece of a lesson section. Blocks are data; the app decides how to
+/// show them.
+sealed class LessonBlock {
+  const LessonBlock();
+
+  /// Whether the learner must finish this block before moving on.
+  bool get requiresCompletion => false;
+}
+
+/// Explanatory text. Paragraphs are separated by blank lines.
+final class TextBlock extends LessonBlock {
+  const TextBlock(this.text);
+
+  final String text;
+}
+
+/// A playable keyboard, optionally with marked keys, to look at and try.
+final class KeyboardDemoBlock extends LessonBlock {
+  const KeyboardDemoBlock({
+    required this.caption,
+    required this.firstMidi,
+    required this.lastMidi,
+    this.highlighted = const {},
+    this.showLabels = true,
+  });
+
+  final String caption;
+  final int firstMidi;
+  final int lastMidi;
+  final Set<int> highlighted;
+  final bool showLabels;
+}
+
+/// A short sequence to listen to, shown on a keyboard as it plays.
+final class ListenBlock extends LessonBlock {
+  const ListenBlock({
+    required this.caption,
+    required this.notes,
+    required this.firstMidi,
+    required this.lastMidi,
+    this.noteLength = const Duration(milliseconds: 500),
+  });
+
+  final String caption;
+  final List<int> notes;
+  final int firstMidi;
+  final int lastMidi;
+  final Duration noteLength;
+}
+
+/// "Find and play every C": done when every target key has been played.
+/// Wrong keys simply sound; there is no penalty.
+final class KeyboardTaskBlock extends LessonBlock {
+  const KeyboardTaskBlock({
+    required this.instruction,
+    required this.targets,
+    required this.firstMidi,
+    required this.lastMidi,
+    required this.successMessage,
+    this.showLabels = false,
+  });
+
+  final String instruction;
+  final Set<int> targets;
+  final int firstMidi;
+  final int lastMidi;
+  final String successMessage;
+  final bool showLabels;
+
+  @override
+  bool get requiresCompletion => true;
+}
+
+/// A set of generated questions answered on the keyboard or by choice.
+final class ExerciseBlock extends LessonBlock {
+  const ExerciseBlock({
+    required this.id,
+    required this.title,
+    required this.generator,
+  });
+
+  /// Stable id within the lesson; scores are stored under it.
+  final String id;
+  final String title;
+  final ExerciseGenerator generator;
+
+  @override
+  bool get requiresCompletion => true;
+}
+
+/// Knowledge check: multiple-choice questions with explanations.
+final class QuizBlock extends LessonBlock {
+  const QuizBlock({required this.title, required this.questions});
+
+  final String title;
+  final List<QuizQuestion> questions;
+
+  @override
+  bool get requiresCompletion => true;
+}
+
+/// A small composition task checked against rules, then played back.
+final class CompositionBlock extends LessonBlock {
+  const CompositionBlock({
+    required this.instruction,
+    required this.rules,
+    required this.firstMidi,
+    required this.lastMidi,
+    required this.successMessage,
+  });
+
+  final String instruction;
+  final List<MelodyRule> rules;
+  final int firstMidi;
+  final int lastMidi;
+  final String successMessage;
+
+  @override
+  bool get requiresCompletion => true;
+}

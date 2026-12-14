@@ -18,10 +18,16 @@ echo "==> format"
 "$DART" format --output=none --set-exit-if-changed apps packages
 
 echo "==> analyze"
-"$FLUTTER" analyze --fatal-infos apps/melody_to_music packages/music_theory
+"$FLUTTER" analyze --fatal-infos apps/melody_to_music packages/music_theory packages/audio_engine packages/curriculum
 
 echo "==> test: music_theory"
 (cd packages/music_theory && "../../$DART" test --reporter=failures-only)
+
+echo "==> test: curriculum"
+(cd packages/curriculum && "../../$DART" test --reporter=failures-only)
+
+echo "==> test: audio_engine"
+(cd packages/audio_engine && "../../$FLUTTER" test --reporter=failures-only)
 
 echo "==> test: app"
 (cd apps/melody_to_music && "../../$FLUTTER" test --reporter=failures-only)

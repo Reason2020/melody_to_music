@@ -1,15 +1,58 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../shared/widgets/placeholder_view.dart';
+import '../../learn/application/lesson_catalog_cubit.dart';
 
 class ProgressPage extends StatelessWidget {
   const ProgressPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const PlaceholderView(
-      title: 'Progress',
-      message: 'Learning progress arrives in milestone M4.',
+    return Scaffold(
+      appBar: AppBar(title: const Text('Progress')),
+      body: BlocBuilder<LessonCatalogCubit, List<LessonEntry>>(
+        builder: (context, entries) {
+          final done = entries.where((e) => e.progress.isComplete).length;
+          return ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              Text(
+                '$done of ${entries.length} '
+                'lesson${entries.length == 1 ? '' : 's'} completed',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              const SizedBox(height: 12),
+              for (final entry in entries)
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          entry.lesson.title,
+                          style: Theme.of(context).textTheme.titleSmall,
+                        ),
+                        const SizedBox(height: 4),
+                        LinearProgressIndicator(
+                          value:
+                              entry.progress.completedSections.length /
+                              entry.lesson.sections.length,
+                        ),
+                        const SizedBox(height: 4),
+                        for (final s in entry.progress.exerciseScores.entries)
+                          Text(
+                            '${s.key}: ${s.value.firstTryCorrect}/'
+                            '${s.value.total} first time',
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+            ],
+          );
+        },
+      ),
     );
   }
 }
