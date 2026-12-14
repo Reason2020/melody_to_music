@@ -2,10 +2,15 @@
 library;
 
 export 'src/catalog.dart';
+export 'src/exercises/accidental_exercises.dart';
 export 'src/exercises/exercise.dart';
+export 'src/exercises/interval_exercises.dart';
+export 'src/exercises/interval_teaching.dart';
 export 'src/exercises/keyboard_landmarks.dart';
 export 'src/exercises/melody_rule.dart';
 export 'src/exercises/quiz.dart';
+export 'src/lessons/intervals_basics.dart';
 export 'src/lessons/keyboard_and_alphabet.dart';
+export 'src/lessons/sharps_flats_steps.dart';
 export 'src/model/lesson.dart';
 export 'src/model/lesson_block.dart';

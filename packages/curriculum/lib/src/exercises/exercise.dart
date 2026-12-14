@@ -14,14 +14,47 @@ final class AnswerFeedback {
 }
 
 /// One question of an exercise.
+///
+/// A question can mark keys on the keyboard and play sounds; it is answered
+/// either on the keyboard ([KeyQuestion]) or by picking an option
+/// ([ChoiceQuestion]).
 sealed class ExerciseQuestion {
   const ExerciseQuestion();
 
   String get prompt;
+
+  /// Keys marked on the keyboard while the question is shown.
+  Set<int> get markedKeys => const {};
+
+  /// Notes played when the question appears (and on "play again").
+  List<int> get sound => const [];
+
+  /// Whether [sound] is played together (harmonic) or one after another.
+  bool get harmonic => false;
+
+  /// Whether to show the keyboard. Ear-training questions hide it so the
+  /// answer is not visible.
+  bool get showKeyboard => true;
+}
+
+/// Answered by pressing a key.
+abstract class KeyQuestion extends ExerciseQuestion {
+  const KeyQuestion();
+
+  AnswerFeedback check(int midi);
+}
+
+/// Answered by choosing one of [options].
+abstract class ChoiceQuestion extends ExerciseQuestion {
+  const ChoiceQuestion();
+
+  List<String> get options;
+
+  AnswerFeedback choose(int index);
 }
 
 /// "Play a D": answered by pressing a key. Any octave counts.
-final class FindKeyQuestion extends ExerciseQuestion {
+final class FindKeyQuestion extends KeyQuestion {
   const FindKeyQuestion(this.letter);
 
   final NoteLetter letter;
@@ -29,6 +62,7 @@ final class FindKeyQuestion extends ExerciseQuestion {
   @override
   String get prompt => 'Play ${_article(letter)} ${letter.symbol}.';
 
+  @override
   AnswerFeedback check(int midi) {
     if (PitchClass(midi).isBlackKey) {
       final sharp = Note.fromMidi(midi).displayName;
@@ -59,7 +93,7 @@ final class FindKeyQuestion extends ExerciseQuestion {
 
 /// "Which note is this?": a white key is marked and the learner picks its
 /// letter.
-final class NameKeyQuestion extends ExerciseQuestion {
+final class NameKeyQuestion extends ChoiceQuestion {
   const NameKeyQuestion(this.midi);
 
   /// A white key.
@@ -70,8 +104,17 @@ final class NameKeyQuestion extends ExerciseQuestion {
   @override
   String get prompt => 'Which note is the marked key?';
 
-  /// The choices offered, in alphabet order starting from C.
-  List<NoteLetter> get options => NoteLetter.values;
+  @override
+  Set<int> get markedKeys => {midi};
+
+  /// The letters offered, in alphabet order starting from C.
+  List<NoteLetter> get letters => NoteLetter.values;
+
+  @override
+  List<String> get options => [for (final l in letters) l.symbol];
+
+  @override
+  AnswerFeedback choose(int index) => check(letters[index]);
 
   AnswerFeedback check(NoteLetter chosen) => chosen == answer
       ? AnswerFeedback(
@@ -88,7 +131,7 @@ final class NameKeyQuestion extends ExerciseQuestion {
 
 /// Produces the questions of an exercise. Generation is seeded so that a
 /// given seed always gives the same questions (reproducible and testable).
-sealed class ExerciseGenerator {
+abstract class ExerciseGenerator {
   const ExerciseGenerator();
 
   /// The keyboard range the questions use.

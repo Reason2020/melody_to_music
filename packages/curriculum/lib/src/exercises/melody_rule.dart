@@ -84,6 +84,65 @@ final class EndsOn extends MelodyRule {
   }
 }
 
+/// Every move is a half step or a whole step.
+final class StepsOnly extends MelodyRule {
+  const StepsOnly();
+
+  @override
+  String get description => 'Move only by half steps or whole steps.';
+
+  @override
+  String? problemWith(List<int> melody) {
+    for (var i = 1; i < melody.length; i++) {
+      final size = (melody[i] - melody[i - 1]).abs();
+      if (size < 1 || size > 2) {
+        final a = Note.fromMidi(melody[i - 1]).displayName;
+        final b = Note.fromMidi(melody[i]).displayName;
+        return size == 0
+            ? '$a is repeated; move to a neighbouring key instead.'
+            : '$a to $b is $size semitones, a leap. Move by 1 or 2.';
+      }
+    }
+    return null;
+  }
+}
+
+final class IncludesBlackKey extends MelodyRule {
+  const IncludesBlackKey();
+
+  @override
+  String get description => 'Use at least one black key.';
+
+  @override
+  String? problemWith(List<int> melody) =>
+      melody.any((m) => PitchClass(m).isBlackKey)
+      ? null
+      : 'Use at least one black key (a sharp or flat).';
+}
+
+/// Contains at least one move (up or down) of one of [semitones].
+///
+/// Combine with [WhiteKeysOnly] when the sizes stand for named intervals: on
+/// white keys, 3 semitones is always a minor 3rd, 4 a major 3rd and 7 a
+/// perfect 5th, so the count and the name agree.
+final class IncludesLeap extends MelodyRule {
+  const IncludesLeap(this.semitones, this.name);
+
+  final Set<int> semitones;
+  final String name;
+
+  @override
+  String get description => 'Include at least one $name (up or down).';
+
+  @override
+  String? problemWith(List<int> melody) {
+    for (var i = 1; i < melody.length; i++) {
+      if (semitones.contains((melody[i] - melody[i - 1]).abs())) return null;
+    }
+    return 'Include a $name somewhere (up or down).';
+  }
+}
+
 bool _isNatural(Note note, NoteLetter letter) =>
     note.letter == letter && note.accidental == Accidental.natural;
 

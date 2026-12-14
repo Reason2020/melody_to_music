@@ -52,6 +52,36 @@ final class ListenBlock extends LessonBlock {
   final Duration noteLength;
 }
 
+/// Intervals from one root: tap an interval to hear it and see it.
+final class IntervalDemoBlock extends LessonBlock {
+  const IntervalDemoBlock({
+    required this.caption,
+    required this.root,
+    required this.intervalNames,
+    required this.firstMidi,
+    required this.lastMidi,
+  });
+
+  final String caption;
+
+  /// Spelled root, e.g. 'C4'.
+  final String root;
+
+  /// e.g. ['M2', 'M3', 'P4', 'P5'].
+  final List<String> intervalNames;
+  final int firstMidi;
+  final int lastMidi;
+}
+
+/// A table of intervals and their sizes. Sizes are computed by the theory
+/// engine when shown, never written by hand.
+final class IntervalTableBlock extends LessonBlock {
+  const IntervalTableBlock({required this.title, required this.intervalNames});
+
+  final String title;
+  final List<String> intervalNames;
+}
+
 /// "Find and play every C": done when every target key has been played.
 /// Wrong keys simply sound; there is no penalty.
 final class KeyboardTaskBlock extends LessonBlock {

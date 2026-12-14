@@ -30,6 +30,15 @@ mention the alternative when a learner is likely to meet it.
 - **Compound intervals** are larger than an octave; the octave itself is
   simple. Inversion reduces compound intervals first (M9 inverts to m7).
 
+## Interval vocabulary (lessons)
+- Full names in prose ("major third"), abbreviations in tools (M3, P5, A4, d5).
+- **Melodic** = notes one after the other; **harmonic** = together.
+- **Tritone** = 6 semitones, named A4 or d5 by its spelling (C–F♯ vs C–G♭).
+- Lessons teach semitone counts within the octave from the engine's values;
+  the step vocabulary is "half step = semitone", "whole step = whole tone".
+- Stylistic tendencies (stepwise melodies are common, a leap is often followed
+  by a step back) are presented as habits of many styles, never as rules.
+
 ## To be decided in later milestones
 - Melodic minor: classical (ascending ≠ descending) vs. "jazz" melodic minor.
   The engine will provide both, clearly named.

@@ -31,6 +31,7 @@ void main() {
         for (final block in blocks) {
           final range = switch (block) {
             KeyboardDemoBlock(:final firstMidi, :final lastMidi) ||
+            IntervalDemoBlock(:final firstMidi, :final lastMidi) ||
             ListenBlock(:final firstMidi, :final lastMidi) ||
             KeyboardTaskBlock(:final firstMidi, :final lastMidi) ||
             CompositionBlock(
@@ -74,6 +75,45 @@ void main() {
           };
           for (final k in keys) {
             expect(k, inInclusiveRange(first, last));
+          }
+        }
+      });
+
+      test('interval demos fit their keyboards and can be spelled', () {
+        for (final block in blocks.whereType<IntervalDemoBlock>()) {
+          final root = Note.parse(block.root);
+          expect(root.midi, inInclusiveRange(block.firstMidi, block.lastMidi));
+          for (final name in block.intervalNames) {
+            final top = root.transpose(Interval.parse(name));
+            expect(
+              top.midi,
+              inInclusiveRange(block.firstMidi, block.lastMidi),
+              reason: '${block.root} + $name',
+            );
+          }
+        }
+      });
+
+      test('generated questions fit their keyboards (50 seeds)', () {
+        for (final block in blocks.whereType<ExerciseBlock>()) {
+          final g = block.generator;
+          for (var seed = 0; seed < 50; seed++) {
+            final questions = g.generate(Random(seed));
+            expect(questions, isNotEmpty);
+            for (final q in questions) {
+              for (final k in {...q.markedKeys, ...q.sound}) {
+                expect(k, inInclusiveRange(g.firstMidi, g.lastMidi));
+              }
+              if (q is ChoiceQuestion) {
+                expect(q.options.toSet(), hasLength(q.options.length));
+                expect(
+                  [for (var i = 0; i < q.options.length; i++) q.choose(i)]
+                      .where((f) => f.correct),
+                  hasLength(1),
+                  reason: q.prompt,
+                );
+              }
+            }
           }
         }
       });

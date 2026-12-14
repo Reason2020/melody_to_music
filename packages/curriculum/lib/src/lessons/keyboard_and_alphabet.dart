@@ -5,6 +5,7 @@ import '../exercises/melody_rule.dart';
 import '../exercises/quiz.dart';
 import '../model/lesson.dart';
 import '../model/lesson_block.dart';
+import 'references.dart';
 
 // MIDI numbers used below (scientific pitch notation, C4 = 60).
 const int _c3 = 48, _f3 = 53, _c4 = 60, _f4 = 65, _c5 = 72;
@@ -174,14 +175,5 @@ const Lesson keyboardAndAlphabet = Lesson(
       ],
     ),
   ],
-  references: [
-    Reference(
-      title: 'Open Music Theory (Gotham et al.): Fundamentals',
-      url: 'https://viva.pressbooks.pub/openmusictheory/',
-    ),
-    Reference(
-      title: 'musictheory.net: Lessons',
-      url: 'https://www.musictheory.net/lessons',
-    ),
-  ],
+  references: fundamentalsReferences,
 );
