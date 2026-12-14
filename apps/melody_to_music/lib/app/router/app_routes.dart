@@ -6,5 +6,6 @@ abstract final class AppRoutes {
   static const String progress = '/progress';
   static const String keyboard = '/playground/keyboard';
   static const String intervals = '/playground/intervals';
+  static const String scales = '/playground/scales';
   static const String audioLab = '/playground/audio-lab';
 }

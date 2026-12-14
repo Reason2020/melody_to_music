@@ -1,0 +1,6524 @@
+{
+ "meta": {
+  "generator": "music21",
+  "music21Version": "10.5.2"
+ },
+ "cases": [
+  {
+   "tonic": "Cbb4",
+   "type": "major",
+   "ascending": [
+    "Cbb4",
+    "Dbb4",
+    "Ebb4",
+    "Fbb4",
+    "Gbb4",
+    "Abb4",
+    "Bbb4",
+    "Cbb5"
+   ],
+   "descending": [
+    "Cbb5",
+    "Bbb4",
+    "Abb4",
+    "Gbb4",
+    "Fbb4",
+    "Ebb4",
+    "Dbb4",
+    "Cbb4"
+   ]
+  },
+  {
+   "tonic": "Cbb4",
+   "type": "natural_minor",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "Cbb4",
+   "type": "harmonic_minor",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "Cbb4",
+   "type": "melodic_minor",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "Cbb4",
+   "type": "dorian",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "Cbb4",
+   "type": "phrygian",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "Cbb4",
+   "type": "lydian",
+   "ascending": [
+    "Cbb4",
+    "Dbb4",
+    "Ebb4",
+    "Fb4",
+    "Gbb4",
+    "Abb4",
+    "Bbb4",
+    "Cbb5"
+   ],
+   "descending": [
+    "Cbb5",
+    "Bbb4",
+    "Abb4",
+    "Gbb4",
+    "Fb4",
+    "Ebb4",
+    "Dbb4",
+    "Cbb4"
+   ]
+  },
+  {
+   "tonic": "Cbb4",
+   "type": "mixolydian",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "Cbb4",
+   "type": "locrian",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "Cb4",
+   "type": "major",
+   "ascending": [
+    "Cb4",
+    "Db4",
+    "Eb4",
+    "Fb4",
+    "Gb4",
+    "Ab4",
+    "Bb4",
+    "Cb5"
+   ],
+   "descending": [
+    "Cb5",
+    "Bb4",
+    "Ab4",
+    "Gb4",
+    "Fb4",
+    "Eb4",
+    "Db4",
+    "Cb4"
+   ]
+  },
+  {
+   "tonic": "Cb4",
+   "type": "natural_minor",
+   "ascending": [
+    "Cb4",
+    "Db4",
+    "Ebb4",
+    "Fb4",
+    "Gb4",
+    "Abb4",
+    "Bbb4",
+    "Cb5"
+   ],
+   "descending": [
+    "Cb5",
+    "Bbb4",
+    "Abb4",
+    "Gb4",
+    "Fb4",
+    "Ebb4",
+    "Db4",
+    "Cb4"
+   ]
+  },
+  {
+   "tonic": "Cb4",
+   "type": "harmonic_minor",
+   "ascending": [
+    "Cb4",
+    "Db4",
+    "Ebb4",
+    "Fb4",
+    "Gb4",
+    "Abb4",
+    "Bb4",
+    "Cb5"
+   ],
+   "descending": [
+    "Cb5",
+    "Bb4",
+    "Abb4",
+    "Gb4",
+    "Fb4",
+    "Ebb4",
+    "Db4",
+    "Cb4"
+   ]
+  },
+  {
+   "tonic": "Cb4",
+   "type": "melodic_minor",
+   "ascending": [
+    "Cb4",
+    "Db4",
+    "Ebb4",
+    "Fb4",
+    "Gb4",
+    "Ab4",
+    "Bb4",
+    "Cb5"
+   ],
+   "descending": [
+    "Cb5",
+    "Bbb4",
+    "Abb4",
+    "Gb4",
+    "Fb4",
+    "Ebb4",
+    "Db4",
+    "Cb4"
+   ]
+  },
+  {
+   "tonic": "Cb4",
+   "type": "dorian",
+   "ascending": [
+    "Cb4",
+    "Db4",
+    "Ebb4",
+    "Fb4",
+    "Gb4",
+    "Ab4",
+    "Bbb4",
+    "Cb5"
+   ],
+   "descending": [
+    "Cb5",
+    "Bbb4",
+    "Ab4",
+    "Gb4",
+    "Fb4",
+    "Ebb4",
+    "Db4",
+    "Cb4"
+   ]
+  },
+  {
+   "tonic": "Cb4",
+   "type": "phrygian",
+   "ascending": [
+    "Cb4",
+    "Dbb4",
+    "Ebb4",
+    "Fb4",
+    "Gb4",
+    "Abb4",
+    "Bbb4",
+    "Cb5"
+   ],
+   "descending": [
+    "Cb5",
+    "Bbb4",
+    "Abb4",
+    "Gb4",
+    "Fb4",
+    "Ebb4",
+    "Dbb4",
+    "Cb4"
+   ]
+  },
+  {
+   "tonic": "Cb4",
+   "type": "lydian",
+   "ascending": [
+    "Cb4",
+    "Db4",
+    "Eb4",
+    "F4",
+    "Gb4",
+    "Ab4",
+    "Bb4",
+    "Cb5"
+   ],
+   "descending": [
+    "Cb5",
+    "Bb4",
+    "Ab4",
+    "Gb4",
+    "F4",
+    "Eb4",
+    "Db4",
+    "Cb4"
+   ]
+  },
+  {
+   "tonic": "Cb4",
+   "type": "mixolydian",
+   "ascending": [
+    "Cb4",
+    "Db4",
+    "Eb4",
+    "Fb4",
+    "Gb4",
+    "Ab4",
+    "Bbb4",
+    "Cb5"
+   ],
+   "descending": [
+    "Cb5",
+    "Bbb4",
+    "Ab4",
+    "Gb4",
+    "Fb4",
+    "Eb4",
+    "Db4",
+    "Cb4"
+   ]
+  },
+  {
+   "tonic": "Cb4",
+   "type": "locrian",
+   "ascending": [
+    "Cb4",
+    "Dbb4",
+    "Ebb4",
+    "Fb4",
+    "Gbb4",
+    "Abb4",
+    "Bbb4",
+    "Cb5"
+   ],
+   "descending": [
+    "Cb5",
+    "Bbb4",
+    "Abb4",
+    "Gbb4",
+    "Fb4",
+    "Ebb4",
+    "Dbb4",
+    "Cb4"
+   ]
+  },
+  {
+   "tonic": "C4",
+   "type": "major",
+   "ascending": [
+    "C4",
+    "D4",
+    "E4",
+    "F4",
+    "G4",
+    "A4",
+    "B4",
+    "C5"
+   ],
+   "descending": [
+    "C5",
+    "B4",
+    "A4",
+    "G4",
+    "F4",
+    "E4",
+    "D4",
+    "C4"
+   ]
+  },
+  {
+   "tonic": "C4",
+   "type": "natural_minor",
+   "ascending": [
+    "C4",
+    "D4",
+    "Eb4",
+    "F4",
+    "G4",
+    "Ab4",
+    "Bb4",
+    "C5"
+   ],
+   "descending": [
+    "C5",
+    "Bb4",
+    "Ab4",
+    "G4",
+    "F4",
+    "Eb4",
+    "D4",
+    "C4"
+   ]
+  },
+  {
+   "tonic": "C4",
+   "type": "harmonic_minor",
+   "ascending": [
+    "C4",
+    "D4",
+    "Eb4",
+    "F4",
+    "G4",
+    "Ab4",
+    "B4",
+    "C5"
+   ],
+   "descending": [
+    "C5",
+    "B4",
+    "Ab4",
+    "G4",
+    "F4",
+    "Eb4",
+    "D4",
+    "C4"
+   ]
+  },
+  {
+   "tonic": "C4",
+   "type": "melodic_minor",
+   "ascending": [
+    "C4",
+    "D4",
+    "Eb4",
+    "F4",
+    "G4",
+    "A4",
+    "B4",
+    "C5"
+   ],
+   "descending": [
+    "C5",
+    "Bb4",
+    "Ab4",
+    "G4",
+    "F4",
+    "Eb4",
+    "D4",
+    "C4"
+   ]
+  },
+  {
+   "tonic": "C4",
+   "type": "dorian",
+   "ascending": [
+    "C4",
+    "D4",
+    "Eb4",
+    "F4",
+    "G4",
+    "A4",
+    "Bb4",
+    "C5"
+   ],
+   "descending": [
+    "C5",
+    "Bb4",
+    "A4",
+    "G4",
+    "F4",
+    "Eb4",
+    "D4",
+    "C4"
+   ]
+  },
+  {
+   "tonic": "C4",
+   "type": "phrygian",
+   "ascending": [
+    "C4",
+    "Db4",
+    "Eb4",
+    "F4",
+    "G4",
+    "Ab4",
+    "Bb4",
+    "C5"
+   ],
+   "descending": [
+    "C5",
+    "Bb4",
+    "Ab4",
+    "G4",
+    "F4",
+    "Eb4",
+    "Db4",
+    "C4"
+   ]
+  },
+  {
+   "tonic": "C4",
+   "type": "lydian",
+   "ascending": [
+    "C4",
+    "D4",
+    "E4",
+    "F#4",
+    "G4",
+    "A4",
+    "B4",
+    "C5"
+   ],
+   "descending": [
+    "C5",
+    "B4",
+    "A4",
+    "G4",
+    "F#4",
+    "E4",
+    "D4",
+    "C4"
+   ]
+  },
+  {
+   "tonic": "C4",
+   "type": "mixolydian",
+   "ascending": [
+    "C4",
+    "D4",
+    "E4",
+    "F4",
+    "G4",
+    "A4",
+    "Bb4",
+    "C5"
+   ],
+   "descending": [
+    "C5",
+    "Bb4",
+    "A4",
+    "G4",
+    "F4",
+    "E4",
+    "D4",
+    "C4"
+   ]
+  },
+  {
+   "tonic": "C4",
+   "type": "locrian",
+   "ascending": [
+    "C4",
+    "Db4",
+    "Eb4",
+    "F4",
+    "Gb4",
+    "Ab4",
+    "Bb4",
+    "C5"
+   ],
+   "descending": [
+    "C5",
+    "Bb4",
+    "Ab4",
+    "Gb4",
+    "F4",
+    "Eb4",
+    "Db4",
+    "C4"
+   ]
+  },
+  {
+   "tonic": "C#4",
+   "type": "major",
+   "ascending": [
+    "C#4",
+    "D#4",
+    "E#4",
+    "F#4",
+    "G#4",
+    "A#4",
+    "B#4",
+    "C#5"
+   ],
+   "descending": [
+    "C#5",
+    "B#4",
+    "A#4",
+    "G#4",
+    "F#4",
+    "E#4",
+    "D#4",
+    "C#4"
+   ]
+  },
+  {
+   "tonic": "C#4",
+   "type": "natural_minor",
+   "ascending": [
+    "C#4",
+    "D#4",
+    "E4",
+    "F#4",
+    "G#4",
+    "A4",
+    "B4",
+    "C#5"
+   ],
+   "descending": [
+    "C#5",
+    "B4",
+    "A4",
+    "G#4",
+    "F#4",
+    "E4",
+    "D#4",
+    "C#4"
+   ]
+  },
+  {
+   "tonic": "C#4",
+   "type": "harmonic_minor",
+   "ascending": [
+    "C#4",
+    "D#4",
+    "E4",
+    "F#4",
+    "G#4",
+    "A4",
+    "B#4",
+    "C#5"
+   ],
+   "descending": [
+    "C#5",
+    "B#4",
+    "A4",
+    "G#4",
+    "F#4",
+    "E4",
+    "D#4",
+    "C#4"
+   ]
+  },
+  {
+   "tonic": "C#4",
+   "type": "melodic_minor",
+   "ascending": [
+    "C#4",
+    "D#4",
+    "E4",
+    "F#4",
+    "G#4",
+    "A#4",
+    "B#4",
+    "C#5"
+   ],
+   "descending": [
+    "C#5",
+    "B4",
+    "A4",
+    "G#4",
+    "F#4",
+    "E4",
+    "D#4",
+    "C#4"
+   ]
+  },
+  {
+   "tonic": "C#4",
+   "type": "dorian",
+   "ascending": [
+    "C#4",
+    "D#4",
+    "E4",
+    "F#4",
+    "G#4",
+    "A#4",
+    "B4",
+    "C#5"
+   ],
+   "descending": [
+    "C#5",
+    "B4",
+    "A#4",
+    "G#4",
+    "F#4",
+    "E4",
+    "D#4",
+    "C#4"
+   ]
+  },
+  {
+   "tonic": "C#4",
+   "type": "phrygian",
+   "ascending": [
+    "C#4",
+    "D4",
+    "E4",
+    "F#4",
+    "G#4",
+    "A4",
+    "B4",
+    "C#5"
+   ],
+   "descending": [
+    "C#5",
+    "B4",
+    "A4",
+    "G#4",
+    "F#4",
+    "E4",
+    "D4",
+    "C#4"
+   ]
+  },
+  {
+   "tonic": "C#4",
+   "type": "lydian",
+   "ascending": [
+    "C#4",
+    "D#4",
+    "E#4",
+    "F##4",
+    "G#4",
+    "A#4",
+    "B#4",
+    "C#5"
+   ],
+   "descending": [
+    "C#5",
+    "B#4",
+    "A#4",
+    "G#4",
+    "F##4",
+    "E#4",
+    "D#4",
+    "C#4"
+   ]
+  },
+  {
+   "tonic": "C#4",
+   "type": "mixolydian",
+   "ascending": [
+    "C#4",
+    "D#4",
+    "E#4",
+    "F#4",
+    "G#4",
+    "A#4",
+    "B4",
+    "C#5"
+   ],
+   "descending": [
+    "C#5",
+    "B4",
+    "A#4",
+    "G#4",
+    "F#4",
+    "E#4",
+    "D#4",
+    "C#4"
+   ]
+  },
+  {
+   "tonic": "C#4",
+   "type": "locrian",
+   "ascending": [
+    "C#4",
+    "D4",
+    "E4",
+    "F#4",
+    "G4",
+    "A4",
+    "B4",
+    "C#5"
+   ],
+   "descending": [
+    "C#5",
+    "B4",
+    "A4",
+    "G4",
+    "F#4",
+    "E4",
+    "D4",
+    "C#4"
+   ]
+  },
+  {
+   "tonic": "C##4",
+   "type": "major",
+   "ascending": [
+    "C##4",
+    "D##4",
+    "E##4",
+    "F##4",
+    "G##4",
+    "A##4",
+    "B##4",
+    "C##5"
+   ],
+   "descending": [
+    "C##5",
+    "B##4",
+    "A##4",
+    "G##4",
+    "F##4",
+    "E##4",
+    "D##4",
+    "C##4"
+   ]
+  },
+  {
+   "tonic": "C##4",
+   "type": "natural_minor",
+   "ascending": [
+    "C##4",
+    "D##4",
+    "E#4",
+    "F##4",
+    "G##4",
+    "A#4",
+    "B#4",
+    "C##5"
+   ],
+   "descending": [
+    "C##5",
+    "B#4",
+    "A#4",
+    "G##4",
+    "F##4",
+    "E#4",
+    "D##4",
+    "C##4"
+   ]
+  },
+  {
+   "tonic": "C##4",
+   "type": "harmonic_minor",
+   "ascending": [
+    "C##4",
+    "D##4",
+    "E#4",
+    "F##4",
+    "G##4",
+    "A#4",
+    "B##4",
+    "C##5"
+   ],
+   "descending": [
+    "C##5",
+    "B##4",
+    "A#4",
+    "G##4",
+    "F##4",
+    "E#4",
+    "D##4",
+    "C##4"
+   ]
+  },
+  {
+   "tonic": "C##4",
+   "type": "melodic_minor",
+   "ascending": [
+    "C##4",
+    "D##4",
+    "E#4",
+    "F##4",
+    "G##4",
+    "A##4",
+    "B##4",
+    "C##5"
+   ],
+   "descending": [
+    "C##5",
+    "B#4",
+    "A#4",
+    "G##4",
+    "F##4",
+    "E#4",
+    "D##4",
+    "C##4"
+   ]
+  },
+  {
+   "tonic": "C##4",
+   "type": "dorian",
+   "ascending": [
+    "C##4",
+    "D##4",
+    "E#4",
+    "F##4",
+    "G##4",
+    "A##4",
+    "B#4",
+    "C##5"
+   ],
+   "descending": [
+    "C##5",
+    "B#4",
+    "A##4",
+    "G##4",
+    "F##4",
+    "E#4",
+    "D##4",
+    "C##4"
+   ]
+  },
+  {
+   "tonic": "C##4",
+   "type": "phrygian",
+   "ascending": [
+    "C##4",
+    "D#4",
+    "E#4",
+    "F##4",
+    "G##4",
+    "A#4",
+    "B#4",
+    "C##5"
+   ],
+   "descending": [
+    "C##5",
+    "B#4",
+    "A#4",
+    "G##4",
+    "F##4",
+    "E#4",
+    "D#4",
+    "C##4"
+   ]
+  },
+  {
+   "tonic": "C##4",
+   "type": "lydian",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "C##4",
+   "type": "mixolydian",
+   "ascending": [
+    "C##4",
+    "D##4",
+    "E##4",
+    "F##4",
+    "G##4",
+    "A##4",
+    "B#4",
+    "C##5"
+   ],
+   "descending": [
+    "C##5",
+    "B#4",
+    "A##4",
+    "G##4",
+    "F##4",
+    "E##4",
+    "D##4",
+    "C##4"
+   ]
+  },
+  {
+   "tonic": "C##4",
+   "type": "locrian",
+   "ascending": [
+    "C##4",
+    "D#4",
+    "E#4",
+    "F##4",
+    "G#4",
+    "A#4",
+    "B#4",
+    "C##5"
+   ],
+   "descending": [
+    "C##5",
+    "B#4",
+    "A#4",
+    "G#4",
+    "F##4",
+    "E#4",
+    "D#4",
+    "C##4"
+   ]
+  },
+  {
+   "tonic": "Dbb4",
+   "type": "major",
+   "ascending": [
+    "Dbb4",
+    "Ebb4",
+    "Fb4",
+    "Gbb4",
+    "Abb4",
+    "Bbb4",
+    "Cb5",
+    "Dbb5"
+   ],
+   "descending": [
+    "Dbb5",
+    "Cb5",
+    "Bbb4",
+    "Abb4",
+    "Gbb4",
+    "Fb4",
+    "Ebb4",
+    "Dbb4"
+   ]
+  },
+  {
+   "tonic": "Dbb4",
+   "type": "natural_minor",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "Dbb4",
+   "type": "harmonic_minor",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "Dbb4",
+   "type": "melodic_minor",
+   "ascending": [
+    "Dbb4",
+    "Ebb4",
+    "Fbb4",
+    "Gbb4",
+    "Abb4",
+    "Bbb4",
+    "Cb5",
+    "Dbb5"
+   ],
+   "descending": null
+  },
+  {
+   "tonic": "Dbb4",
+   "type": "dorian",
+   "ascending": [
+    "Dbb4",
+    "Ebb4",
+    "Fbb4",
+    "Gbb4",
+    "Abb4",
+    "Bbb4",
+    "Cbb5",
+    "Dbb5"
+   ],
+   "descending": [
+    "Dbb5",
+    "Cbb5",
+    "Bbb4",
+    "Abb4",
+    "Gbb4",
+    "Fbb4",
+    "Ebb4",
+    "Dbb4"
+   ]
+  },
+  {
+   "tonic": "Dbb4",
+   "type": "phrygian",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "Dbb4",
+   "type": "lydian",
+   "ascending": [
+    "Dbb4",
+    "Ebb4",
+    "Fb4",
+    "Gb4",
+    "Abb4",
+    "Bbb4",
+    "Cb5",
+    "Dbb5"
+   ],
+   "descending": [
+    "Dbb5",
+    "Cb5",
+    "Bbb4",
+    "Abb4",
+    "Gb4",
+    "Fb4",
+    "Ebb4",
+    "Dbb4"
+   ]
+  },
+  {
+   "tonic": "Dbb4",
+   "type": "mixolydian",
+   "ascending": [
+    "Dbb4",
+    "Ebb4",
+    "Fb4",
+    "Gbb4",
+    "Abb4",
+    "Bbb4",
+    "Cbb5",
+    "Dbb5"
+   ],
+   "descending": [
+    "Dbb5",
+    "Cbb5",
+    "Bbb4",
+    "Abb4",
+    "Gbb4",
+    "Fb4",
+    "Ebb4",
+    "Dbb4"
+   ]
+  },
+  {
+   "tonic": "Dbb4",
+   "type": "locrian",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "Db4",
+   "type": "major",
+   "ascending": [
+    "Db4",
+    "Eb4",
+    "F4",
+    "Gb4",
+    "Ab4",
+    "Bb4",
+    "C5",
+    "Db5"
+   ],
+   "descending": [
+    "Db5",
+    "C5",
+    "Bb4",
+    "Ab4",
+    "Gb4",
+    "F4",
+    "Eb4",
+    "Db4"
+   ]
+  },
+  {
+   "tonic": "Db4",
+   "type": "natural_minor",
+   "ascending": [
+    "Db4",
+    "Eb4",
+    "Fb4",
+    "Gb4",
+    "Ab4",
+    "Bbb4",
+    "Cb5",
+    "Db5"
+   ],
+   "descending": [
+    "Db5",
+    "Cb5",
+    "Bbb4",
+    "Ab4",
+    "Gb4",
+    "Fb4",
+    "Eb4",
+    "Db4"
+   ]
+  },
+  {
+   "tonic": "Db4",
+   "type": "harmonic_minor",
+   "ascending": [
+    "Db4",
+    "Eb4",
+    "Fb4",
+    "Gb4",
+    "Ab4",
+    "Bbb4",
+    "C5",
+    "Db5"
+   ],
+   "descending": [
+    "Db5",
+    "C5",
+    "Bbb4",
+    "Ab4",
+    "Gb4",
+    "Fb4",
+    "Eb4",
+    "Db4"
+   ]
+  },
+  {
+   "tonic": "Db4",
+   "type": "melodic_minor",
+   "ascending": [
+    "Db4",
+    "Eb4",
+    "Fb4",
+    "Gb4",
+    "Ab4",
+    "Bb4",
+    "C5",
+    "Db5"
+   ],
+   "descending": [
+    "Db5",
+    "Cb5",
+    "Bbb4",
+    "Ab4",
+    "Gb4",
+    "Fb4",
+    "Eb4",
+    "Db4"
+   ]
+  },
+  {
+   "tonic": "Db4",
+   "type": "dorian",
+   "ascending": [
+    "Db4",
+    "Eb4",
+    "Fb4",
+    "Gb4",
+    "Ab4",
+    "Bb4",
+    "Cb5",
+    "Db5"
+   ],
+   "descending": [
+    "Db5",
+    "Cb5",
+    "Bb4",
+    "Ab4",
+    "Gb4",
+    "Fb4",
+    "Eb4",
+    "Db4"
+   ]
+  },
+  {
+   "tonic": "Db4",
+   "type": "phrygian",
+   "ascending": [
+    "Db4",
+    "Ebb4",
+    "Fb4",
+    "Gb4",
+    "Ab4",
+    "Bbb4",
+    "Cb5",
+    "Db5"
+   ],
+   "descending": [
+    "Db5",
+    "Cb5",
+    "Bbb4",
+    "Ab4",
+    "Gb4",
+    "Fb4",
+    "Ebb4",
+    "Db4"
+   ]
+  },
+  {
+   "tonic": "Db4",
+   "type": "lydian",
+   "ascending": [
+    "Db4",
+    "Eb4",
+    "F4",
+    "G4",
+    "Ab4",
+    "Bb4",
+    "C5",
+    "Db5"
+   ],
+   "descending": [
+    "Db5",
+    "C5",
+    "Bb4",
+    "Ab4",
+    "G4",
+    "F4",
+    "Eb4",
+    "Db4"
+   ]
+  },
+  {
+   "tonic": "Db4",
+   "type": "mixolydian",
+   "ascending": [
+    "Db4",
+    "Eb4",
+    "F4",
+    "Gb4",
+    "Ab4",
+    "Bb4",
+    "Cb5",
+    "Db5"
+   ],
+   "descending": [
+    "Db5",
+    "Cb5",
+    "Bb4",
+    "Ab4",
+    "Gb4",
+    "F4",
+    "Eb4",
+    "Db4"
+   ]
+  },
+  {
+   "tonic": "Db4",
+   "type": "locrian",
+   "ascending": [
+    "Db4",
+    "Ebb4",
+    "Fb4",
+    "Gb4",
+    "Abb4",
+    "Bbb4",
+    "Cb5",
+    "Db5"
+   ],
+   "descending": [
+    "Db5",
+    "Cb5",
+    "Bbb4",
+    "Abb4",
+    "Gb4",
+    "Fb4",
+    "Ebb4",
+    "Db4"
+   ]
+  },
+  {
+   "tonic": "D4",
+   "type": "major",
+   "ascending": [
+    "D4",
+    "E4",
+    "F#4",
+    "G4",
+    "A4",
+    "B4",
+    "C#5",
+    "D5"
+   ],
+   "descending": [
+    "D5",
+    "C#5",
+    "B4",
+    "A4",
+    "G4",
+    "F#4",
+    "E4",
+    "D4"
+   ]
+  },
+  {
+   "tonic": "D4",
+   "type": "natural_minor",
+   "ascending": [
+    "D4",
+    "E4",
+    "F4",
+    "G4",
+    "A4",
+    "Bb4",
+    "C5",
+    "D5"
+   ],
+   "descending": [
+    "D5",
+    "C5",
+    "Bb4",
+    "A4",
+    "G4",
+    "F4",
+    "E4",
+    "D4"
+   ]
+  },
+  {
+   "tonic": "D4",
+   "type": "harmonic_minor",
+   "ascending": [
+    "D4",
+    "E4",
+    "F4",
+    "G4",
+    "A4",
+    "Bb4",
+    "C#5",
+    "D5"
+   ],
+   "descending": [
+    "D5",
+    "C#5",
+    "Bb4",
+    "A4",
+    "G4",
+    "F4",
+    "E4",
+    "D4"
+   ]
+  },
+  {
+   "tonic": "D4",
+   "type": "melodic_minor",
+   "ascending": [
+    "D4",
+    "E4",
+    "F4",
+    "G4",
+    "A4",
+    "B4",
+    "C#5",
+    "D5"
+   ],
+   "descending": [
+    "D5",
+    "C5",
+    "Bb4",
+    "A4",
+    "G4",
+    "F4",
+    "E4",
+    "D4"
+   ]
+  },
+  {
+   "tonic": "D4",
+   "type": "dorian",
+   "ascending": [
+    "D4",
+    "E4",
+    "F4",
+    "G4",
+    "A4",
+    "B4",
+    "C5",
+    "D5"
+   ],
+   "descending": [
+    "D5",
+    "C5",
+    "B4",
+    "A4",
+    "G4",
+    "F4",
+    "E4",
+    "D4"
+   ]
+  },
+  {
+   "tonic": "D4",
+   "type": "phrygian",
+   "ascending": [
+    "D4",
+    "Eb4",
+    "F4",
+    "G4",
+    "A4",
+    "Bb4",
+    "C5",
+    "D5"
+   ],
+   "descending": [
+    "D5",
+    "C5",
+    "Bb4",
+    "A4",
+    "G4",
+    "F4",
+    "Eb4",
+    "D4"
+   ]
+  },
+  {
+   "tonic": "D4",
+   "type": "lydian",
+   "ascending": [
+    "D4",
+    "E4",
+    "F#4",
+    "G#4",
+    "A4",
+    "B4",
+    "C#5",
+    "D5"
+   ],
+   "descending": [
+    "D5",
+    "C#5",
+    "B4",
+    "A4",
+    "G#4",
+    "F#4",
+    "E4",
+    "D4"
+   ]
+  },
+  {
+   "tonic": "D4",
+   "type": "mixolydian",
+   "ascending": [
+    "D4",
+    "E4",
+    "F#4",
+    "G4",
+    "A4",
+    "B4",
+    "C5",
+    "D5"
+   ],
+   "descending": [
+    "D5",
+    "C5",
+    "B4",
+    "A4",
+    "G4",
+    "F#4",
+    "E4",
+    "D4"
+   ]
+  },
+  {
+   "tonic": "D4",
+   "type": "locrian",
+   "ascending": [
+    "D4",
+    "Eb4",
+    "F4",
+    "G4",
+    "Ab4",
+    "Bb4",
+    "C5",
+    "D5"
+   ],
+   "descending": [
+    "D5",
+    "C5",
+    "Bb4",
+    "Ab4",
+    "G4",
+    "F4",
+    "Eb4",
+    "D4"
+   ]
+  },
+  {
+   "tonic": "D#4",
+   "type": "major",
+   "ascending": [
+    "D#4",
+    "E#4",
+    "F##4",
+    "G#4",
+    "A#4",
+    "B#4",
+    "C##5",
+    "D#5"
+   ],
+   "descending": [
+    "D#5",
+    "C##5",
+    "B#4",
+    "A#4",
+    "G#4",
+    "F##4",
+    "E#4",
+    "D#4"
+   ]
+  },
+  {
+   "tonic": "D#4",
+   "type": "natural_minor",
+   "ascending": [
+    "D#4",
+    "E#4",
+    "F#4",
+    "G#4",
+    "A#4",
+    "B4",
+    "C#5",
+    "D#5"
+   ],
+   "descending": [
+    "D#5",
+    "C#5",
+    "B4",
+    "A#4",
+    "G#4",
+    "F#4",
+    "E#4",
+    "D#4"
+   ]
+  },
+  {
+   "tonic": "D#4",
+   "type": "harmonic_minor",
+   "ascending": [
+    "D#4",
+    "E#4",
+    "F#4",
+    "G#4",
+    "A#4",
+    "B4",
+    "C##5",
+    "D#5"
+   ],
+   "descending": [
+    "D#5",
+    "C##5",
+    "B4",
+    "A#4",
+    "G#4",
+    "F#4",
+    "E#4",
+    "D#4"
+   ]
+  },
+  {
+   "tonic": "D#4",
+   "type": "melodic_minor",
+   "ascending": [
+    "D#4",
+    "E#4",
+    "F#4",
+    "G#4",
+    "A#4",
+    "B#4",
+    "C##5",
+    "D#5"
+   ],
+   "descending": [
+    "D#5",
+    "C#5",
+    "B4",
+    "A#4",
+    "G#4",
+    "F#4",
+    "E#4",
+    "D#4"
+   ]
+  },
+  {
+   "tonic": "D#4",
+   "type": "dorian",
+   "ascending": [
+    "D#4",
+    "E#4",
+    "F#4",
+    "G#4",
+    "A#4",
+    "B#4",
+    "C#5",
+    "D#5"
+   ],
+   "descending": [
+    "D#5",
+    "C#5",
+    "B#4",
+    "A#4",
+    "G#4",
+    "F#4",
+    "E#4",
+    "D#4"
+   ]
+  },
+  {
+   "tonic": "D#4",
+   "type": "phrygian",
+   "ascending": [
+    "D#4",
+    "E4",
+    "F#4",
+    "G#4",
+    "A#4",
+    "B4",
+    "C#5",
+    "D#5"
+   ],
+   "descending": [
+    "D#5",
+    "C#5",
+    "B4",
+    "A#4",
+    "G#4",
+    "F#4",
+    "E4",
+    "D#4"
+   ]
+  },
+  {
+   "tonic": "D#4",
+   "type": "lydian",
+   "ascending": [
+    "D#4",
+    "E#4",
+    "F##4",
+    "G##4",
+    "A#4",
+    "B#4",
+    "C##5",
+    "D#5"
+   ],
+   "descending": [
+    "D#5",
+    "C##5",
+    "B#4",
+    "A#4",
+    "G##4",
+    "F##4",
+    "E#4",
+    "D#4"
+   ]
+  },
+  {
+   "tonic": "D#4",
+   "type": "mixolydian",
+   "ascending": [
+    "D#4",
+    "E#4",
+    "F##4",
+    "G#4",
+    "A#4",
+    "B#4",
+    "C#5",
+    "D#5"
+   ],
+   "descending": [
+    "D#5",
+    "C#5",
+    "B#4",
+    "A#4",
+    "G#4",
+    "F##4",
+    "E#4",
+    "D#4"
+   ]
+  },
+  {
+   "tonic": "D#4",
+   "type": "locrian",
+   "ascending": [
+    "D#4",
+    "E4",
+    "F#4",
+    "G#4",
+    "A4",
+    "B4",
+    "C#5",
+    "D#5"
+   ],
+   "descending": [
+    "D#5",
+    "C#5",
+    "B4",
+    "A4",
+    "G#4",
+    "F#4",
+    "E4",
+    "D#4"
+   ]
+  },
+  {
+   "tonic": "D##4",
+   "type": "major",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "D##4",
+   "type": "natural_minor",
+   "ascending": [
+    "D##4",
+    "E##4",
+    "F##4",
+    "G##4",
+    "A##4",
+    "B#4",
+    "C##5",
+    "D##5"
+   ],
+   "descending": [
+    "D##5",
+    "C##5",
+    "B#4",
+    "A##4",
+    "G##4",
+    "F##4",
+    "E##4",
+    "D##4"
+   ]
+  },
+  {
+   "tonic": "D##4",
+   "type": "harmonic_minor",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "D##4",
+   "type": "melodic_minor",
+   "ascending": null,
+   "descending": [
+    "D##5",
+    "C##5",
+    "B#4",
+    "A##4",
+    "G##4",
+    "F##4",
+    "E##4",
+    "D##4"
+   ]
+  },
+  {
+   "tonic": "D##4",
+   "type": "dorian",
+   "ascending": [
+    "D##4",
+    "E##4",
+    "F##4",
+    "G##4",
+    "A##4",
+    "B##4",
+    "C##5",
+    "D##5"
+   ],
+   "descending": [
+    "D##5",
+    "C##5",
+    "B##4",
+    "A##4",
+    "G##4",
+    "F##4",
+    "E##4",
+    "D##4"
+   ]
+  },
+  {
+   "tonic": "D##4",
+   "type": "phrygian",
+   "ascending": [
+    "D##4",
+    "E#4",
+    "F##4",
+    "G##4",
+    "A##4",
+    "B#4",
+    "C##5",
+    "D##5"
+   ],
+   "descending": [
+    "D##5",
+    "C##5",
+    "B#4",
+    "A##4",
+    "G##4",
+    "F##4",
+    "E#4",
+    "D##4"
+   ]
+  },
+  {
+   "tonic": "D##4",
+   "type": "lydian",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "D##4",
+   "type": "mixolydian",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "D##4",
+   "type": "locrian",
+   "ascending": [
+    "D##4",
+    "E#4",
+    "F##4",
+    "G##4",
+    "A#4",
+    "B#4",
+    "C##5",
+    "D##5"
+   ],
+   "descending": [
+    "D##5",
+    "C##5",
+    "B#4",
+    "A#4",
+    "G##4",
+    "F##4",
+    "E#4",
+    "D##4"
+   ]
+  },
+  {
+   "tonic": "Ebb4",
+   "type": "major",
+   "ascending": [
+    "Ebb4",
+    "Fb4",
+    "Gb4",
+    "Abb4",
+    "Bbb4",
+    "Cb5",
+    "Db5",
+    "Ebb5"
+   ],
+   "descending": [
+    "Ebb5",
+    "Db5",
+    "Cb5",
+    "Bbb4",
+    "Abb4",
+    "Gb4",
+    "Fb4",
+    "Ebb4"
+   ]
+  },
+  {
+   "tonic": "Ebb4",
+   "type": "natural_minor",
+   "ascending": [
+    "Ebb4",
+    "Fb4",
+    "Gbb4",
+    "Abb4",
+    "Bbb4",
+    "Cbb5",
+    "Dbb5",
+    "Ebb5"
+   ],
+   "descending": [
+    "Ebb5",
+    "Dbb5",
+    "Cbb5",
+    "Bbb4",
+    "Abb4",
+    "Gbb4",
+    "Fb4",
+    "Ebb4"
+   ]
+  },
+  {
+   "tonic": "Ebb4",
+   "type": "harmonic_minor",
+   "ascending": [
+    "Ebb4",
+    "Fb4",
+    "Gbb4",
+    "Abb4",
+    "Bbb4",
+    "Cbb5",
+    "Db5",
+    "Ebb5"
+   ],
+   "descending": [
+    "Ebb5",
+    "Db5",
+    "Cbb5",
+    "Bbb4",
+    "Abb4",
+    "Gbb4",
+    "Fb4",
+    "Ebb4"
+   ]
+  },
+  {
+   "tonic": "Ebb4",
+   "type": "melodic_minor",
+   "ascending": [
+    "Ebb4",
+    "Fb4",
+    "Gbb4",
+    "Abb4",
+    "Bbb4",
+    "Cb5",
+    "Db5",
+    "Ebb5"
+   ],
+   "descending": [
+    "Ebb5",
+    "Dbb5",
+    "Cbb5",
+    "Bbb4",
+    "Abb4",
+    "Gbb4",
+    "Fb4",
+    "Ebb4"
+   ]
+  },
+  {
+   "tonic": "Ebb4",
+   "type": "dorian",
+   "ascending": [
+    "Ebb4",
+    "Fb4",
+    "Gbb4",
+    "Abb4",
+    "Bbb4",
+    "Cb5",
+    "Dbb5",
+    "Ebb5"
+   ],
+   "descending": [
+    "Ebb5",
+    "Dbb5",
+    "Cb5",
+    "Bbb4",
+    "Abb4",
+    "Gbb4",
+    "Fb4",
+    "Ebb4"
+   ]
+  },
+  {
+   "tonic": "Ebb4",
+   "type": "phrygian",
+   "ascending": [
+    "Ebb4",
+    "Fbb4",
+    "Gbb4",
+    "Abb4",
+    "Bbb4",
+    "Cbb5",
+    "Dbb5",
+    "Ebb5"
+   ],
+   "descending": [
+    "Ebb5",
+    "Dbb5",
+    "Cbb5",
+    "Bbb4",
+    "Abb4",
+    "Gbb4",
+    "Fbb4",
+    "Ebb4"
+   ]
+  },
+  {
+   "tonic": "Ebb4",
+   "type": "lydian",
+   "ascending": [
+    "Ebb4",
+    "Fb4",
+    "Gb4",
+    "Ab4",
+    "Bbb4",
+    "Cb5",
+    "Db5",
+    "Ebb5"
+   ],
+   "descending": [
+    "Ebb5",
+    "Db5",
+    "Cb5",
+    "Bbb4",
+    "Ab4",
+    "Gb4",
+    "Fb4",
+    "Ebb4"
+   ]
+  },
+  {
+   "tonic": "Ebb4",
+   "type": "mixolydian",
+   "ascending": [
+    "Ebb4",
+    "Fb4",
+    "Gb4",
+    "Abb4",
+    "Bbb4",
+    "Cb5",
+    "Dbb5",
+    "Ebb5"
+   ],
+   "descending": [
+    "Ebb5",
+    "Dbb5",
+    "Cb5",
+    "Bbb4",
+    "Abb4",
+    "Gb4",
+    "Fb4",
+    "Ebb4"
+   ]
+  },
+  {
+   "tonic": "Ebb4",
+   "type": "locrian",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "Eb4",
+   "type": "major",
+   "ascending": [
+    "Eb4",
+    "F4",
+    "G4",
+    "Ab4",
+    "Bb4",
+    "C5",
+    "D5",
+    "Eb5"
+   ],
+   "descending": [
+    "Eb5",
+    "D5",
+    "C5",
+    "Bb4",
+    "Ab4",
+    "G4",
+    "F4",
+    "Eb4"
+   ]
+  },
+  {
+   "tonic": "Eb4",
+   "type": "natural_minor",
+   "ascending": [
+    "Eb4",
+    "F4",
+    "Gb4",
+    "Ab4",
+    "Bb4",
+    "Cb5",
+    "Db5",
+    "Eb5"
+   ],
+   "descending": [
+    "Eb5",
+    "Db5",
+    "Cb5",
+    "Bb4",
+    "Ab4",
+    "Gb4",
+    "F4",
+    "Eb4"
+   ]
+  },
+  {
+   "tonic": "Eb4",
+   "type": "harmonic_minor",
+   "ascending": [
+    "Eb4",
+    "F4",
+    "Gb4",
+    "Ab4",
+    "Bb4",
+    "Cb5",
+    "D5",
+    "Eb5"
+   ],
+   "descending": [
+    "Eb5",
+    "D5",
+    "Cb5",
+    "Bb4",
+    "Ab4",
+    "Gb4",
+    "F4",
+    "Eb4"
+   ]
+  },
+  {
+   "tonic": "Eb4",
+   "type": "melodic_minor",
+   "ascending": [
+    "Eb4",
+    "F4",
+    "Gb4",
+    "Ab4",
+    "Bb4",
+    "C5",
+    "D5",
+    "Eb5"
+   ],
+   "descending": [
+    "Eb5",
+    "Db5",
+    "Cb5",
+    "Bb4",
+    "Ab4",
+    "Gb4",
+    "F4",
+    "Eb4"
+   ]
+  },
+  {
+   "tonic": "Eb4",
+   "type": "dorian",
+   "ascending": [
+    "Eb4",
+    "F4",
+    "Gb4",
+    "Ab4",
+    "Bb4",
+    "C5",
+    "Db5",
+    "Eb5"
+   ],
+   "descending": [
+    "Eb5",
+    "Db5",
+    "C5",
+    "Bb4",
+    "Ab4",
+    "Gb4",
+    "F4",
+    "Eb4"
+   ]
+  },
+  {
+   "tonic": "Eb4",
+   "type": "phrygian",
+   "ascending": [
+    "Eb4",
+    "Fb4",
+    "Gb4",
+    "Ab4",
+    "Bb4",
+    "Cb5",
+    "Db5",
+    "Eb5"
+   ],
+   "descending": [
+    "Eb5",
+    "Db5",
+    "Cb5",
+    "Bb4",
+    "Ab4",
+    "Gb4",
+    "Fb4",
+    "Eb4"
+   ]
+  },
+  {
+   "tonic": "Eb4",
+   "type": "lydian",
+   "ascending": [
+    "Eb4",
+    "F4",
+    "G4",
+    "A4",
+    "Bb4",
+    "C5",
+    "D5",
+    "Eb5"
+   ],
+   "descending": [
+    "Eb5",
+    "D5",
+    "C5",
+    "Bb4",
+    "A4",
+    "G4",
+    "F4",
+    "Eb4"
+   ]
+  },
+  {
+   "tonic": "Eb4",
+   "type": "mixolydian",
+   "ascending": [
+    "Eb4",
+    "F4",
+    "G4",
+    "Ab4",
+    "Bb4",
+    "C5",
+    "Db5",
+    "Eb5"
+   ],
+   "descending": [
+    "Eb5",
+    "Db5",
+    "C5",
+    "Bb4",
+    "Ab4",
+    "G4",
+    "F4",
+    "Eb4"
+   ]
+  },
+  {
+   "tonic": "Eb4",
+   "type": "locrian",
+   "ascending": [
+    "Eb4",
+    "Fb4",
+    "Gb4",
+    "Ab4",
+    "Bbb4",
+    "Cb5",
+    "Db5",
+    "Eb5"
+   ],
+   "descending": [
+    "Eb5",
+    "Db5",
+    "Cb5",
+    "Bbb4",
+    "Ab4",
+    "Gb4",
+    "Fb4",
+    "Eb4"
+   ]
+  },
+  {
+   "tonic": "E4",
+   "type": "major",
+   "ascending": [
+    "E4",
+    "F#4",
+    "G#4",
+    "A4",
+    "B4",
+    "C#5",
+    "D#5",
+    "E5"
+   ],
+   "descending": [
+    "E5",
+    "D#5",
+    "C#5",
+    "B4",
+    "A4",
+    "G#4",
+    "F#4",
+    "E4"
+   ]
+  },
+  {
+   "tonic": "E4",
+   "type": "natural_minor",
+   "ascending": [
+    "E4",
+    "F#4",
+    "G4",
+    "A4",
+    "B4",
+    "C5",
+    "D5",
+    "E5"
+   ],
+   "descending": [
+    "E5",
+    "D5",
+    "C5",
+    "B4",
+    "A4",
+    "G4",
+    "F#4",
+    "E4"
+   ]
+  },
+  {
+   "tonic": "E4",
+   "type": "harmonic_minor",
+   "ascending": [
+    "E4",
+    "F#4",
+    "G4",
+    "A4",
+    "B4",
+    "C5",
+    "D#5",
+    "E5"
+   ],
+   "descending": [
+    "E5",
+    "D#5",
+    "C5",
+    "B4",
+    "A4",
+    "G4",
+    "F#4",
+    "E4"
+   ]
+  },
+  {
+   "tonic": "E4",
+   "type": "melodic_minor",
+   "ascending": [
+    "E4",
+    "F#4",
+    "G4",
+    "A4",
+    "B4",
+    "C#5",
+    "D#5",
+    "E5"
+   ],
+   "descending": [
+    "E5",
+    "D5",
+    "C5",
+    "B4",
+    "A4",
+    "G4",
+    "F#4",
+    "E4"
+   ]
+  },
+  {
+   "tonic": "E4",
+   "type": "dorian",
+   "ascending": [
+    "E4",
+    "F#4",
+    "G4",
+    "A4",
+    "B4",
+    "C#5",
+    "D5",
+    "E5"
+   ],
+   "descending": [
+    "E5",
+    "D5",
+    "C#5",
+    "B4",
+    "A4",
+    "G4",
+    "F#4",
+    "E4"
+   ]
+  },
+  {
+   "tonic": "E4",
+   "type": "phrygian",
+   "ascending": [
+    "E4",
+    "F4",
+    "G4",
+    "A4",
+    "B4",
+    "C5",
+    "D5",
+    "E5"
+   ],
+   "descending": [
+    "E5",
+    "D5",
+    "C5",
+    "B4",
+    "A4",
+    "G4",
+    "F4",
+    "E4"
+   ]
+  },
+  {
+   "tonic": "E4",
+   "type": "lydian",
+   "ascending": [
+    "E4",
+    "F#4",
+    "G#4",
+    "A#4",
+    "B4",
+    "C#5",
+    "D#5",
+    "E5"
+   ],
+   "descending": [
+    "E5",
+    "D#5",
+    "C#5",
+    "B4",
+    "A#4",
+    "G#4",
+    "F#4",
+    "E4"
+   ]
+  },
+  {
+   "tonic": "E4",
+   "type": "mixolydian",
+   "ascending": [
+    "E4",
+    "F#4",
+    "G#4",
+    "A4",
+    "B4",
+    "C#5",
+    "D5",
+    "E5"
+   ],
+   "descending": [
+    "E5",
+    "D5",
+    "C#5",
+    "B4",
+    "A4",
+    "G#4",
+    "F#4",
+    "E4"
+   ]
+  },
+  {
+   "tonic": "E4",
+   "type": "locrian",
+   "ascending": [
+    "E4",
+    "F4",
+    "G4",
+    "A4",
+    "Bb4",
+    "C5",
+    "D5",
+    "E5"
+   ],
+   "descending": [
+    "E5",
+    "D5",
+    "C5",
+    "Bb4",
+    "A4",
+    "G4",
+    "F4",
+    "E4"
+   ]
+  },
+  {
+   "tonic": "E#4",
+   "type": "major",
+   "ascending": [
+    "E#4",
+    "F##4",
+    "G##4",
+    "A#4",
+    "B#4",
+    "C##5",
+    "D##5",
+    "E#5"
+   ],
+   "descending": [
+    "E#5",
+    "D##5",
+    "C##5",
+    "B#4",
+    "A#4",
+    "G##4",
+    "F##4",
+    "E#4"
+   ]
+  },
+  {
+   "tonic": "E#4",
+   "type": "natural_minor",
+   "ascending": [
+    "E#4",
+    "F##4",
+    "G#4",
+    "A#4",
+    "B#4",
+    "C#5",
+    "D#5",
+    "E#5"
+   ],
+   "descending": [
+    "E#5",
+    "D#5",
+    "C#5",
+    "B#4",
+    "A#4",
+    "G#4",
+    "F##4",
+    "E#4"
+   ]
+  },
+  {
+   "tonic": "E#4",
+   "type": "harmonic_minor",
+   "ascending": [
+    "E#4",
+    "F##4",
+    "G#4",
+    "A#4",
+    "B#4",
+    "C#5",
+    "D##5",
+    "E#5"
+   ],
+   "descending": [
+    "E#5",
+    "D##5",
+    "C#5",
+    "B#4",
+    "A#4",
+    "G#4",
+    "F##4",
+    "E#4"
+   ]
+  },
+  {
+   "tonic": "E#4",
+   "type": "melodic_minor",
+   "ascending": [
+    "E#4",
+    "F##4",
+    "G#4",
+    "A#4",
+    "B#4",
+    "C##5",
+    "D##5",
+    "E#5"
+   ],
+   "descending": [
+    "E#5",
+    "D#5",
+    "C#5",
+    "B#4",
+    "A#4",
+    "G#4",
+    "F##4",
+    "E#4"
+   ]
+  },
+  {
+   "tonic": "E#4",
+   "type": "dorian",
+   "ascending": [
+    "E#4",
+    "F##4",
+    "G#4",
+    "A#4",
+    "B#4",
+    "C##5",
+    "D#5",
+    "E#5"
+   ],
+   "descending": [
+    "E#5",
+    "D#5",
+    "C##5",
+    "B#4",
+    "A#4",
+    "G#4",
+    "F##4",
+    "E#4"
+   ]
+  },
+  {
+   "tonic": "E#4",
+   "type": "phrygian",
+   "ascending": [
+    "E#4",
+    "F#4",
+    "G#4",
+    "A#4",
+    "B#4",
+    "C#5",
+    "D#5",
+    "E#5"
+   ],
+   "descending": [
+    "E#5",
+    "D#5",
+    "C#5",
+    "B#4",
+    "A#4",
+    "G#4",
+    "F#4",
+    "E#4"
+   ]
+  },
+  {
+   "tonic": "E#4",
+   "type": "lydian",
+   "ascending": [
+    "E#4",
+    "F##4",
+    "G##4",
+    "A##4",
+    "B#4",
+    "C##5",
+    "D##5",
+    "E#5"
+   ],
+   "descending": [
+    "E#5",
+    "D##5",
+    "C##5",
+    "B#4",
+    "A##4",
+    "G##4",
+    "F##4",
+    "E#4"
+   ]
+  },
+  {
+   "tonic": "E#4",
+   "type": "mixolydian",
+   "ascending": [
+    "E#4",
+    "F##4",
+    "G##4",
+    "A#4",
+    "B#4",
+    "C##5",
+    "D#5",
+    "E#5"
+   ],
+   "descending": [
+    "E#5",
+    "D#5",
+    "C##5",
+    "B#4",
+    "A#4",
+    "G##4",
+    "F##4",
+    "E#4"
+   ]
+  },
+  {
+   "tonic": "E#4",
+   "type": "locrian",
+   "ascending": [
+    "E#4",
+    "F#4",
+    "G#4",
+    "A#4",
+    "B4",
+    "C#5",
+    "D#5",
+    "E#5"
+   ],
+   "descending": [
+    "E#5",
+    "D#5",
+    "C#5",
+    "B4",
+    "A#4",
+    "G#4",
+    "F#4",
+    "E#4"
+   ]
+  },
+  {
+   "tonic": "E##4",
+   "type": "major",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "E##4",
+   "type": "natural_minor",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "E##4",
+   "type": "harmonic_minor",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "E##4",
+   "type": "melodic_minor",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "E##4",
+   "type": "dorian",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "E##4",
+   "type": "phrygian",
+   "ascending": [
+    "E##4",
+    "F##4",
+    "G##4",
+    "A##4",
+    "B##4",
+    "C##5",
+    "D##5",
+    "E##5"
+   ],
+   "descending": [
+    "E##5",
+    "D##5",
+    "C##5",
+    "B##4",
+    "A##4",
+    "G##4",
+    "F##4",
+    "E##4"
+   ]
+  },
+  {
+   "tonic": "E##4",
+   "type": "lydian",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "E##4",
+   "type": "mixolydian",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "E##4",
+   "type": "locrian",
+   "ascending": [
+    "E##4",
+    "F##4",
+    "G##4",
+    "A##4",
+    "B#4",
+    "C##5",
+    "D##5",
+    "E##5"
+   ],
+   "descending": [
+    "E##5",
+    "D##5",
+    "C##5",
+    "B#4",
+    "A##4",
+    "G##4",
+    "F##4",
+    "E##4"
+   ]
+  },
+  {
+   "tonic": "Fbb4",
+   "type": "major",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "Fbb4",
+   "type": "natural_minor",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "Fbb4",
+   "type": "harmonic_minor",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "Fbb4",
+   "type": "melodic_minor",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "Fbb4",
+   "type": "dorian",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "Fbb4",
+   "type": "phrygian",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "Fbb4",
+   "type": "lydian",
+   "ascending": [
+    "Fbb4",
+    "Gbb4",
+    "Abb4",
+    "Bbb4",
+    "Cbb5",
+    "Dbb5",
+    "Ebb5",
+    "Fbb5"
+   ],
+   "descending": [
+    "Fbb5",
+    "Ebb5",
+    "Dbb5",
+    "Cbb5",
+    "Bbb4",
+    "Abb4",
+    "Gbb4",
+    "Fbb4"
+   ]
+  },
+  {
+   "tonic": "Fbb4",
+   "type": "mixolydian",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "Fbb4",
+   "type": "locrian",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "Fb4",
+   "type": "major",
+   "ascending": [
+    "Fb4",
+    "Gb4",
+    "Ab4",
+    "Bbb4",
+    "Cb5",
+    "Db5",
+    "Eb5",
+    "Fb5"
+   ],
+   "descending": [
+    "Fb5",
+    "Eb5",
+    "Db5",
+    "Cb5",
+    "Bbb4",
+    "Ab4",
+    "Gb4",
+    "Fb4"
+   ]
+  },
+  {
+   "tonic": "Fb4",
+   "type": "natural_minor",
+   "ascending": [
+    "Fb4",
+    "Gb4",
+    "Abb4",
+    "Bbb4",
+    "Cb5",
+    "Dbb5",
+    "Ebb5",
+    "Fb5"
+   ],
+   "descending": [
+    "Fb5",
+    "Ebb5",
+    "Dbb5",
+    "Cb5",
+    "Bbb4",
+    "Abb4",
+    "Gb4",
+    "Fb4"
+   ]
+  },
+  {
+   "tonic": "Fb4",
+   "type": "harmonic_minor",
+   "ascending": [
+    "Fb4",
+    "Gb4",
+    "Abb4",
+    "Bbb4",
+    "Cb5",
+    "Dbb5",
+    "Eb5",
+    "Fb5"
+   ],
+   "descending": [
+    "Fb5",
+    "Eb5",
+    "Dbb5",
+    "Cb5",
+    "Bbb4",
+    "Abb4",
+    "Gb4",
+    "Fb4"
+   ]
+  },
+  {
+   "tonic": "Fb4",
+   "type": "melodic_minor",
+   "ascending": [
+    "Fb4",
+    "Gb4",
+    "Abb4",
+    "Bbb4",
+    "Cb5",
+    "Db5",
+    "Eb5",
+    "Fb5"
+   ],
+   "descending": [
+    "Fb5",
+    "Ebb5",
+    "Dbb5",
+    "Cb5",
+    "Bbb4",
+    "Abb4",
+    "Gb4",
+    "Fb4"
+   ]
+  },
+  {
+   "tonic": "Fb4",
+   "type": "dorian",
+   "ascending": [
+    "Fb4",
+    "Gb4",
+    "Abb4",
+    "Bbb4",
+    "Cb5",
+    "Db5",
+    "Ebb5",
+    "Fb5"
+   ],
+   "descending": [
+    "Fb5",
+    "Ebb5",
+    "Db5",
+    "Cb5",
+    "Bbb4",
+    "Abb4",
+    "Gb4",
+    "Fb4"
+   ]
+  },
+  {
+   "tonic": "Fb4",
+   "type": "phrygian",
+   "ascending": [
+    "Fb4",
+    "Gbb4",
+    "Abb4",
+    "Bbb4",
+    "Cb5",
+    "Dbb5",
+    "Ebb5",
+    "Fb5"
+   ],
+   "descending": [
+    "Fb5",
+    "Ebb5",
+    "Dbb5",
+    "Cb5",
+    "Bbb4",
+    "Abb4",
+    "Gbb4",
+    "Fb4"
+   ]
+  },
+  {
+   "tonic": "Fb4",
+   "type": "lydian",
+   "ascending": [
+    "Fb4",
+    "Gb4",
+    "Ab4",
+    "Bb4",
+    "Cb5",
+    "Db5",
+    "Eb5",
+    "Fb5"
+   ],
+   "descending": [
+    "Fb5",
+    "Eb5",
+    "Db5",
+    "Cb5",
+    "Bb4",
+    "Ab4",
+    "Gb4",
+    "Fb4"
+   ]
+  },
+  {
+   "tonic": "Fb4",
+   "type": "mixolydian",
+   "ascending": [
+    "Fb4",
+    "Gb4",
+    "Ab4",
+    "Bbb4",
+    "Cb5",
+    "Db5",
+    "Ebb5",
+    "Fb5"
+   ],
+   "descending": [
+    "Fb5",
+    "Ebb5",
+    "Db5",
+    "Cb5",
+    "Bbb4",
+    "Ab4",
+    "Gb4",
+    "Fb4"
+   ]
+  },
+  {
+   "tonic": "Fb4",
+   "type": "locrian",
+   "ascending": [
+    "Fb4",
+    "Gbb4",
+    "Abb4",
+    "Bbb4",
+    "Cbb5",
+    "Dbb5",
+    "Ebb5",
+    "Fb5"
+   ],
+   "descending": [
+    "Fb5",
+    "Ebb5",
+    "Dbb5",
+    "Cbb5",
+    "Bbb4",
+    "Abb4",
+    "Gbb4",
+    "Fb4"
+   ]
+  },
+  {
+   "tonic": "F4",
+   "type": "major",
+   "ascending": [
+    "F4",
+    "G4",
+    "A4",
+    "Bb4",
+    "C5",
+    "D5",
+    "E5",
+    "F5"
+   ],
+   "descending": [
+    "F5",
+    "E5",
+    "D5",
+    "C5",
+    "Bb4",
+    "A4",
+    "G4",
+    "F4"
+   ]
+  },
+  {
+   "tonic": "F4",
+   "type": "natural_minor",
+   "ascending": [
+    "F4",
+    "G4",
+    "Ab4",
+    "Bb4",
+    "C5",
+    "Db5",
+    "Eb5",
+    "F5"
+   ],
+   "descending": [
+    "F5",
+    "Eb5",
+    "Db5",
+    "C5",
+    "Bb4",
+    "Ab4",
+    "G4",
+    "F4"
+   ]
+  },
+  {
+   "tonic": "F4",
+   "type": "harmonic_minor",
+   "ascending": [
+    "F4",
+    "G4",
+    "Ab4",
+    "Bb4",
+    "C5",
+    "Db5",
+    "E5",
+    "F5"
+   ],
+   "descending": [
+    "F5",
+    "E5",
+    "Db5",
+    "C5",
+    "Bb4",
+    "Ab4",
+    "G4",
+    "F4"
+   ]
+  },
+  {
+   "tonic": "F4",
+   "type": "melodic_minor",
+   "ascending": [
+    "F4",
+    "G4",
+    "Ab4",
+    "Bb4",
+    "C5",
+    "D5",
+    "E5",
+    "F5"
+   ],
+   "descending": [
+    "F5",
+    "Eb5",
+    "Db5",
+    "C5",
+    "Bb4",
+    "Ab4",
+    "G4",
+    "F4"
+   ]
+  },
+  {
+   "tonic": "F4",
+   "type": "dorian",
+   "ascending": [
+    "F4",
+    "G4",
+    "Ab4",
+    "Bb4",
+    "C5",
+    "D5",
+    "Eb5",
+    "F5"
+   ],
+   "descending": [
+    "F5",
+    "Eb5",
+    "D5",
+    "C5",
+    "Bb4",
+    "Ab4",
+    "G4",
+    "F4"
+   ]
+  },
+  {
+   "tonic": "F4",
+   "type": "phrygian",
+   "ascending": [
+    "F4",
+    "Gb4",
+    "Ab4",
+    "Bb4",
+    "C5",
+    "Db5",
+    "Eb5",
+    "F5"
+   ],
+   "descending": [
+    "F5",
+    "Eb5",
+    "Db5",
+    "C5",
+    "Bb4",
+    "Ab4",
+    "Gb4",
+    "F4"
+   ]
+  },
+  {
+   "tonic": "F4",
+   "type": "lydian",
+   "ascending": [
+    "F4",
+    "G4",
+    "A4",
+    "B4",
+    "C5",
+    "D5",
+    "E5",
+    "F5"
+   ],
+   "descending": [
+    "F5",
+    "E5",
+    "D5",
+    "C5",
+    "B4",
+    "A4",
+    "G4",
+    "F4"
+   ]
+  },
+  {
+   "tonic": "F4",
+   "type": "mixolydian",
+   "ascending": [
+    "F4",
+    "G4",
+    "A4",
+    "Bb4",
+    "C5",
+    "D5",
+    "Eb5",
+    "F5"
+   ],
+   "descending": [
+    "F5",
+    "Eb5",
+    "D5",
+    "C5",
+    "Bb4",
+    "A4",
+    "G4",
+    "F4"
+   ]
+  },
+  {
+   "tonic": "F4",
+   "type": "locrian",
+   "ascending": [
+    "F4",
+    "Gb4",
+    "Ab4",
+    "Bb4",
+    "Cb5",
+    "Db5",
+    "Eb5",
+    "F5"
+   ],
+   "descending": [
+    "F5",
+    "Eb5",
+    "Db5",
+    "Cb5",
+    "Bb4",
+    "Ab4",
+    "Gb4",
+    "F4"
+   ]
+  },
+  {
+   "tonic": "F#4",
+   "type": "major",
+   "ascending": [
+    "F#4",
+    "G#4",
+    "A#4",
+    "B4",
+    "C#5",
+    "D#5",
+    "E#5",
+    "F#5"
+   ],
+   "descending": [
+    "F#5",
+    "E#5",
+    "D#5",
+    "C#5",
+    "B4",
+    "A#4",
+    "G#4",
+    "F#4"
+   ]
+  },
+  {
+   "tonic": "F#4",
+   "type": "natural_minor",
+   "ascending": [
+    "F#4",
+    "G#4",
+    "A4",
+    "B4",
+    "C#5",
+    "D5",
+    "E5",
+    "F#5"
+   ],
+   "descending": [
+    "F#5",
+    "E5",
+    "D5",
+    "C#5",
+    "B4",
+    "A4",
+    "G#4",
+    "F#4"
+   ]
+  },
+  {
+   "tonic": "F#4",
+   "type": "harmonic_minor",
+   "ascending": [
+    "F#4",
+    "G#4",
+    "A4",
+    "B4",
+    "C#5",
+    "D5",
+    "E#5",
+    "F#5"
+   ],
+   "descending": [
+    "F#5",
+    "E#5",
+    "D5",
+    "C#5",
+    "B4",
+    "A4",
+    "G#4",
+    "F#4"
+   ]
+  },
+  {
+   "tonic": "F#4",
+   "type": "melodic_minor",
+   "ascending": [
+    "F#4",
+    "G#4",
+    "A4",
+    "B4",
+    "C#5",
+    "D#5",
+    "E#5",
+    "F#5"
+   ],
+   "descending": [
+    "F#5",
+    "E5",
+    "D5",
+    "C#5",
+    "B4",
+    "A4",
+    "G#4",
+    "F#4"
+   ]
+  },
+  {
+   "tonic": "F#4",
+   "type": "dorian",
+   "ascending": [
+    "F#4",
+    "G#4",
+    "A4",
+    "B4",
+    "C#5",
+    "D#5",
+    "E5",
+    "F#5"
+   ],
+   "descending": [
+    "F#5",
+    "E5",
+    "D#5",
+    "C#5",
+    "B4",
+    "A4",
+    "G#4",
+    "F#4"
+   ]
+  },
+  {
+   "tonic": "F#4",
+   "type": "phrygian",
+   "ascending": [
+    "F#4",
+    "G4",
+    "A4",
+    "B4",
+    "C#5",
+    "D5",
+    "E5",
+    "F#5"
+   ],
+   "descending": [
+    "F#5",
+    "E5",
+    "D5",
+    "C#5",
+    "B4",
+    "A4",
+    "G4",
+    "F#4"
+   ]
+  },
+  {
+   "tonic": "F#4",
+   "type": "lydian",
+   "ascending": [
+    "F#4",
+    "G#4",
+    "A#4",
+    "B#4",
+    "C#5",
+    "D#5",
+    "E#5",
+    "F#5"
+   ],
+   "descending": [
+    "F#5",
+    "E#5",
+    "D#5",
+    "C#5",
+    "B#4",
+    "A#4",
+    "G#4",
+    "F#4"
+   ]
+  },
+  {
+   "tonic": "F#4",
+   "type": "mixolydian",
+   "ascending": [
+    "F#4",
+    "G#4",
+    "A#4",
+    "B4",
+    "C#5",
+    "D#5",
+    "E5",
+    "F#5"
+   ],
+   "descending": [
+    "F#5",
+    "E5",
+    "D#5",
+    "C#5",
+    "B4",
+    "A#4",
+    "G#4",
+    "F#4"
+   ]
+  },
+  {
+   "tonic": "F#4",
+   "type": "locrian",
+   "ascending": [
+    "F#4",
+    "G4",
+    "A4",
+    "B4",
+    "C5",
+    "D5",
+    "E5",
+    "F#5"
+   ],
+   "descending": [
+    "F#5",
+    "E5",
+    "D5",
+    "C5",
+    "B4",
+    "A4",
+    "G4",
+    "F#4"
+   ]
+  },
+  {
+   "tonic": "F##4",
+   "type": "major",
+   "ascending": [
+    "F##4",
+    "G##4",
+    "A##4",
+    "B#4",
+    "C##5",
+    "D##5",
+    "E##5",
+    "F##5"
+   ],
+   "descending": [
+    "F##5",
+    "E##5",
+    "D##5",
+    "C##5",
+    "B#4",
+    "A##4",
+    "G##4",
+    "F##4"
+   ]
+  },
+  {
+   "tonic": "F##4",
+   "type": "natural_minor",
+   "ascending": [
+    "F##4",
+    "G##4",
+    "A#4",
+    "B#4",
+    "C##5",
+    "D#5",
+    "E#5",
+    "F##5"
+   ],
+   "descending": [
+    "F##5",
+    "E#5",
+    "D#5",
+    "C##5",
+    "B#4",
+    "A#4",
+    "G##4",
+    "F##4"
+   ]
+  },
+  {
+   "tonic": "F##4",
+   "type": "harmonic_minor",
+   "ascending": [
+    "F##4",
+    "G##4",
+    "A#4",
+    "B#4",
+    "C##5",
+    "D#5",
+    "E##5",
+    "F##5"
+   ],
+   "descending": [
+    "F##5",
+    "E##5",
+    "D#5",
+    "C##5",
+    "B#4",
+    "A#4",
+    "G##4",
+    "F##4"
+   ]
+  },
+  {
+   "tonic": "F##4",
+   "type": "melodic_minor",
+   "ascending": [
+    "F##4",
+    "G##4",
+    "A#4",
+    "B#4",
+    "C##5",
+    "D##5",
+    "E##5",
+    "F##5"
+   ],
+   "descending": [
+    "F##5",
+    "E#5",
+    "D#5",
+    "C##5",
+    "B#4",
+    "A#4",
+    "G##4",
+    "F##4"
+   ]
+  },
+  {
+   "tonic": "F##4",
+   "type": "dorian",
+   "ascending": [
+    "F##4",
+    "G##4",
+    "A#4",
+    "B#4",
+    "C##5",
+    "D##5",
+    "E#5",
+    "F##5"
+   ],
+   "descending": [
+    "F##5",
+    "E#5",
+    "D##5",
+    "C##5",
+    "B#4",
+    "A#4",
+    "G##4",
+    "F##4"
+   ]
+  },
+  {
+   "tonic": "F##4",
+   "type": "phrygian",
+   "ascending": [
+    "F##4",
+    "G#4",
+    "A#4",
+    "B#4",
+    "C##5",
+    "D#5",
+    "E#5",
+    "F##5"
+   ],
+   "descending": [
+    "F##5",
+    "E#5",
+    "D#5",
+    "C##5",
+    "B#4",
+    "A#4",
+    "G#4",
+    "F##4"
+   ]
+  },
+  {
+   "tonic": "F##4",
+   "type": "lydian",
+   "ascending": [
+    "F##4",
+    "G##4",
+    "A##4",
+    "B##4",
+    "C##5",
+    "D##5",
+    "E##5",
+    "F##5"
+   ],
+   "descending": [
+    "F##5",
+    "E##5",
+    "D##5",
+    "C##5",
+    "B##4",
+    "A##4",
+    "G##4",
+    "F##4"
+   ]
+  },
+  {
+   "tonic": "F##4",
+   "type": "mixolydian",
+   "ascending": [
+    "F##4",
+    "G##4",
+    "A##4",
+    "B#4",
+    "C##5",
+    "D##5",
+    "E#5",
+    "F##5"
+   ],
+   "descending": [
+    "F##5",
+    "E#5",
+    "D##5",
+    "C##5",
+    "B#4",
+    "A##4",
+    "G##4",
+    "F##4"
+   ]
+  },
+  {
+   "tonic": "F##4",
+   "type": "locrian",
+   "ascending": [
+    "F##4",
+    "G#4",
+    "A#4",
+    "B#4",
+    "C#5",
+    "D#5",
+    "E#5",
+    "F##5"
+   ],
+   "descending": [
+    "F##5",
+    "E#5",
+    "D#5",
+    "C#5",
+    "B#4",
+    "A#4",
+    "G#4",
+    "F##4"
+   ]
+  },
+  {
+   "tonic": "Gbb4",
+   "type": "major",
+   "ascending": [
+    "Gbb4",
+    "Abb4",
+    "Bbb4",
+    "Cbb5",
+    "Dbb5",
+    "Ebb5",
+    "Fb5",
+    "Gbb5"
+   ],
+   "descending": [
+    "Gbb5",
+    "Fb5",
+    "Ebb5",
+    "Dbb5",
+    "Cbb5",
+    "Bbb4",
+    "Abb4",
+    "Gbb4"
+   ]
+  },
+  {
+   "tonic": "Gbb4",
+   "type": "natural_minor",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "Gbb4",
+   "type": "harmonic_minor",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "Gbb4",
+   "type": "melodic_minor",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "Gbb4",
+   "type": "dorian",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "Gbb4",
+   "type": "phrygian",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "Gbb4",
+   "type": "lydian",
+   "ascending": [
+    "Gbb4",
+    "Abb4",
+    "Bbb4",
+    "Cb5",
+    "Dbb5",
+    "Ebb5",
+    "Fb5",
+    "Gbb5"
+   ],
+   "descending": [
+    "Gbb5",
+    "Fb5",
+    "Ebb5",
+    "Dbb5",
+    "Cb5",
+    "Bbb4",
+    "Abb4",
+    "Gbb4"
+   ]
+  },
+  {
+   "tonic": "Gbb4",
+   "type": "mixolydian",
+   "ascending": [
+    "Gbb4",
+    "Abb4",
+    "Bbb4",
+    "Cbb5",
+    "Dbb5",
+    "Ebb5",
+    "Fbb5",
+    "Gbb5"
+   ],
+   "descending": [
+    "Gbb5",
+    "Fbb5",
+    "Ebb5",
+    "Dbb5",
+    "Cbb5",
+    "Bbb4",
+    "Abb4",
+    "Gbb4"
+   ]
+  },
+  {
+   "tonic": "Gbb4",
+   "type": "locrian",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "Gb4",
+   "type": "major",
+   "ascending": [
+    "Gb4",
+    "Ab4",
+    "Bb4",
+    "Cb5",
+    "Db5",
+    "Eb5",
+    "F5",
+    "Gb5"
+   ],
+   "descending": [
+    "Gb5",
+    "F5",
+    "Eb5",
+    "Db5",
+    "Cb5",
+    "Bb4",
+    "Ab4",
+    "Gb4"
+   ]
+  },
+  {
+   "tonic": "Gb4",
+   "type": "natural_minor",
+   "ascending": [
+    "Gb4",
+    "Ab4",
+    "Bbb4",
+    "Cb5",
+    "Db5",
+    "Ebb5",
+    "Fb5",
+    "Gb5"
+   ],
+   "descending": [
+    "Gb5",
+    "Fb5",
+    "Ebb5",
+    "Db5",
+    "Cb5",
+    "Bbb4",
+    "Ab4",
+    "Gb4"
+   ]
+  },
+  {
+   "tonic": "Gb4",
+   "type": "harmonic_minor",
+   "ascending": [
+    "Gb4",
+    "Ab4",
+    "Bbb4",
+    "Cb5",
+    "Db5",
+    "Ebb5",
+    "F5",
+    "Gb5"
+   ],
+   "descending": [
+    "Gb5",
+    "F5",
+    "Ebb5",
+    "Db5",
+    "Cb5",
+    "Bbb4",
+    "Ab4",
+    "Gb4"
+   ]
+  },
+  {
+   "tonic": "Gb4",
+   "type": "melodic_minor",
+   "ascending": [
+    "Gb4",
+    "Ab4",
+    "Bbb4",
+    "Cb5",
+    "Db5",
+    "Eb5",
+    "F5",
+    "Gb5"
+   ],
+   "descending": [
+    "Gb5",
+    "Fb5",
+    "Ebb5",
+    "Db5",
+    "Cb5",
+    "Bbb4",
+    "Ab4",
+    "Gb4"
+   ]
+  },
+  {
+   "tonic": "Gb4",
+   "type": "dorian",
+   "ascending": [
+    "Gb4",
+    "Ab4",
+    "Bbb4",
+    "Cb5",
+    "Db5",
+    "Eb5",
+    "Fb5",
+    "Gb5"
+   ],
+   "descending": [
+    "Gb5",
+    "Fb5",
+    "Eb5",
+    "Db5",
+    "Cb5",
+    "Bbb4",
+    "Ab4",
+    "Gb4"
+   ]
+  },
+  {
+   "tonic": "Gb4",
+   "type": "phrygian",
+   "ascending": [
+    "Gb4",
+    "Abb4",
+    "Bbb4",
+    "Cb5",
+    "Db5",
+    "Ebb5",
+    "Fb5",
+    "Gb5"
+   ],
+   "descending": [
+    "Gb5",
+    "Fb5",
+    "Ebb5",
+    "Db5",
+    "Cb5",
+    "Bbb4",
+    "Abb4",
+    "Gb4"
+   ]
+  },
+  {
+   "tonic": "Gb4",
+   "type": "lydian",
+   "ascending": [
+    "Gb4",
+    "Ab4",
+    "Bb4",
+    "C5",
+    "Db5",
+    "Eb5",
+    "F5",
+    "Gb5"
+   ],
+   "descending": [
+    "Gb5",
+    "F5",
+    "Eb5",
+    "Db5",
+    "C5",
+    "Bb4",
+    "Ab4",
+    "Gb4"
+   ]
+  },
+  {
+   "tonic": "Gb4",
+   "type": "mixolydian",
+   "ascending": [
+    "Gb4",
+    "Ab4",
+    "Bb4",
+    "Cb5",
+    "Db5",
+    "Eb5",
+    "Fb5",
+    "Gb5"
+   ],
+   "descending": [
+    "Gb5",
+    "Fb5",
+    "Eb5",
+    "Db5",
+    "Cb5",
+    "Bb4",
+    "Ab4",
+    "Gb4"
+   ]
+  },
+  {
+   "tonic": "Gb4",
+   "type": "locrian",
+   "ascending": [
+    "Gb4",
+    "Abb4",
+    "Bbb4",
+    "Cb5",
+    "Dbb5",
+    "Ebb5",
+    "Fb5",
+    "Gb5"
+   ],
+   "descending": [
+    "Gb5",
+    "Fb5",
+    "Ebb5",
+    "Dbb5",
+    "Cb5",
+    "Bbb4",
+    "Abb4",
+    "Gb4"
+   ]
+  },
+  {
+   "tonic": "G4",
+   "type": "major",
+   "ascending": [
+    "G4",
+    "A4",
+    "B4",
+    "C5",
+    "D5",
+    "E5",
+    "F#5",
+    "G5"
+   ],
+   "descending": [
+    "G5",
+    "F#5",
+    "E5",
+    "D5",
+    "C5",
+    "B4",
+    "A4",
+    "G4"
+   ]
+  },
+  {
+   "tonic": "G4",
+   "type": "natural_minor",
+   "ascending": [
+    "G4",
+    "A4",
+    "Bb4",
+    "C5",
+    "D5",
+    "Eb5",
+    "F5",
+    "G5"
+   ],
+   "descending": [
+    "G5",
+    "F5",
+    "Eb5",
+    "D5",
+    "C5",
+    "Bb4",
+    "A4",
+    "G4"
+   ]
+  },
+  {
+   "tonic": "G4",
+   "type": "harmonic_minor",
+   "ascending": [
+    "G4",
+    "A4",
+    "Bb4",
+    "C5",
+    "D5",
+    "Eb5",
+    "F#5",
+    "G5"
+   ],
+   "descending": [
+    "G5",
+    "F#5",
+    "Eb5",
+    "D5",
+    "C5",
+    "Bb4",
+    "A4",
+    "G4"
+   ]
+  },
+  {
+   "tonic": "G4",
+   "type": "melodic_minor",
+   "ascending": [
+    "G4",
+    "A4",
+    "Bb4",
+    "C5",
+    "D5",
+    "E5",
+    "F#5",
+    "G5"
+   ],
+   "descending": [
+    "G5",
+    "F5",
+    "Eb5",
+    "D5",
+    "C5",
+    "Bb4",
+    "A4",
+    "G4"
+   ]
+  },
+  {
+   "tonic": "G4",
+   "type": "dorian",
+   "ascending": [
+    "G4",
+    "A4",
+    "Bb4",
+    "C5",
+    "D5",
+    "E5",
+    "F5",
+    "G5"
+   ],
+   "descending": [
+    "G5",
+    "F5",
+    "E5",
+    "D5",
+    "C5",
+    "Bb4",
+    "A4",
+    "G4"
+   ]
+  },
+  {
+   "tonic": "G4",
+   "type": "phrygian",
+   "ascending": [
+    "G4",
+    "Ab4",
+    "Bb4",
+    "C5",
+    "D5",
+    "Eb5",
+    "F5",
+    "G5"
+   ],
+   "descending": [
+    "G5",
+    "F5",
+    "Eb5",
+    "D5",
+    "C5",
+    "Bb4",
+    "Ab4",
+    "G4"
+   ]
+  },
+  {
+   "tonic": "G4",
+   "type": "lydian",
+   "ascending": [
+    "G4",
+    "A4",
+    "B4",
+    "C#5",
+    "D5",
+    "E5",
+    "F#5",
+    "G5"
+   ],
+   "descending": [
+    "G5",
+    "F#5",
+    "E5",
+    "D5",
+    "C#5",
+    "B4",
+    "A4",
+    "G4"
+   ]
+  },
+  {
+   "tonic": "G4",
+   "type": "mixolydian",
+   "ascending": [
+    "G4",
+    "A4",
+    "B4",
+    "C5",
+    "D5",
+    "E5",
+    "F5",
+    "G5"
+   ],
+   "descending": [
+    "G5",
+    "F5",
+    "E5",
+    "D5",
+    "C5",
+    "B4",
+    "A4",
+    "G4"
+   ]
+  },
+  {
+   "tonic": "G4",
+   "type": "locrian",
+   "ascending": [
+    "G4",
+    "Ab4",
+    "Bb4",
+    "C5",
+    "Db5",
+    "Eb5",
+    "F5",
+    "G5"
+   ],
+   "descending": [
+    "G5",
+    "F5",
+    "Eb5",
+    "Db5",
+    "C5",
+    "Bb4",
+    "Ab4",
+    "G4"
+   ]
+  },
+  {
+   "tonic": "G#4",
+   "type": "major",
+   "ascending": [
+    "G#4",
+    "A#4",
+    "B#4",
+    "C#5",
+    "D#5",
+    "E#5",
+    "F##5",
+    "G#5"
+   ],
+   "descending": [
+    "G#5",
+    "F##5",
+    "E#5",
+    "D#5",
+    "C#5",
+    "B#4",
+    "A#4",
+    "G#4"
+   ]
+  },
+  {
+   "tonic": "G#4",
+   "type": "natural_minor",
+   "ascending": [
+    "G#4",
+    "A#4",
+    "B4",
+    "C#5",
+    "D#5",
+    "E5",
+    "F#5",
+    "G#5"
+   ],
+   "descending": [
+    "G#5",
+    "F#5",
+    "E5",
+    "D#5",
+    "C#5",
+    "B4",
+    "A#4",
+    "G#4"
+   ]
+  },
+  {
+   "tonic": "G#4",
+   "type": "harmonic_minor",
+   "ascending": [
+    "G#4",
+    "A#4",
+    "B4",
+    "C#5",
+    "D#5",
+    "E5",
+    "F##5",
+    "G#5"
+   ],
+   "descending": [
+    "G#5",
+    "F##5",
+    "E5",
+    "D#5",
+    "C#5",
+    "B4",
+    "A#4",
+    "G#4"
+   ]
+  },
+  {
+   "tonic": "G#4",
+   "type": "melodic_minor",
+   "ascending": [
+    "G#4",
+    "A#4",
+    "B4",
+    "C#5",
+    "D#5",
+    "E#5",
+    "F##5",
+    "G#5"
+   ],
+   "descending": [
+    "G#5",
+    "F#5",
+    "E5",
+    "D#5",
+    "C#5",
+    "B4",
+    "A#4",
+    "G#4"
+   ]
+  },
+  {
+   "tonic": "G#4",
+   "type": "dorian",
+   "ascending": [
+    "G#4",
+    "A#4",
+    "B4",
+    "C#5",
+    "D#5",
+    "E#5",
+    "F#5",
+    "G#5"
+   ],
+   "descending": [
+    "G#5",
+    "F#5",
+    "E#5",
+    "D#5",
+    "C#5",
+    "B4",
+    "A#4",
+    "G#4"
+   ]
+  },
+  {
+   "tonic": "G#4",
+   "type": "phrygian",
+   "ascending": [
+    "G#4",
+    "A4",
+    "B4",
+    "C#5",
+    "D#5",
+    "E5",
+    "F#5",
+    "G#5"
+   ],
+   "descending": [
+    "G#5",
+    "F#5",
+    "E5",
+    "D#5",
+    "C#5",
+    "B4",
+    "A4",
+    "G#4"
+   ]
+  },
+  {
+   "tonic": "G#4",
+   "type": "lydian",
+   "ascending": [
+    "G#4",
+    "A#4",
+    "B#4",
+    "C##5",
+    "D#5",
+    "E#5",
+    "F##5",
+    "G#5"
+   ],
+   "descending": [
+    "G#5",
+    "F##5",
+    "E#5",
+    "D#5",
+    "C##5",
+    "B#4",
+    "A#4",
+    "G#4"
+   ]
+  },
+  {
+   "tonic": "G#4",
+   "type": "mixolydian",
+   "ascending": [
+    "G#4",
+    "A#4",
+    "B#4",
+    "C#5",
+    "D#5",
+    "E#5",
+    "F#5",
+    "G#5"
+   ],
+   "descending": [
+    "G#5",
+    "F#5",
+    "E#5",
+    "D#5",
+    "C#5",
+    "B#4",
+    "A#4",
+    "G#4"
+   ]
+  },
+  {
+   "tonic": "G#4",
+   "type": "locrian",
+   "ascending": [
+    "G#4",
+    "A4",
+    "B4",
+    "C#5",
+    "D5",
+    "E5",
+    "F#5",
+    "G#5"
+   ],
+   "descending": [
+    "G#5",
+    "F#5",
+    "E5",
+    "D5",
+    "C#5",
+    "B4",
+    "A4",
+    "G#4"
+   ]
+  },
+  {
+   "tonic": "G##4",
+   "type": "major",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "G##4",
+   "type": "natural_minor",
+   "ascending": [
+    "G##4",
+    "A##4",
+    "B#4",
+    "C##5",
+    "D##5",
+    "E#5",
+    "F##5",
+    "G##5"
+   ],
+   "descending": [
+    "G##5",
+    "F##5",
+    "E#5",
+    "D##5",
+    "C##5",
+    "B#4",
+    "A##4",
+    "G##4"
+   ]
+  },
+  {
+   "tonic": "G##4",
+   "type": "harmonic_minor",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "G##4",
+   "type": "melodic_minor",
+   "ascending": null,
+   "descending": [
+    "G##5",
+    "F##5",
+    "E#5",
+    "D##5",
+    "C##5",
+    "B#4",
+    "A##4",
+    "G##4"
+   ]
+  },
+  {
+   "tonic": "G##4",
+   "type": "dorian",
+   "ascending": [
+    "G##4",
+    "A##4",
+    "B#4",
+    "C##5",
+    "D##5",
+    "E##5",
+    "F##5",
+    "G##5"
+   ],
+   "descending": [
+    "G##5",
+    "F##5",
+    "E##5",
+    "D##5",
+    "C##5",
+    "B#4",
+    "A##4",
+    "G##4"
+   ]
+  },
+  {
+   "tonic": "G##4",
+   "type": "phrygian",
+   "ascending": [
+    "G##4",
+    "A#4",
+    "B#4",
+    "C##5",
+    "D##5",
+    "E#5",
+    "F##5",
+    "G##5"
+   ],
+   "descending": [
+    "G##5",
+    "F##5",
+    "E#5",
+    "D##5",
+    "C##5",
+    "B#4",
+    "A#4",
+    "G##4"
+   ]
+  },
+  {
+   "tonic": "G##4",
+   "type": "lydian",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "G##4",
+   "type": "mixolydian",
+   "ascending": [
+    "G##4",
+    "A##4",
+    "B##4",
+    "C##5",
+    "D##5",
+    "E##5",
+    "F##5",
+    "G##5"
+   ],
+   "descending": [
+    "G##5",
+    "F##5",
+    "E##5",
+    "D##5",
+    "C##5",
+    "B##4",
+    "A##4",
+    "G##4"
+   ]
+  },
+  {
+   "tonic": "G##4",
+   "type": "locrian",
+   "ascending": [
+    "G##4",
+    "A#4",
+    "B#4",
+    "C##5",
+    "D#5",
+    "E#5",
+    "F##5",
+    "G##5"
+   ],
+   "descending": [
+    "G##5",
+    "F##5",
+    "E#5",
+    "D#5",
+    "C##5",
+    "B#4",
+    "A#4",
+    "G##4"
+   ]
+  },
+  {
+   "tonic": "Abb4",
+   "type": "major",
+   "ascending": [
+    "Abb4",
+    "Bbb4",
+    "Cb5",
+    "Dbb5",
+    "Ebb5",
+    "Fb5",
+    "Gb5",
+    "Abb5"
+   ],
+   "descending": [
+    "Abb5",
+    "Gb5",
+    "Fb5",
+    "Ebb5",
+    "Dbb5",
+    "Cb5",
+    "Bbb4",
+    "Abb4"
+   ]
+  },
+  {
+   "tonic": "Abb4",
+   "type": "natural_minor",
+   "ascending": [
+    "Abb4",
+    "Bbb4",
+    "Cbb5",
+    "Dbb5",
+    "Ebb5",
+    "Fbb5",
+    "Gbb5",
+    "Abb5"
+   ],
+   "descending": [
+    "Abb5",
+    "Gbb5",
+    "Fbb5",
+    "Ebb5",
+    "Dbb5",
+    "Cbb5",
+    "Bbb4",
+    "Abb4"
+   ]
+  },
+  {
+   "tonic": "Abb4",
+   "type": "harmonic_minor",
+   "ascending": [
+    "Abb4",
+    "Bbb4",
+    "Cbb5",
+    "Dbb5",
+    "Ebb5",
+    "Fbb5",
+    "Gb5",
+    "Abb5"
+   ],
+   "descending": [
+    "Abb5",
+    "Gb5",
+    "Fbb5",
+    "Ebb5",
+    "Dbb5",
+    "Cbb5",
+    "Bbb4",
+    "Abb4"
+   ]
+  },
+  {
+   "tonic": "Abb4",
+   "type": "melodic_minor",
+   "ascending": [
+    "Abb4",
+    "Bbb4",
+    "Cbb5",
+    "Dbb5",
+    "Ebb5",
+    "Fb5",
+    "Gb5",
+    "Abb5"
+   ],
+   "descending": [
+    "Abb5",
+    "Gbb5",
+    "Fbb5",
+    "Ebb5",
+    "Dbb5",
+    "Cbb5",
+    "Bbb4",
+    "Abb4"
+   ]
+  },
+  {
+   "tonic": "Abb4",
+   "type": "dorian",
+   "ascending": [
+    "Abb4",
+    "Bbb4",
+    "Cbb5",
+    "Dbb5",
+    "Ebb5",
+    "Fb5",
+    "Gbb5",
+    "Abb5"
+   ],
+   "descending": [
+    "Abb5",
+    "Gbb5",
+    "Fb5",
+    "Ebb5",
+    "Dbb5",
+    "Cbb5",
+    "Bbb4",
+    "Abb4"
+   ]
+  },
+  {
+   "tonic": "Abb4",
+   "type": "phrygian",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "Abb4",
+   "type": "lydian",
+   "ascending": [
+    "Abb4",
+    "Bbb4",
+    "Cb5",
+    "Db5",
+    "Ebb5",
+    "Fb5",
+    "Gb5",
+    "Abb5"
+   ],
+   "descending": [
+    "Abb5",
+    "Gb5",
+    "Fb5",
+    "Ebb5",
+    "Db5",
+    "Cb5",
+    "Bbb4",
+    "Abb4"
+   ]
+  },
+  {
+   "tonic": "Abb4",
+   "type": "mixolydian",
+   "ascending": [
+    "Abb4",
+    "Bbb4",
+    "Cb5",
+    "Dbb5",
+    "Ebb5",
+    "Fb5",
+    "Gbb5",
+    "Abb5"
+   ],
+   "descending": [
+    "Abb5",
+    "Gbb5",
+    "Fb5",
+    "Ebb5",
+    "Dbb5",
+    "Cb5",
+    "Bbb4",
+    "Abb4"
+   ]
+  },
+  {
+   "tonic": "Abb4",
+   "type": "locrian",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "Ab4",
+   "type": "major",
+   "ascending": [
+    "Ab4",
+    "Bb4",
+    "C5",
+    "Db5",
+    "Eb5",
+    "F5",
+    "G5",
+    "Ab5"
+   ],
+   "descending": [
+    "Ab5",
+    "G5",
+    "F5",
+    "Eb5",
+    "Db5",
+    "C5",
+    "Bb4",
+    "Ab4"
+   ]
+  },
+  {
+   "tonic": "Ab4",
+   "type": "natural_minor",
+   "ascending": [
+    "Ab4",
+    "Bb4",
+    "Cb5",
+    "Db5",
+    "Eb5",
+    "Fb5",
+    "Gb5",
+    "Ab5"
+   ],
+   "descending": [
+    "Ab5",
+    "Gb5",
+    "Fb5",
+    "Eb5",
+    "Db5",
+    "Cb5",
+    "Bb4",
+    "Ab4"
+   ]
+  },
+  {
+   "tonic": "Ab4",
+   "type": "harmonic_minor",
+   "ascending": [
+    "Ab4",
+    "Bb4",
+    "Cb5",
+    "Db5",
+    "Eb5",
+    "Fb5",
+    "G5",
+    "Ab5"
+   ],
+   "descending": [
+    "Ab5",
+    "G5",
+    "Fb5",
+    "Eb5",
+    "Db5",
+    "Cb5",
+    "Bb4",
+    "Ab4"
+   ]
+  },
+  {
+   "tonic": "Ab4",
+   "type": "melodic_minor",
+   "ascending": [
+    "Ab4",
+    "Bb4",
+    "Cb5",
+    "Db5",
+    "Eb5",
+    "F5",
+    "G5",
+    "Ab5"
+   ],
+   "descending": [
+    "Ab5",
+    "Gb5",
+    "Fb5",
+    "Eb5",
+    "Db5",
+    "Cb5",
+    "Bb4",
+    "Ab4"
+   ]
+  },
+  {
+   "tonic": "Ab4",
+   "type": "dorian",
+   "ascending": [
+    "Ab4",
+    "Bb4",
+    "Cb5",
+    "Db5",
+    "Eb5",
+    "F5",
+    "Gb5",
+    "Ab5"
+   ],
+   "descending": [
+    "Ab5",
+    "Gb5",
+    "F5",
+    "Eb5",
+    "Db5",
+    "Cb5",
+    "Bb4",
+    "Ab4"
+   ]
+  },
+  {
+   "tonic": "Ab4",
+   "type": "phrygian",
+   "ascending": [
+    "Ab4",
+    "Bbb4",
+    "Cb5",
+    "Db5",
+    "Eb5",
+    "Fb5",
+    "Gb5",
+    "Ab5"
+   ],
+   "descending": [
+    "Ab5",
+    "Gb5",
+    "Fb5",
+    "Eb5",
+    "Db5",
+    "Cb5",
+    "Bbb4",
+    "Ab4"
+   ]
+  },
+  {
+   "tonic": "Ab4",
+   "type": "lydian",
+   "ascending": [
+    "Ab4",
+    "Bb4",
+    "C5",
+    "D5",
+    "Eb5",
+    "F5",
+    "G5",
+    "Ab5"
+   ],
+   "descending": [
+    "Ab5",
+    "G5",
+    "F5",
+    "Eb5",
+    "D5",
+    "C5",
+    "Bb4",
+    "Ab4"
+   ]
+  },
+  {
+   "tonic": "Ab4",
+   "type": "mixolydian",
+   "ascending": [
+    "Ab4",
+    "Bb4",
+    "C5",
+    "Db5",
+    "Eb5",
+    "F5",
+    "Gb5",
+    "Ab5"
+   ],
+   "descending": [
+    "Ab5",
+    "Gb5",
+    "F5",
+    "Eb5",
+    "Db5",
+    "C5",
+    "Bb4",
+    "Ab4"
+   ]
+  },
+  {
+   "tonic": "Ab4",
+   "type": "locrian",
+   "ascending": [
+    "Ab4",
+    "Bbb4",
+    "Cb5",
+    "Db5",
+    "Ebb5",
+    "Fb5",
+    "Gb5",
+    "Ab5"
+   ],
+   "descending": [
+    "Ab5",
+    "Gb5",
+    "Fb5",
+    "Ebb5",
+    "Db5",
+    "Cb5",
+    "Bbb4",
+    "Ab4"
+   ]
+  },
+  {
+   "tonic": "A4",
+   "type": "major",
+   "ascending": [
+    "A4",
+    "B4",
+    "C#5",
+    "D5",
+    "E5",
+    "F#5",
+    "G#5",
+    "A5"
+   ],
+   "descending": [
+    "A5",
+    "G#5",
+    "F#5",
+    "E5",
+    "D5",
+    "C#5",
+    "B4",
+    "A4"
+   ]
+  },
+  {
+   "tonic": "A4",
+   "type": "natural_minor",
+   "ascending": [
+    "A4",
+    "B4",
+    "C5",
+    "D5",
+    "E5",
+    "F5",
+    "G5",
+    "A5"
+   ],
+   "descending": [
+    "A5",
+    "G5",
+    "F5",
+    "E5",
+    "D5",
+    "C5",
+    "B4",
+    "A4"
+   ]
+  },
+  {
+   "tonic": "A4",
+   "type": "harmonic_minor",
+   "ascending": [
+    "A4",
+    "B4",
+    "C5",
+    "D5",
+    "E5",
+    "F5",
+    "G#5",
+    "A5"
+   ],
+   "descending": [
+    "A5",
+    "G#5",
+    "F5",
+    "E5",
+    "D5",
+    "C5",
+    "B4",
+    "A4"
+   ]
+  },
+  {
+   "tonic": "A4",
+   "type": "melodic_minor",
+   "ascending": [
+    "A4",
+    "B4",
+    "C5",
+    "D5",
+    "E5",
+    "F#5",
+    "G#5",
+    "A5"
+   ],
+   "descending": [
+    "A5",
+    "G5",
+    "F5",
+    "E5",
+    "D5",
+    "C5",
+    "B4",
+    "A4"
+   ]
+  },
+  {
+   "tonic": "A4",
+   "type": "dorian",
+   "ascending": [
+    "A4",
+    "B4",
+    "C5",
+    "D5",
+    "E5",
+    "F#5",
+    "G5",
+    "A5"
+   ],
+   "descending": [
+    "A5",
+    "G5",
+    "F#5",
+    "E5",
+    "D5",
+    "C5",
+    "B4",
+    "A4"
+   ]
+  },
+  {
+   "tonic": "A4",
+   "type": "phrygian",
+   "ascending": [
+    "A4",
+    "Bb4",
+    "C5",
+    "D5",
+    "E5",
+    "F5",
+    "G5",
+    "A5"
+   ],
+   "descending": [
+    "A5",
+    "G5",
+    "F5",
+    "E5",
+    "D5",
+    "C5",
+    "Bb4",
+    "A4"
+   ]
+  },
+  {
+   "tonic": "A4",
+   "type": "lydian",
+   "ascending": [
+    "A4",
+    "B4",
+    "C#5",
+    "D#5",
+    "E5",
+    "F#5",
+    "G#5",
+    "A5"
+   ],
+   "descending": [
+    "A5",
+    "G#5",
+    "F#5",
+    "E5",
+    "D#5",
+    "C#5",
+    "B4",
+    "A4"
+   ]
+  },
+  {
+   "tonic": "A4",
+   "type": "mixolydian",
+   "ascending": [
+    "A4",
+    "B4",
+    "C#5",
+    "D5",
+    "E5",
+    "F#5",
+    "G5",
+    "A5"
+   ],
+   "descending": [
+    "A5",
+    "G5",
+    "F#5",
+    "E5",
+    "D5",
+    "C#5",
+    "B4",
+    "A4"
+   ]
+  },
+  {
+   "tonic": "A4",
+   "type": "locrian",
+   "ascending": [
+    "A4",
+    "Bb4",
+    "C5",
+    "D5",
+    "Eb5",
+    "F5",
+    "G5",
+    "A5"
+   ],
+   "descending": [
+    "A5",
+    "G5",
+    "F5",
+    "Eb5",
+    "D5",
+    "C5",
+    "Bb4",
+    "A4"
+   ]
+  },
+  {
+   "tonic": "A#4",
+   "type": "major",
+   "ascending": [
+    "A#4",
+    "B#4",
+    "C##5",
+    "D#5",
+    "E#5",
+    "F##5",
+    "G##5",
+    "A#5"
+   ],
+   "descending": [
+    "A#5",
+    "G##5",
+    "F##5",
+    "E#5",
+    "D#5",
+    "C##5",
+    "B#4",
+    "A#4"
+   ]
+  },
+  {
+   "tonic": "A#4",
+   "type": "natural_minor",
+   "ascending": [
+    "A#4",
+    "B#4",
+    "C#5",
+    "D#5",
+    "E#5",
+    "F#5",
+    "G#5",
+    "A#5"
+   ],
+   "descending": [
+    "A#5",
+    "G#5",
+    "F#5",
+    "E#5",
+    "D#5",
+    "C#5",
+    "B#4",
+    "A#4"
+   ]
+  },
+  {
+   "tonic": "A#4",
+   "type": "harmonic_minor",
+   "ascending": [
+    "A#4",
+    "B#4",
+    "C#5",
+    "D#5",
+    "E#5",
+    "F#5",
+    "G##5",
+    "A#5"
+   ],
+   "descending": [
+    "A#5",
+    "G##5",
+    "F#5",
+    "E#5",
+    "D#5",
+    "C#5",
+    "B#4",
+    "A#4"
+   ]
+  },
+  {
+   "tonic": "A#4",
+   "type": "melodic_minor",
+   "ascending": [
+    "A#4",
+    "B#4",
+    "C#5",
+    "D#5",
+    "E#5",
+    "F##5",
+    "G##5",
+    "A#5"
+   ],
+   "descending": [
+    "A#5",
+    "G#5",
+    "F#5",
+    "E#5",
+    "D#5",
+    "C#5",
+    "B#4",
+    "A#4"
+   ]
+  },
+  {
+   "tonic": "A#4",
+   "type": "dorian",
+   "ascending": [
+    "A#4",
+    "B#4",
+    "C#5",
+    "D#5",
+    "E#5",
+    "F##5",
+    "G#5",
+    "A#5"
+   ],
+   "descending": [
+    "A#5",
+    "G#5",
+    "F##5",
+    "E#5",
+    "D#5",
+    "C#5",
+    "B#4",
+    "A#4"
+   ]
+  },
+  {
+   "tonic": "A#4",
+   "type": "phrygian",
+   "ascending": [
+    "A#4",
+    "B4",
+    "C#5",
+    "D#5",
+    "E#5",
+    "F#5",
+    "G#5",
+    "A#5"
+   ],
+   "descending": [
+    "A#5",
+    "G#5",
+    "F#5",
+    "E#5",
+    "D#5",
+    "C#5",
+    "B4",
+    "A#4"
+   ]
+  },
+  {
+   "tonic": "A#4",
+   "type": "lydian",
+   "ascending": [
+    "A#4",
+    "B#4",
+    "C##5",
+    "D##5",
+    "E#5",
+    "F##5",
+    "G##5",
+    "A#5"
+   ],
+   "descending": [
+    "A#5",
+    "G##5",
+    "F##5",
+    "E#5",
+    "D##5",
+    "C##5",
+    "B#4",
+    "A#4"
+   ]
+  },
+  {
+   "tonic": "A#4",
+   "type": "mixolydian",
+   "ascending": [
+    "A#4",
+    "B#4",
+    "C##5",
+    "D#5",
+    "E#5",
+    "F##5",
+    "G#5",
+    "A#5"
+   ],
+   "descending": [
+    "A#5",
+    "G#5",
+    "F##5",
+    "E#5",
+    "D#5",
+    "C##5",
+    "B#4",
+    "A#4"
+   ]
+  },
+  {
+   "tonic": "A#4",
+   "type": "locrian",
+   "ascending": [
+    "A#4",
+    "B4",
+    "C#5",
+    "D#5",
+    "E5",
+    "F#5",
+    "G#5",
+    "A#5"
+   ],
+   "descending": [
+    "A#5",
+    "G#5",
+    "F#5",
+    "E5",
+    "D#5",
+    "C#5",
+    "B4",
+    "A#4"
+   ]
+  },
+  {
+   "tonic": "A##4",
+   "type": "major",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "A##4",
+   "type": "natural_minor",
+   "ascending": [
+    "A##4",
+    "B##4",
+    "C##5",
+    "D##5",
+    "E##5",
+    "F##5",
+    "G##5",
+    "A##5"
+   ],
+   "descending": [
+    "A##5",
+    "G##5",
+    "F##5",
+    "E##5",
+    "D##5",
+    "C##5",
+    "B##4",
+    "A##4"
+   ]
+  },
+  {
+   "tonic": "A##4",
+   "type": "harmonic_minor",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "A##4",
+   "type": "melodic_minor",
+   "ascending": null,
+   "descending": [
+    "A##5",
+    "G##5",
+    "F##5",
+    "E##5",
+    "D##5",
+    "C##5",
+    "B##4",
+    "A##4"
+   ]
+  },
+  {
+   "tonic": "A##4",
+   "type": "dorian",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "A##4",
+   "type": "phrygian",
+   "ascending": [
+    "A##4",
+    "B#4",
+    "C##5",
+    "D##5",
+    "E##5",
+    "F##5",
+    "G##5",
+    "A##5"
+   ],
+   "descending": [
+    "A##5",
+    "G##5",
+    "F##5",
+    "E##5",
+    "D##5",
+    "C##5",
+    "B#4",
+    "A##4"
+   ]
+  },
+  {
+   "tonic": "A##4",
+   "type": "lydian",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "A##4",
+   "type": "mixolydian",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "A##4",
+   "type": "locrian",
+   "ascending": [
+    "A##4",
+    "B#4",
+    "C##5",
+    "D##5",
+    "E#5",
+    "F##5",
+    "G##5",
+    "A##5"
+   ],
+   "descending": [
+    "A##5",
+    "G##5",
+    "F##5",
+    "E#5",
+    "D##5",
+    "C##5",
+    "B#4",
+    "A##4"
+   ]
+  },
+  {
+   "tonic": "Bbb4",
+   "type": "major",
+   "ascending": [
+    "Bbb4",
+    "Cb5",
+    "Db5",
+    "Ebb5",
+    "Fb5",
+    "Gb5",
+    "Ab5",
+    "Bbb5"
+   ],
+   "descending": [
+    "Bbb5",
+    "Ab5",
+    "Gb5",
+    "Fb5",
+    "Ebb5",
+    "Db5",
+    "Cb5",
+    "Bbb4"
+   ]
+  },
+  {
+   "tonic": "Bbb4",
+   "type": "natural_minor",
+   "ascending": [
+    "Bbb4",
+    "Cb5",
+    "Dbb5",
+    "Ebb5",
+    "Fb5",
+    "Gbb5",
+    "Abb5",
+    "Bbb5"
+   ],
+   "descending": [
+    "Bbb5",
+    "Abb5",
+    "Gbb5",
+    "Fb5",
+    "Ebb5",
+    "Dbb5",
+    "Cb5",
+    "Bbb4"
+   ]
+  },
+  {
+   "tonic": "Bbb4",
+   "type": "harmonic_minor",
+   "ascending": [
+    "Bbb4",
+    "Cb5",
+    "Dbb5",
+    "Ebb5",
+    "Fb5",
+    "Gbb5",
+    "Ab5",
+    "Bbb5"
+   ],
+   "descending": [
+    "Bbb5",
+    "Ab5",
+    "Gbb5",
+    "Fb5",
+    "Ebb5",
+    "Dbb5",
+    "Cb5",
+    "Bbb4"
+   ]
+  },
+  {
+   "tonic": "Bbb4",
+   "type": "melodic_minor",
+   "ascending": [
+    "Bbb4",
+    "Cb5",
+    "Dbb5",
+    "Ebb5",
+    "Fb5",
+    "Gb5",
+    "Ab5",
+    "Bbb5"
+   ],
+   "descending": [
+    "Bbb5",
+    "Abb5",
+    "Gbb5",
+    "Fb5",
+    "Ebb5",
+    "Dbb5",
+    "Cb5",
+    "Bbb4"
+   ]
+  },
+  {
+   "tonic": "Bbb4",
+   "type": "dorian",
+   "ascending": [
+    "Bbb4",
+    "Cb5",
+    "Dbb5",
+    "Ebb5",
+    "Fb5",
+    "Gb5",
+    "Abb5",
+    "Bbb5"
+   ],
+   "descending": [
+    "Bbb5",
+    "Abb5",
+    "Gb5",
+    "Fb5",
+    "Ebb5",
+    "Dbb5",
+    "Cb5",
+    "Bbb4"
+   ]
+  },
+  {
+   "tonic": "Bbb4",
+   "type": "phrygian",
+   "ascending": [
+    "Bbb4",
+    "Cbb5",
+    "Dbb5",
+    "Ebb5",
+    "Fb5",
+    "Gbb5",
+    "Abb5",
+    "Bbb5"
+   ],
+   "descending": [
+    "Bbb5",
+    "Abb5",
+    "Gbb5",
+    "Fb5",
+    "Ebb5",
+    "Dbb5",
+    "Cbb5",
+    "Bbb4"
+   ]
+  },
+  {
+   "tonic": "Bbb4",
+   "type": "lydian",
+   "ascending": [
+    "Bbb4",
+    "Cb5",
+    "Db5",
+    "Eb5",
+    "Fb5",
+    "Gb5",
+    "Ab5",
+    "Bbb5"
+   ],
+   "descending": [
+    "Bbb5",
+    "Ab5",
+    "Gb5",
+    "Fb5",
+    "Eb5",
+    "Db5",
+    "Cb5",
+    "Bbb4"
+   ]
+  },
+  {
+   "tonic": "Bbb4",
+   "type": "mixolydian",
+   "ascending": [
+    "Bbb4",
+    "Cb5",
+    "Db5",
+    "Ebb5",
+    "Fb5",
+    "Gb5",
+    "Abb5",
+    "Bbb5"
+   ],
+   "descending": [
+    "Bbb5",
+    "Abb5",
+    "Gb5",
+    "Fb5",
+    "Ebb5",
+    "Db5",
+    "Cb5",
+    "Bbb4"
+   ]
+  },
+  {
+   "tonic": "Bbb4",
+   "type": "locrian",
+   "ascending": [
+    "Bbb4",
+    "Cbb5",
+    "Dbb5",
+    "Ebb5",
+    "Fbb5",
+    "Gbb5",
+    "Abb5",
+    "Bbb5"
+   ],
+   "descending": [
+    "Bbb5",
+    "Abb5",
+    "Gbb5",
+    "Fbb5",
+    "Ebb5",
+    "Dbb5",
+    "Cbb5",
+    "Bbb4"
+   ]
+  },
+  {
+   "tonic": "Bb4",
+   "type": "major",
+   "ascending": [
+    "Bb4",
+    "C5",
+    "D5",
+    "Eb5",
+    "F5",
+    "G5",
+    "A5",
+    "Bb5"
+   ],
+   "descending": [
+    "Bb5",
+    "A5",
+    "G5",
+    "F5",
+    "Eb5",
+    "D5",
+    "C5",
+    "Bb4"
+   ]
+  },
+  {
+   "tonic": "Bb4",
+   "type": "natural_minor",
+   "ascending": [
+    "Bb4",
+    "C5",
+    "Db5",
+    "Eb5",
+    "F5",
+    "Gb5",
+    "Ab5",
+    "Bb5"
+   ],
+   "descending": [
+    "Bb5",
+    "Ab5",
+    "Gb5",
+    "F5",
+    "Eb5",
+    "Db5",
+    "C5",
+    "Bb4"
+   ]
+  },
+  {
+   "tonic": "Bb4",
+   "type": "harmonic_minor",
+   "ascending": [
+    "Bb4",
+    "C5",
+    "Db5",
+    "Eb5",
+    "F5",
+    "Gb5",
+    "A5",
+    "Bb5"
+   ],
+   "descending": [
+    "Bb5",
+    "A5",
+    "Gb5",
+    "F5",
+    "Eb5",
+    "Db5",
+    "C5",
+    "Bb4"
+   ]
+  },
+  {
+   "tonic": "Bb4",
+   "type": "melodic_minor",
+   "ascending": [
+    "Bb4",
+    "C5",
+    "Db5",
+    "Eb5",
+    "F5",
+    "G5",
+    "A5",
+    "Bb5"
+   ],
+   "descending": [
+    "Bb5",
+    "Ab5",
+    "Gb5",
+    "F5",
+    "Eb5",
+    "Db5",
+    "C5",
+    "Bb4"
+   ]
+  },
+  {
+   "tonic": "Bb4",
+   "type": "dorian",
+   "ascending": [
+    "Bb4",
+    "C5",
+    "Db5",
+    "Eb5",
+    "F5",
+    "G5",
+    "Ab5",
+    "Bb5"
+   ],
+   "descending": [
+    "Bb5",
+    "Ab5",
+    "G5",
+    "F5",
+    "Eb5",
+    "Db5",
+    "C5",
+    "Bb4"
+   ]
+  },
+  {
+   "tonic": "Bb4",
+   "type": "phrygian",
+   "ascending": [
+    "Bb4",
+    "Cb5",
+    "Db5",
+    "Eb5",
+    "F5",
+    "Gb5",
+    "Ab5",
+    "Bb5"
+   ],
+   "descending": [
+    "Bb5",
+    "Ab5",
+    "Gb5",
+    "F5",
+    "Eb5",
+    "Db5",
+    "Cb5",
+    "Bb4"
+   ]
+  },
+  {
+   "tonic": "Bb4",
+   "type": "lydian",
+   "ascending": [
+    "Bb4",
+    "C5",
+    "D5",
+    "E5",
+    "F5",
+    "G5",
+    "A5",
+    "Bb5"
+   ],
+   "descending": [
+    "Bb5",
+    "A5",
+    "G5",
+    "F5",
+    "E5",
+    "D5",
+    "C5",
+    "Bb4"
+   ]
+  },
+  {
+   "tonic": "Bb4",
+   "type": "mixolydian",
+   "ascending": [
+    "Bb4",
+    "C5",
+    "D5",
+    "Eb5",
+    "F5",
+    "G5",
+    "Ab5",
+    "Bb5"
+   ],
+   "descending": [
+    "Bb5",
+    "Ab5",
+    "G5",
+    "F5",
+    "Eb5",
+    "D5",
+    "C5",
+    "Bb4"
+   ]
+  },
+  {
+   "tonic": "Bb4",
+   "type": "locrian",
+   "ascending": [
+    "Bb4",
+    "Cb5",
+    "Db5",
+    "Eb5",
+    "Fb5",
+    "Gb5",
+    "Ab5",
+    "Bb5"
+   ],
+   "descending": [
+    "Bb5",
+    "Ab5",
+    "Gb5",
+    "Fb5",
+    "Eb5",
+    "Db5",
+    "Cb5",
+    "Bb4"
+   ]
+  },
+  {
+   "tonic": "B4",
+   "type": "major",
+   "ascending": [
+    "B4",
+    "C#5",
+    "D#5",
+    "E5",
+    "F#5",
+    "G#5",
+    "A#5",
+    "B5"
+   ],
+   "descending": [
+    "B5",
+    "A#5",
+    "G#5",
+    "F#5",
+    "E5",
+    "D#5",
+    "C#5",
+    "B4"
+   ]
+  },
+  {
+   "tonic": "B4",
+   "type": "natural_minor",
+   "ascending": [
+    "B4",
+    "C#5",
+    "D5",
+    "E5",
+    "F#5",
+    "G5",
+    "A5",
+    "B5"
+   ],
+   "descending": [
+    "B5",
+    "A5",
+    "G5",
+    "F#5",
+    "E5",
+    "D5",
+    "C#5",
+    "B4"
+   ]
+  },
+  {
+   "tonic": "B4",
+   "type": "harmonic_minor",
+   "ascending": [
+    "B4",
+    "C#5",
+    "D5",
+    "E5",
+    "F#5",
+    "G5",
+    "A#5",
+    "B5"
+   ],
+   "descending": [
+    "B5",
+    "A#5",
+    "G5",
+    "F#5",
+    "E5",
+    "D5",
+    "C#5",
+    "B4"
+   ]
+  },
+  {
+   "tonic": "B4",
+   "type": "melodic_minor",
+   "ascending": [
+    "B4",
+    "C#5",
+    "D5",
+    "E5",
+    "F#5",
+    "G#5",
+    "A#5",
+    "B5"
+   ],
+   "descending": [
+    "B5",
+    "A5",
+    "G5",
+    "F#5",
+    "E5",
+    "D5",
+    "C#5",
+    "B4"
+   ]
+  },
+  {
+   "tonic": "B4",
+   "type": "dorian",
+   "ascending": [
+    "B4",
+    "C#5",
+    "D5",
+    "E5",
+    "F#5",
+    "G#5",
+    "A5",
+    "B5"
+   ],
+   "descending": [
+    "B5",
+    "A5",
+    "G#5",
+    "F#5",
+    "E5",
+    "D5",
+    "C#5",
+    "B4"
+   ]
+  },
+  {
+   "tonic": "B4",
+   "type": "phrygian",
+   "ascending": [
+    "B4",
+    "C5",
+    "D5",
+    "E5",
+    "F#5",
+    "G5",
+    "A5",
+    "B5"
+   ],
+   "descending": [
+    "B5",
+    "A5",
+    "G5",
+    "F#5",
+    "E5",
+    "D5",
+    "C5",
+    "B4"
+   ]
+  },
+  {
+   "tonic": "B4",
+   "type": "lydian",
+   "ascending": [
+    "B4",
+    "C#5",
+    "D#5",
+    "E#5",
+    "F#5",
+    "G#5",
+    "A#5",
+    "B5"
+   ],
+   "descending": [
+    "B5",
+    "A#5",
+    "G#5",
+    "F#5",
+    "E#5",
+    "D#5",
+    "C#5",
+    "B4"
+   ]
+  },
+  {
+   "tonic": "B4",
+   "type": "mixolydian",
+   "ascending": [
+    "B4",
+    "C#5",
+    "D#5",
+    "E5",
+    "F#5",
+    "G#5",
+    "A5",
+    "B5"
+   ],
+   "descending": [
+    "B5",
+    "A5",
+    "G#5",
+    "F#5",
+    "E5",
+    "D#5",
+    "C#5",
+    "B4"
+   ]
+  },
+  {
+   "tonic": "B4",
+   "type": "locrian",
+   "ascending": [
+    "B4",
+    "C5",
+    "D5",
+    "E5",
+    "F5",
+    "G5",
+    "A5",
+    "B5"
+   ],
+   "descending": [
+    "B5",
+    "A5",
+    "G5",
+    "F5",
+    "E5",
+    "D5",
+    "C5",
+    "B4"
+   ]
+  },
+  {
+   "tonic": "B#4",
+   "type": "major",
+   "ascending": [
+    "B#4",
+    "C##5",
+    "D##5",
+    "E#5",
+    "F##5",
+    "G##5",
+    "A##5",
+    "B#5"
+   ],
+   "descending": [
+    "B#5",
+    "A##5",
+    "G##5",
+    "F##5",
+    "E#5",
+    "D##5",
+    "C##5",
+    "B#4"
+   ]
+  },
+  {
+   "tonic": "B#4",
+   "type": "natural_minor",
+   "ascending": [
+    "B#4",
+    "C##5",
+    "D#5",
+    "E#5",
+    "F##5",
+    "G#5",
+    "A#5",
+    "B#5"
+   ],
+   "descending": [
+    "B#5",
+    "A#5",
+    "G#5",
+    "F##5",
+    "E#5",
+    "D#5",
+    "C##5",
+    "B#4"
+   ]
+  },
+  {
+   "tonic": "B#4",
+   "type": "harmonic_minor",
+   "ascending": [
+    "B#4",
+    "C##5",
+    "D#5",
+    "E#5",
+    "F##5",
+    "G#5",
+    "A##5",
+    "B#5"
+   ],
+   "descending": [
+    "B#5",
+    "A##5",
+    "G#5",
+    "F##5",
+    "E#5",
+    "D#5",
+    "C##5",
+    "B#4"
+   ]
+  },
+  {
+   "tonic": "B#4",
+   "type": "melodic_minor",
+   "ascending": [
+    "B#4",
+    "C##5",
+    "D#5",
+    "E#5",
+    "F##5",
+    "G##5",
+    "A##5",
+    "B#5"
+   ],
+   "descending": [
+    "B#5",
+    "A#5",
+    "G#5",
+    "F##5",
+    "E#5",
+    "D#5",
+    "C##5",
+    "B#4"
+   ]
+  },
+  {
+   "tonic": "B#4",
+   "type": "dorian",
+   "ascending": [
+    "B#4",
+    "C##5",
+    "D#5",
+    "E#5",
+    "F##5",
+    "G##5",
+    "A#5",
+    "B#5"
+   ],
+   "descending": [
+    "B#5",
+    "A#5",
+    "G##5",
+    "F##5",
+    "E#5",
+    "D#5",
+    "C##5",
+    "B#4"
+   ]
+  },
+  {
+   "tonic": "B#4",
+   "type": "phrygian",
+   "ascending": [
+    "B#4",
+    "C#5",
+    "D#5",
+    "E#5",
+    "F##5",
+    "G#5",
+    "A#5",
+    "B#5"
+   ],
+   "descending": [
+    "B#5",
+    "A#5",
+    "G#5",
+    "F##5",
+    "E#5",
+    "D#5",
+    "C#5",
+    "B#4"
+   ]
+  },
+  {
+   "tonic": "B#4",
+   "type": "lydian",
+   "ascending": [
+    "B#4",
+    "C##5",
+    "D##5",
+    "E##5",
+    "F##5",
+    "G##5",
+    "A##5",
+    "B#5"
+   ],
+   "descending": [
+    "B#5",
+    "A##5",
+    "G##5",
+    "F##5",
+    "E##5",
+    "D##5",
+    "C##5",
+    "B#4"
+   ]
+  },
+  {
+   "tonic": "B#4",
+   "type": "mixolydian",
+   "ascending": [
+    "B#4",
+    "C##5",
+    "D##5",
+    "E#5",
+    "F##5",
+    "G##5",
+    "A#5",
+    "B#5"
+   ],
+   "descending": [
+    "B#5",
+    "A#5",
+    "G##5",
+    "F##5",
+    "E#5",
+    "D##5",
+    "C##5",
+    "B#4"
+   ]
+  },
+  {
+   "tonic": "B#4",
+   "type": "locrian",
+   "ascending": [
+    "B#4",
+    "C#5",
+    "D#5",
+    "E#5",
+    "F#5",
+    "G#5",
+    "A#5",
+    "B#5"
+   ],
+   "descending": [
+    "B#5",
+    "A#5",
+    "G#5",
+    "F#5",
+    "E#5",
+    "D#5",
+    "C#5",
+    "B#4"
+   ]
+  },
+  {
+   "tonic": "B##4",
+   "type": "major",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "B##4",
+   "type": "natural_minor",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "B##4",
+   "type": "harmonic_minor",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "B##4",
+   "type": "melodic_minor",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "B##4",
+   "type": "dorian",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "B##4",
+   "type": "phrygian",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "B##4",
+   "type": "lydian",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "B##4",
+   "type": "mixolydian",
+   "ascending": null,
+   "descending": null
+  },
+  {
+   "tonic": "B##4",
+   "type": "locrian",
+   "ascending": [
+    "B##4",
+    "C##5",
+    "D##5",
+    "E##5",
+    "F##5",
+    "G##5",
+    "A##5",
+    "B##5"
+   ],
+   "descending": [
+    "B##5",
+    "A##5",
+    "G##5",
+    "F##5",
+    "E##5",
+    "D##5",
+    "C##5",
+    "B##4"
+   ]
+  }
+ ]
+}

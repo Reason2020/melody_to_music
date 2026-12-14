@@ -32,6 +32,7 @@ void main() {
           final range = switch (block) {
             KeyboardDemoBlock(:final firstMidi, :final lastMidi) ||
             IntervalDemoBlock(:final firstMidi, :final lastMidi) ||
+            ScaleDemoBlock(:final firstMidi, :final lastMidi) ||
             ListenBlock(:final firstMidi, :final lastMidi) ||
             KeyboardTaskBlock(:final firstMidi, :final lastMidi) ||
             CompositionBlock(
@@ -90,6 +91,21 @@ void main() {
               inInclusiveRange(block.firstMidi, block.lastMidi),
               reason: '${block.root} + $name',
             );
+          }
+        }
+      });
+
+      test('scale demos can be spelled and fit their keyboards', () {
+        for (final block in blocks.whereType<ScaleDemoBlock>()) {
+          expect(block.scales, isNotEmpty);
+          for (final ref in block.scales) {
+            for (final note in ref.scale.ascending()) {
+              expect(
+                note.midi,
+                inInclusiveRange(block.firstMidi, block.lastMidi),
+                reason: '${ref.tonic} ${ref.typeId}',
+              );
+            }
           }
         }
       });

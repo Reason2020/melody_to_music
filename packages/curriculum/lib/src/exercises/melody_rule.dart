@@ -143,6 +143,54 @@ final class IncludesLeap extends MelodyRule {
   }
 }
 
+/// Every note belongs to [tonic] [typeId] (checked by sound, since keys
+/// pressed on the keyboard have no spelling of their own).
+final class StaysInScale extends MelodyRule {
+  const StaysInScale(this.tonic, this.typeId);
+
+  /// Spelled tonic, e.g. 'G4'.
+  final String tonic;
+  final String typeId;
+
+  Scale get scale => Scale(Note.parse(tonic), ScaleType.byId(typeId)!);
+
+  @override
+  String get description => 'Use only notes of ${scale.name}.';
+
+  @override
+  String? problemWith(List<int> melody) {
+    final s = scale;
+    for (final m in melody) {
+      final note = Note.fromMidi(m);
+      if (!s.containsPitchOf(note)) {
+        final names = s.notes.map((n) => n.displayName).join(' ');
+        return '${note.displayName} is not in ${s.name}. '
+            'Its notes are $names.';
+      }
+    }
+    return null;
+  }
+}
+
+/// Uses the pitch of [noteName] (e.g. 'F#') at least once, in any octave.
+final class IncludesNote extends MelodyRule {
+  const IncludesNote(this.noteName);
+
+  /// Spelled without octave, e.g. 'F#'.
+  final String noteName;
+
+  Note get _note => Note.parse('${noteName}4');
+
+  @override
+  String get description => 'Include at least one ${_note.displayName}.';
+
+  @override
+  String? problemWith(List<int> melody) =>
+      melody.any((m) => PitchClass(m) == _note.pitchClass)
+      ? null
+      : 'Include ${_note.displayName} at least once.';
+}
+
 bool _isNatural(Note note, NoteLetter letter) =>
     note.letter == letter && note.accidental == Accidental.natural;
 

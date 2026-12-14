@@ -39,9 +39,25 @@ mention the alternative when a learner is likely to meet it.
 - Stylistic tendencies (stepwise melodies are common, a leap is often followed
   by a step back) are presented as habits of many styles, never as rules.
 
+## Scales
+- A scale's notes are spelled by **interval from the tonic**, so a seven-note
+  scale uses every letter once (F major has B♭, not A♯; G♯ harmonic minor has
+  F𝄪, not G). Tonics that would need a triple accidental (e.g. D𝄪 major)
+  are rejected, not re-spelled.
+- **Melodic minor**: "melodic minor" means the *classical* form (raised 6th
+  and 7th going up, natural minor coming down). The same notes in both
+  directions are called **jazz melodic minor**. Lessons should mention that
+  jazz musicians often just say "melodic minor" for the latter.
+- **Degree names** (tonic … submediant) are given for major and minor scales
+  only. The 7th is the **leading tone** when it is a semitone below the tonic
+  and the **subtonic** when it is a whole tone below (Kostka/Payne).
+- **Modes** are named Ionian … Locrian with capitals; Ionian = major and
+  Aeolian = natural minor.
+- **Pentatonic**: major = degrees 1 2 3 5 6 of major; minor = 1 3 4 5 7 of
+  natural minor. The blues scale is left out for now: its added note is spelled
+  ♭5 or ♯4 depending on the source.
+
 ## To be decided in later milestones
-- Melodic minor: classical (ascending ≠ descending) vs. "jazz" melodic minor.
-  The engine will provide both, clearly named.
 - Roman numerals: case shows quality (I, ii, vii°), ° for diminished, ø for
   half-diminished, figured-bass inversion symbols — following Kostka/Payne style.
 - Harmonic function (tonic / predominant / dominant) is taught as a tendency

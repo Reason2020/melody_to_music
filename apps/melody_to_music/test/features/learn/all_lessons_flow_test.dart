@@ -21,6 +21,8 @@ const melodies = {
   'fundamentals.keyboard-alphabet': [60, 64, 67, 72],
   'fundamentals.sharps-flats-steps': [60, 61, 63, 65, 67],
   'intervals.basics': [60, 67, 64, 62, 60],
+  // G4 B4 D5 F♯4 G4
+  'scales.major-minor': [67, 71, 74, 66, 67],
 };
 
 void main() {

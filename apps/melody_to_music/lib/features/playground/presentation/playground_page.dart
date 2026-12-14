@@ -36,6 +36,17 @@ class PlaygroundPage extends StatelessWidget {
               onTap: () => context.push(AppRoutes.intervals),
             ),
           ),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.stairs),
+              title: const Text('Scales'),
+              subtitle: const Text(
+                'Pick a note and a scale: see it spelled, its steps, hear it.',
+              ),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push(AppRoutes.scales),
+            ),
+          ),
           const SizedBox(height: 24),
           ListTile(
             leading: const Icon(Icons.science_outlined),

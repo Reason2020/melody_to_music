@@ -82,4 +82,33 @@ void main() {
       }
     }
   });
+
+  group('oracle: scales', () {
+    final cases = loadCases('scales.json');
+
+    // 35 tonics (C𝄫 … B𝄪) × 9 types. Jazz melodic minor and the pentatonic
+    // scales have no music21 class and are covered in scale_test.dart.
+    test('has cases', () => expect(cases, hasLength(315)));
+
+    for (final c in cases) {
+      final tonic = Note.parse(c['tonic']! as String);
+      final type = ScaleType.byId(c['type']! as String)!;
+      final up = (c['ascending'] as List<Object?>?)?.cast<String>();
+      final down = (c['descending'] as List<Object?>?)?.cast<String>();
+      test('${c['tonic']} ${c['type']}', () {
+        // The engine rejects a scale if either direction needs a triple
+        // accidental.
+        if (up == null || down == null) {
+          expect(
+            () => Scale(tonic, type),
+            throwsA(isA<SpellingOutOfRangeException>()),
+          );
+          return;
+        }
+        final scale = Scale(tonic, type);
+        expect([for (final n in scale.ascending()) '$n'], up);
+        expect([for (final n in scale.descending()) '$n'], down);
+      });
+    }
+  });
 }

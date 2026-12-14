@@ -1,3 +1,5 @@
+import 'package:music_theory/music_theory.dart';
+
 import '../exercises/exercise.dart';
 import '../exercises/melody_rule.dart';
 import '../exercises/quiz.dart';
@@ -80,6 +82,35 @@ final class IntervalTableBlock extends LessonBlock {
 
   final String title;
   final List<String> intervalNames;
+}
+
+/// A scale named by its spelled tonic and its [ScaleType.id], e.g.
+/// `ScaleRef('G4', 'major')`.
+final class ScaleRef {
+  const ScaleRef(this.tonic, this.typeId);
+
+  /// Spelled tonic with octave, e.g. 'B♭3' written as 'Bb3'.
+  final String tonic;
+  final String typeId;
+
+  /// The scale, built by the theory engine.
+  Scale get scale => Scale(Note.parse(tonic), ScaleType.byId(typeId)!);
+}
+
+/// Scales to choose from: tap one to hear it go up and see its notes and
+/// step pattern. Names and steps come from the theory engine.
+final class ScaleDemoBlock extends LessonBlock {
+  const ScaleDemoBlock({
+    required this.caption,
+    required this.scales,
+    required this.firstMidi,
+    required this.lastMidi,
+  });
+
+  final String caption;
+  final List<ScaleRef> scales;
+  final int firstMidi;
+  final int lastMidi;
 }
 
 /// "Find and play every C": done when every target key has been played.

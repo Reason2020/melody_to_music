@@ -15,6 +15,7 @@ import '../../application/listen_cubit.dart';
 import '../../application/quiz_cubit.dart';
 import '../../domain/lesson_progress.dart';
 import 'interval_block_views.dart';
+import 'scale_block_views.dart';
 
 /// Builds the view for any lesson block.
 ///
@@ -46,6 +47,7 @@ class LessonBlockView extends StatelessWidget {
       final CompositionBlock b => _CompositionView(b, onCompleted),
       final IntervalDemoBlock b => IntervalDemoView(b),
       final IntervalTableBlock b => IntervalTableView(b),
+      final ScaleDemoBlock b => ScaleDemoView(b),
     };
   }
 }

@@ -1,5 +1,6 @@
 import 'lessons/intervals_basics.dart';
 import 'lessons/keyboard_and_alphabet.dart';
+import 'lessons/scales_major_minor.dart';
 import 'lessons/sharps_flats_steps.dart';
 import 'model/lesson.dart';
 
@@ -9,6 +10,7 @@ abstract final class Curriculum {
     keyboardAndAlphabet,
     sharpsFlatsSteps,
     intervalsBasics,
+    scalesMajorMinor,
   ];
 
   static Lesson? byId(String id) {

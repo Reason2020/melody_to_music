@@ -14,6 +14,8 @@ import '../../features/playground/interval_explorer/presentation/interval_explor
 import '../../features/playground/keyboard_explorer/application/keyboard_explorer_cubit.dart';
 import '../../features/playground/keyboard_explorer/presentation/keyboard_explorer_page.dart';
 import '../../features/playground/presentation/playground_page.dart';
+import '../../features/playground/scale_explorer/application/scale_explorer_cubit.dart';
+import '../../features/playground/scale_explorer/presentation/scale_explorer_page.dart';
 import '../../features/progress/presentation/progress_page.dart';
 import '../../shared/widgets/home_shell.dart';
 import '../di/injection.dart';
@@ -87,6 +89,14 @@ GoRouter createAppRouter() {
                       create: (_) =>
                           IntervalExplorerCubit(getIt<AudioEngine>()),
                       child: const IntervalExplorerPage(),
+                    ),
+                  ),
+                  GoRoute(
+                    path: 'scales',
+                    parentNavigatorKey: rootKey,
+                    builder: (context, state) => BlocProvider(
+                      create: (_) => ScaleExplorerCubit(getIt<AudioEngine>()),
+                      child: const ScaleExplorerPage(),
                     ),
                   ),
                   GoRoute(

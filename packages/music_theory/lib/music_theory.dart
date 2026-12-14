@@ -12,3 +12,5 @@ export 'src/pitch/accidental.dart';
 export 'src/pitch/note.dart';
 export 'src/pitch/note_letter.dart';
 export 'src/pitch/pitch_class.dart';
+export 'src/scale/scale.dart';
+export 'src/scale/scale_type.dart';
