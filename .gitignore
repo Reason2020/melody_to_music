@@ -1,0 +1,15 @@
+
+# FVM Version Cache
+.fvm/
+# Dart / Flutter
+.dart_tool/
+build/
+*.iml
+.idea/
+
+# Python tooling
+tools/theory_oracle/.venv/
+__pycache__/
+
+# macOS
+.DS_Store

@@ -1,0 +1,281 @@
+{
+ "meta": {
+  "generator": "music21",
+  "music21Version": "10.5.2"
+ },
+ "cases": [
+  {
+   "name": "P1",
+   "semitones": 0,
+   "inversion": "P8",
+   "semiSimple": "P1",
+   "simple": "P1"
+  },
+  {
+   "name": "A1",
+   "semitones": 1,
+   "inversion": "d8",
+   "semiSimple": "A1",
+   "simple": "A1"
+  },
+  {
+   "name": "d2",
+   "semitones": 0,
+   "inversion": "A7",
+   "semiSimple": "d2",
+   "simple": "d2"
+  },
+  {
+   "name": "m2",
+   "semitones": 1,
+   "inversion": "M7",
+   "semiSimple": "m2",
+   "simple": "m2"
+  },
+  {
+   "name": "M2",
+   "semitones": 2,
+   "inversion": "m7",
+   "semiSimple": "M2",
+   "simple": "M2"
+  },
+  {
+   "name": "A2",
+   "semitones": 3,
+   "inversion": "d7",
+   "semiSimple": "A2",
+   "simple": "A2"
+  },
+  {
+   "name": "d3",
+   "semitones": 2,
+   "inversion": "A6",
+   "semiSimple": "d3",
+   "simple": "d3"
+  },
+  {
+   "name": "m3",
+   "semitones": 3,
+   "inversion": "M6",
+   "semiSimple": "m3",
+   "simple": "m3"
+  },
+  {
+   "name": "M3",
+   "semitones": 4,
+   "inversion": "m6",
+   "semiSimple": "M3",
+   "simple": "M3"
+  },
+  {
+   "name": "A3",
+   "semitones": 5,
+   "inversion": "d6",
+   "semiSimple": "A3",
+   "simple": "A3"
+  },
+  {
+   "name": "d4",
+   "semitones": 4,
+   "inversion": "A5",
+   "semiSimple": "d4",
+   "simple": "d4"
+  },
+  {
+   "name": "P4",
+   "semitones": 5,
+   "inversion": "P5",
+   "semiSimple": "P4",
+   "simple": "P4"
+  },
+  {
+   "name": "A4",
+   "semitones": 6,
+   "inversion": "d5",
+   "semiSimple": "A4",
+   "simple": "A4"
+  },
+  {
+   "name": "d5",
+   "semitones": 6,
+   "inversion": "A4",
+   "semiSimple": "d5",
+   "simple": "d5"
+  },
+  {
+   "name": "P5",
+   "semitones": 7,
+   "inversion": "P4",
+   "semiSimple": "P5",
+   "simple": "P5"
+  },
+  {
+   "name": "A5",
+   "semitones": 8,
+   "inversion": "d4",
+   "semiSimple": "A5",
+   "simple": "A5"
+  },
+  {
+   "name": "d6",
+   "semitones": 7,
+   "inversion": "A3",
+   "semiSimple": "d6",
+   "simple": "d6"
+  },
+  {
+   "name": "m6",
+   "semitones": 8,
+   "inversion": "M3",
+   "semiSimple": "m6",
+   "simple": "m6"
+  },
+  {
+   "name": "M6",
+   "semitones": 9,
+   "inversion": "m3",
+   "semiSimple": "M6",
+   "simple": "M6"
+  },
+  {
+   "name": "A6",
+   "semitones": 10,
+   "inversion": "d3",
+   "semiSimple": "A6",
+   "simple": "A6"
+  },
+  {
+   "name": "d7",
+   "semitones": 9,
+   "inversion": "A2",
+   "semiSimple": "d7",
+   "simple": "d7"
+  },
+  {
+   "name": "m7",
+   "semitones": 10,
+   "inversion": "M2",
+   "semiSimple": "m7",
+   "simple": "m7"
+  },
+  {
+   "name": "M7",
+   "semitones": 11,
+   "inversion": "m2",
+   "semiSimple": "M7",
+   "simple": "M7"
+  },
+  {
+   "name": "A7",
+   "semitones": 12,
+   "inversion": "d2",
+   "semiSimple": "A7",
+   "simple": "A7"
+  },
+  {
+   "name": "d8",
+   "semitones": 11,
+   "inversion": "A1",
+   "semiSimple": "d8",
+   "simple": "d1"
+  },
+  {
+   "name": "P8",
+   "semitones": 12,
+   "inversion": "P1",
+   "semiSimple": "P8",
+   "simple": "P1"
+  },
+  {
+   "name": "m9",
+   "semitones": 13,
+   "inversion": "M7",
+   "semiSimple": "m2",
+   "simple": "m2"
+  },
+  {
+   "name": "M9",
+   "semitones": 14,
+   "inversion": "m7",
+   "semiSimple": "M2",
+   "simple": "M2"
+  },
+  {
+   "name": "m10",
+   "semitones": 15,
+   "inversion": "M6",
+   "semiSimple": "m3",
+   "simple": "m3"
+  },
+  {
+   "name": "M10",
+   "semitones": 16,
+   "inversion": "m6",
+   "semiSimple": "M3",
+   "simple": "M3"
+  },
+  {
+   "name": "P11",
+   "semitones": 17,
+   "inversion": "P5",
+   "semiSimple": "P4",
+   "simple": "P4"
+  },
+  {
+   "name": "A11",
+   "semitones": 18,
+   "inversion": "d5",
+   "semiSimple": "A4",
+   "simple": "A4"
+  },
+  {
+   "name": "P12",
+   "semitones": 19,
+   "inversion": "P4",
+   "semiSimple": "P5",
+   "simple": "P5"
+  },
+  {
+   "name": "M13",
+   "semitones": 21,
+   "inversion": "m3",
+   "semiSimple": "M6",
+   "simple": "M6"
+  },
+  {
+   "name": "P15",
+   "semitones": 24,
+   "inversion": "P1",
+   "semiSimple": "P8",
+   "simple": "P1"
+  },
+  {
+   "name": "dd5",
+   "semitones": 5,
+   "inversion": "AA4",
+   "semiSimple": "dd5",
+   "simple": "dd5"
+  },
+  {
+   "name": "AA4",
+   "semitones": 7,
+   "inversion": "dd5",
+   "semiSimple": "AA4",
+   "simple": "AA4"
+  },
+  {
+   "name": "AAA4",
+   "semitones": 8,
+   "inversion": "ddd5",
+   "semiSimple": "AAA4",
+   "simple": "AAA4"
+  },
+  {
+   "name": "dd2",
+   "semitones": -1,
+   "inversion": "AA7",
+   "semiSimple": "dd2",
+   "simple": "dd2"
+  }
+ ]
+}

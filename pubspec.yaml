@@ -1,0 +1,10 @@
+name: melody_to_music_workspace
+description: Workspace root for Melody to Music. Not a package itself.
+publish_to: none
+
+environment:
+  sdk: ^3.14.3
+
+workspace:
+  - apps/melody_to_music
+  - packages/music_theory
