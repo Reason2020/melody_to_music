@@ -96,6 +96,16 @@ class FeedbackMessage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    // A live region: screen readers announce the feedback when it appears.
+    return Semantics(
+      liveRegion: true,
+      container: true,
+      label: positive ? 'Correct.' : 'Not quite.',
+      child: _box(scheme),
+    );
+  }
+
+  Widget _box(ColorScheme scheme) {
     return Container(
       width: double.infinity,
       margin: const EdgeInsets.only(top: 8),

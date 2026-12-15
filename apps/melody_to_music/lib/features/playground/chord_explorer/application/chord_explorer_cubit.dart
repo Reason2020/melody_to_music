@@ -80,9 +80,11 @@ final class ChordExplorerState extends Equatable {
 /// Playground: choose a root (tap a key), a chord type and an inversion; the
 /// engine spells the chord.
 class ChordExplorerCubit extends Cubit<ChordExplorerState> {
-  ChordExplorerCubit(this._audio)
-    : _sounder = KeySounder(_audio),
-      super(ChordExplorerState());
+  ChordExplorerCubit(
+    this._audio, {
+    AccidentalPreference preference = AccidentalPreference.sharps,
+  }) : _sounder = KeySounder(_audio),
+       super(ChordExplorerState(preference: preference));
 
   final AudioEngine _audio;
   final KeySounder _sounder;

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../features/learn/application/lesson_catalog_cubit.dart';
 import '../features/learn/domain/progress_repository.dart';
+import '../features/settings/application/settings_cubit.dart';
 import 'di/injection.dart';
 import 'router/app_router.dart';
 import 'theme/app_theme.dart';
@@ -19,13 +20,20 @@ class MelodyToMusicApp extends StatefulWidget {
 }
 
 class _MelodyToMusicAppState extends State<MelodyToMusicApp> {
-  late final GoRouter _router = widget.router ?? createAppRouter();
+  late final GoRouter _router =
+      widget.router ?? createAppRouter(getIt<SettingsCubit>());
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      // Lesson list and progress, shared by the Learn and Progress tabs.
-      create: (_) => LessonCatalogCubit(getIt<ProgressRepository>())..refresh(),
+    return MultiBlocProvider(
+      providers: [
+        // Lesson list and progress, shared by the Learn and Progress tabs.
+        BlocProvider(
+          create: (_) =>
+              LessonCatalogCubit(getIt<ProgressRepository>())..refresh(),
+        ),
+        BlocProvider.value(value: getIt<SettingsCubit>()),
+      ],
       child: MaterialApp.router(
         title: 'Melody to Music',
         theme: AppTheme.light(),

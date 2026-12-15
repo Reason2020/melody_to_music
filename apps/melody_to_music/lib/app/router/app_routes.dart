@@ -4,6 +4,8 @@ abstract final class AppRoutes {
   static String lesson(String id) => '/learn/lesson/$id';
   static const String playground = '/playground';
   static const String progress = '/progress';
+  static const String settings = '/settings';
+  static const String welcome = '/welcome';
   static const String keyboard = '/playground/keyboard';
   static const String intervals = '/playground/intervals';
   static const String scales = '/playground/scales';

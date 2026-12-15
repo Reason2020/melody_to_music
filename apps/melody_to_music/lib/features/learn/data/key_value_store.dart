@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 abstract interface class KeyValueStore {
   Future<String?> read(String key);
   Future<void> write(String key, String value);
+  Future<void> delete(String key);
 }
 
 final class SharedPreferencesStore implements KeyValueStore {
@@ -18,6 +19,9 @@ final class SharedPreferencesStore implements KeyValueStore {
 
   @override
   Future<void> write(String key, String value) => _prefs.setString(key, value);
+
+  @override
+  Future<void> delete(String key) => _prefs.remove(key);
 }
 
 final class InMemoryKeyValueStore implements KeyValueStore {
@@ -28,4 +32,7 @@ final class InMemoryKeyValueStore implements KeyValueStore {
 
   @override
   Future<void> write(String key, String value) async => values[key] = value;
+
+  @override
+  Future<void> delete(String key) async => values.remove(key);
 }

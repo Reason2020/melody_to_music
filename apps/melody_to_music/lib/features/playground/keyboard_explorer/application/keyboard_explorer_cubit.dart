@@ -5,7 +5,10 @@ import 'package:music_theory/music_theory.dart';
 import 'keyboard_explorer_state.dart';
 
 class KeyboardExplorerCubit extends Cubit<KeyboardExplorerState> {
-  KeyboardExplorerCubit(this._audio) : super(const KeyboardExplorerState());
+  KeyboardExplorerCubit(
+    this._audio, {
+    AccidentalPreference preference = AccidentalPreference.sharps,
+  }) : super(KeyboardExplorerState(preference: preference));
 
   final AudioEngine _audio;
   final Map<int, VoiceId> _sounding = {};

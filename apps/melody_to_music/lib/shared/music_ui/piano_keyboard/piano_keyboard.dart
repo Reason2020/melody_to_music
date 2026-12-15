@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart' show mapEquals, setEquals;
+import 'package:flutter/semantics.dart' show OrdinalSortKey;
 import 'package:material_ui/material_ui.dart';
 
 import 'keyboard_layout.dart';
@@ -130,12 +131,17 @@ class _PianoKeyboardState extends State<PianoKeyboard> {
                 ),
               ),
               // Accessibility: one semantic node per key.
+              // Without labels (e.g. "find the key" exercises) keys are
+              // named by colour and position, which does not give the answer.
               for (final key in [...layout.whiteKeys, ...layout.blackKeys])
                 Positioned.fromRect(
                   rect: key.rect,
                   child: Semantics(
                     button: true,
-                    label: widget.labelFor?.call(key.midi) ?? 'key ${key.midi}',
+                    sortKey: OrdinalSortKey(key.midi.toDouble()),
+                    label:
+                        widget.labelFor?.call(key.midi) ??
+                        _unlabelledName(layout, key.midi),
                     onTap: () {
                       widget.onKeyDown(key.midi);
                       widget.onKeyUp(key.midi);
@@ -148,6 +154,14 @@ class _PianoKeyboardState extends State<PianoKeyboard> {
       },
     );
   }
+}
+
+/// "white key 3 of 15" / "black key 2 of 10", counted from the left.
+String _unlabelledName(KeyboardLayout layout, int midi) {
+  final black = KeyboardLayout.isBlackKey(midi);
+  final keys = black ? layout.blackKeys : layout.whiteKeys;
+  final position = keys.indexWhere((k) => k.midi == midi) + 1;
+  return '${black ? 'black' : 'white'} key $position of ${keys.length}';
 }
 
 class _KeyboardPainter extends CustomPainter {

@@ -53,6 +53,12 @@ class FakeAudioEngine implements AudioEngine {
   void stopAll() => log.add('stopAll');
 
   @override
+  double tuningA4 = 440;
+
+  @override
+  double volume = 1;
+
+  @override
   Future<void> dispose() async => _ready = false;
 }
 

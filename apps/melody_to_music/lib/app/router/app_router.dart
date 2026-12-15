@@ -9,6 +9,7 @@ import '../../features/learn/application/lesson_player_cubit.dart';
 import '../../features/learn/domain/progress_repository.dart';
 import '../../features/learn/presentation/learn_page.dart';
 import '../../features/learn/presentation/lesson_page.dart';
+import '../../features/onboarding/presentation/welcome_page.dart';
 import '../../features/playground/chord_explorer/application/chord_explorer_cubit.dart';
 import '../../features/playground/chord_explorer/presentation/chord_explorer_page.dart';
 import '../../features/playground/interval_explorer/application/interval_explorer_cubit.dart';
@@ -21,18 +22,32 @@ import '../../features/playground/progression_explorer/presentation/progression_
 import '../../features/playground/scale_explorer/application/scale_explorer_cubit.dart';
 import '../../features/playground/scale_explorer/presentation/scale_explorer_page.dart';
 import '../../features/progress/presentation/progress_page.dart';
+import '../../features/settings/application/settings_cubit.dart';
+import '../../features/settings/presentation/settings_page.dart';
 import '../../shared/widgets/home_shell.dart';
 import '../di/injection.dart';
 import 'app_routes.dart';
 
-GoRouter createAppRouter() {
+/// [settings] decides where the app starts (the welcome tour on first run)
+/// and the Playground's initial note names.
+GoRouter createAppRouter(SettingsCubit settings) {
   // Full-screen pages (e.g. the keyboard) are pushed on the root navigator so
   // they cover the bottom navigation bar.
   final rootKey = GlobalKey<NavigatorState>();
   return GoRouter(
     navigatorKey: rootKey,
-    initialLocation: AppRoutes.learn,
+    initialLocation: settings.settings.onboardingDone
+        ? AppRoutes.learn
+        : AppRoutes.welcome,
     routes: [
+      GoRoute(
+        path: AppRoutes.welcome,
+        builder: (context, state) => const WelcomePage(),
+      ),
+      GoRoute(
+        path: AppRoutes.settings,
+        builder: (context, state) => const SettingsPage(),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
             HomeShell(navigationShell: navigationShell),
@@ -81,8 +96,10 @@ GoRouter createAppRouter() {
                     path: 'keyboard',
                     parentNavigatorKey: rootKey,
                     builder: (context, state) => BlocProvider(
-                      create: (_) =>
-                          KeyboardExplorerCubit(getIt<AudioEngine>()),
+                      create: (_) => KeyboardExplorerCubit(
+                        getIt<AudioEngine>(),
+                        preference: settings.settings.preference,
+                      ),
                       child: const KeyboardExplorerPage(),
                     ),
                   ),
@@ -90,8 +107,10 @@ GoRouter createAppRouter() {
                     path: 'intervals',
                     parentNavigatorKey: rootKey,
                     builder: (context, state) => BlocProvider(
-                      create: (_) =>
-                          IntervalExplorerCubit(getIt<AudioEngine>()),
+                      create: (_) => IntervalExplorerCubit(
+                        getIt<AudioEngine>(),
+                        preference: settings.settings.preference,
+                      ),
                       child: const IntervalExplorerPage(),
                     ),
                   ),
@@ -99,7 +118,10 @@ GoRouter createAppRouter() {
                     path: 'scales',
                     parentNavigatorKey: rootKey,
                     builder: (context, state) => BlocProvider(
-                      create: (_) => ScaleExplorerCubit(getIt<AudioEngine>()),
+                      create: (_) => ScaleExplorerCubit(
+                        getIt<AudioEngine>(),
+                        preference: settings.settings.preference,
+                      ),
                       child: const ScaleExplorerPage(),
                     ),
                   ),
@@ -107,7 +129,10 @@ GoRouter createAppRouter() {
                     path: 'chords',
                     parentNavigatorKey: rootKey,
                     builder: (context, state) => BlocProvider(
-                      create: (_) => ChordExplorerCubit(getIt<AudioEngine>()),
+                      create: (_) => ChordExplorerCubit(
+                        getIt<AudioEngine>(),
+                        preference: settings.settings.preference,
+                      ),
                       child: const ChordExplorerPage(),
                     ),
                   ),
@@ -115,8 +140,10 @@ GoRouter createAppRouter() {
                     path: 'progressions',
                     parentNavigatorKey: rootKey,
                     builder: (context, state) => BlocProvider(
-                      create: (_) =>
-                          ProgressionExplorerCubit(getIt<AudioEngine>()),
+                      create: (_) => ProgressionExplorerCubit(
+                        getIt<AudioEngine>(),
+                        preference: settings.settings.preference,
+                      ),
                       child: const ProgressionExplorerPage(),
                     ),
                   ),

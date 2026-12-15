@@ -71,9 +71,11 @@ final class IntervalExplorerState extends Equatable {
 /// Playground: choose a starting note and an interval; the engine spells the
 /// other note.
 class IntervalExplorerCubit extends Cubit<IntervalExplorerState> {
-  IntervalExplorerCubit(this._audio)
-    : _sounder = KeySounder(_audio),
-      super(const IntervalExplorerState());
+  IntervalExplorerCubit(
+    this._audio, {
+    AccidentalPreference preference = AccidentalPreference.sharps,
+  }) : _sounder = KeySounder(_audio),
+       super(IntervalExplorerState(preference: preference));
 
   final AudioEngine _audio;
   final KeySounder _sounder;

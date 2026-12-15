@@ -39,4 +39,16 @@ final class LocalProgressRepository implements ProgressRepository {
       return Err(StorageFailure('Could not save progress: $e'));
     }
   }
+
+  @override
+  Future<Result<void>> reset(Iterable<String> lessonIds) async {
+    try {
+      for (final id in lessonIds) {
+        await _store.delete(keyFor(id));
+      }
+      return const Ok(null);
+    } on Object catch (e) {
+      return Err(StorageFailure('Could not reset progress: $e'));
+    }
+  }
 }

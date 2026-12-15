@@ -6,4 +6,7 @@ abstract interface class ProgressRepository {
   Future<Result<LessonProgress>> load(String lessonId);
 
   Future<Result<void>> save(LessonProgress progress);
+
+  /// Forgets all progress for [lessonIds].
+  Future<Result<void>> reset(Iterable<String> lessonIds);
 }

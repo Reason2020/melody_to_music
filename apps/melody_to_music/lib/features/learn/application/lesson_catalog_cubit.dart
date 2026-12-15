@@ -40,3 +40,45 @@ class LessonCatalogCubit extends Cubit<List<LessonEntry>> {
     if (!isClosed) emit(entries);
   }
 }
+
+/// Helpers over the catalog, shared by the Learn and Progress tabs.
+extension LessonCatalog on List<LessonEntry> {
+  /// The lesson to continue: the first one started but not finished, else
+  /// the first one not started. Null when every lesson is complete.
+  LessonEntry? get next =>
+      where((e) => e.progress.isStarted && !e.progress.isComplete)
+          .firstOrNull ??
+      where((e) => !e.progress.isStarted).firstOrNull;
+
+  int get completed => where((e) => e.progress.isComplete).length;
+
+  /// The entries of [unit], in its order.
+  List<LessonEntry> inUnit(CurriculumUnit unit) => [
+    for (final lesson in unit.lessons)
+      ?where((e) => e.lesson.id == lesson.id).firstOrNull,
+  ];
+
+  /// Questions answered right the first time, and questions answered, over
+  /// every exercise of every lesson.
+  (int, int) get firstTryTotals {
+    var right = 0, total = 0;
+    for (final e in this) {
+      for (final s in e.progress.exerciseScores.values) {
+        right += s.firstTryCorrect;
+        total += s.total;
+      }
+    }
+    return (right, total);
+  }
+}
+
+/// The title of exercise [exerciseId] in [lesson], or the id if it is no
+/// longer in the lesson.
+String exerciseTitle(Lesson lesson, String exerciseId) {
+  for (final section in lesson.sections) {
+    for (final block in section.blocks.whereType<ExerciseBlock>()) {
+      if (block.id == exerciseId) return block.title;
+    }
+  }
+  return exerciseId;
+}

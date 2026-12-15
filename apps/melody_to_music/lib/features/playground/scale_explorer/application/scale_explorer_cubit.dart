@@ -79,9 +79,11 @@ final class ScaleExplorerState extends Equatable {
 /// Playground: choose a tonic (tap a key) and a scale type; the engine spells
 /// the scale.
 class ScaleExplorerCubit extends Cubit<ScaleExplorerState> {
-  ScaleExplorerCubit(this._audio)
-    : _sounder = KeySounder(_audio),
-      super(ScaleExplorerState());
+  ScaleExplorerCubit(
+    this._audio, {
+    AccidentalPreference preference = AccidentalPreference.sharps,
+  }) : _sounder = KeySounder(_audio),
+       super(ScaleExplorerState(preference: preference));
 
   final AudioEngine _audio;
   final KeySounder _sounder;

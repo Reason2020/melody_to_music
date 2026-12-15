@@ -27,6 +27,14 @@ const melodies = {
   'chords.triads': [65, 69, 72, 69, 65],
   // C5 A4 F4 G4 C5 over I–vi–IV–V–I
   'harmony.chords-in-a-key': [72, 69, 65, 67, 72],
+  // D4 F4 B4 over ii7–V7–IM7
+  'chords.sevenths': [62, 65, 71],
+  // A4 D5 G♯4 A4 over i–iv–V–i in A minor
+  'harmony.minor-keys': [69, 74, 68, 69],
+  // E4 F♯4 G4 C5 over I–V7/V–V7–I
+  'harmony.applied-chords': [64, 66, 67, 72],
+  // D E F G A B A D
+  'scales.modes': [62, 64, 65, 67, 69, 71, 69, 74],
 };
 
 void main() {

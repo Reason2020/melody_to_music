@@ -25,6 +25,10 @@ class _FailingRepository implements ProgressRepository {
   @override
   Future<Result<void>> save(LessonProgress progress) async =>
       const Err(StorageFailure('disk'));
+
+  @override
+  Future<Result<void>> reset(Iterable<String> lessonIds) async =>
+      const Err(StorageFailure('disk'));
 }
 
 void main() {

@@ -125,9 +125,11 @@ final class ProgressionPreset {
 /// chords), hear it at a tempo, see numerals, symbols, functions and the
 /// cadence.
 class ProgressionExplorerCubit extends Cubit<ProgressionExplorerState> {
-  ProgressionExplorerCubit(this._audio)
-    : _sounder = KeySounder(_audio),
-      super(const ProgressionExplorerState()) {
+  ProgressionExplorerCubit(
+    this._audio, {
+    AccidentalPreference preference = AccidentalPreference.sharps,
+  }) : _sounder = KeySounder(_audio),
+       super(ProgressionExplorerState(preference: preference)) {
     _player = ProgressionPlayer(_audio, onStep: _onStep);
   }
 
