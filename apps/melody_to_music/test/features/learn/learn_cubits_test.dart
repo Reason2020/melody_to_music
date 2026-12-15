@@ -261,14 +261,38 @@ void main() {
     final quiz = keyboardAndAlphabet.sections[2].blocks
         .whereType<QuizBlock>()
         .single;
-    final c = QuizCubit(quiz.questions)..choose(0);
-    expect(c.state.wrongChoices, {0});
+    final c = QuizCubit(quiz.questions);
+    final right = c.state.current!.correctIndex;
+    final wrong = right == 0 ? 1 : 0;
+    c.choose(wrong);
+    expect(c.state.wrongChoices, {wrong});
     expect(c.state.answeredCorrectly, isFalse);
     c
-      ..choose(quiz.questions[0].correctIndex)
+      ..choose(right)
       ..next();
     expect(c.state.index, 1);
     expect(c.state.wrongChoices, isEmpty);
+  });
+
+  test('QuizCubit: options are shuffled and keep their right answer', () {
+    final questions = [
+      for (final lesson in Curriculum.lessons)
+        for (final s in lesson.sections)
+          for (final b in s.blocks.whereType<QuizBlock>()) ...b.questions,
+    ];
+    final positions = <int>{};
+    for (var seed = 0; seed < 5; seed++) {
+      final shuffled = QuizCubit(questions, random: Random(seed)).state;
+      for (final (i, q) in shuffled.questions.indexed) {
+        expect(q.options.toSet(), questions[i].options.toSet());
+        expect(
+          q.options[q.correctIndex],
+          questions[i].options[questions[i].correctIndex],
+        );
+        positions.add(q.correctIndex);
+      }
+    }
+    expect(positions, {0, 1, 2, 3});
   });
 
   test('KeyboardTaskCubit: done when every target is played', () {

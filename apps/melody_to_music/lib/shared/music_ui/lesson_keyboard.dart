@@ -8,6 +8,7 @@ import 'package:music_theory/music_theory.dart';
 
 import 'key_sounder.dart';
 import 'piano_keyboard/piano_keyboard.dart';
+import 'spoken_music.dart';
 
 /// A sounding keyboard for use inside scrolling content (lessons).
 ///
@@ -129,6 +130,7 @@ class _LessonKeyboardState extends State<LessonKeyboard> {
         lastMidi: widget.lastMidi,
         highlights: widget.highlights,
         labelFor: widget.showLabels ? _label : null,
+        semanticLabelFor: widget.showLabels ? spokenKeyName : null,
         onKeyDown: (midi) {
           _sounder.down(midi);
           widget.onPlayed?.call(midi);

@@ -16,12 +16,58 @@ class LearnPage extends StatelessWidget {
         builder: (context, entries) => ListView(
           padding: const EdgeInsets.all(16),
           children: [
+            if (entries.isNotEmpty) _NextUpCard(entries: entries),
             for (final (i, entry) in entries.indexed)
               _LessonCard(number: i + 1, entry: entry),
-            const SizedBox(height: 16),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// What to do next: start, continue, or (when all is done) go and play.
+class _NextUpCard extends StatelessWidget {
+  const _NextUpCard({required this.entries});
+
+  final List<LessonEntry> entries;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final text = Theme.of(context).textTheme;
+    final next = LessonCatalogCubit.nextUp(entries);
+    final number = next == null ? 0 : entries.indexOf(next) + 1;
+    final started = next?.progress.isStarted ?? false;
+    return Card.filled(
+      color: scheme.primaryContainer,
+      margin: const EdgeInsets.fromLTRB(4, 4, 4, 12),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
             Text(
-              'More lessons (intervals, scales, chords) are on the way.',
-              style: Theme.of(context).textTheme.bodySmall,
+              next == null
+                  ? 'You have finished every lesson. Use what you know in the '
+                        'Playground.'
+                  : 'Lesson $number: ${next.lesson.title}',
+              style: text.titleMedium?.copyWith(
+                color: scheme.onPrimaryContainer,
+              ),
+            ),
+            const SizedBox(height: 12),
+            FilledButton(
+              onPressed: next == null
+                  ? () => context.go(AppRoutes.playground)
+                  : () => context.push(AppRoutes.lesson(next.lesson.id)),
+              child: Text(
+                next == null
+                    ? 'Open the Playground'
+                    : started
+                    ? 'Continue'
+                    : 'Start',
+              ),
             ),
           ],
         ),
@@ -53,11 +99,7 @@ class _LessonCard extends StatelessWidget {
         title: Text(entry.lesson.title),
         subtitle: Text('${entry.lesson.summary}\n$status'),
         isThreeLine: true,
-        onTap: () async {
-          final catalog = context.read<LessonCatalogCubit>();
-          await context.push(AppRoutes.lesson(entry.lesson.id));
-          await catalog.refresh();
-        },
+        onTap: () => context.push(AppRoutes.lesson(entry.lesson.id)),
       ),
     );
   }

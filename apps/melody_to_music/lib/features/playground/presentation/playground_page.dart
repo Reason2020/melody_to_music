@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -63,20 +64,22 @@ class PlaygroundPage extends StatelessWidget {
               leading: const Icon(Icons.queue_music),
               title: const Text('Progressions'),
               subtitle: const Text(
-                'Build a chord progression in any key: numerals, functions, '
-                'cadences.',
+                'Build and save chord progressions in any key: numerals, '
+                'functions, cadences.',
               ),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => context.push(AppRoutes.progressions),
             ),
           ),
-          const SizedBox(height: 24),
-          ListTile(
-            leading: const Icon(Icons.science_outlined),
-            title: const Text('Audio Lab'),
-            subtitle: const Text('Developer test page for the audio engine'),
-            onTap: () => context.push(AppRoutes.audioLab),
-          ),
+          if (!kReleaseMode) ...[
+            const SizedBox(height: 24),
+            ListTile(
+              leading: const Icon(Icons.science_outlined),
+              title: const Text('Audio Lab'),
+              subtitle: const Text('Developer test page for the audio engine'),
+              onTap: () => context.push(AppRoutes.audioLab),
+            ),
+          ],
         ],
       ),
     );

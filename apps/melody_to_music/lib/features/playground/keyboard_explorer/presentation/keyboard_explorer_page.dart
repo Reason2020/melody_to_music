@@ -150,22 +150,16 @@ class _Toolbar extends StatelessWidget {
       child: FittedBox(
         fit: BoxFit.scaleDown,
         alignment: Alignment.centerLeft,
-        child: SizedBox(
-          width: _toolbarWidth(context),
-          child: _row(context, range),
+        // At least the screen width, or as wide as the content needs.
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            minWidth: MediaQuery.sizeOf(context).width - 12,
+          ),
+          child: IntrinsicWidth(child: _row(context, range)),
         ),
       ),
     );
   }
-
-  /// Lays the toolbar out at the screen width, but never narrower than its
-  /// content needs; FittedBox shrinks it if the screen is narrower.
-  static double _toolbarWidth(BuildContext context) =>
-      MediaQuery.sizeOf(context).width < _minWidth
-      ? _minWidth
-      : MediaQuery.sizeOf(context).width - 12;
-
-  static const double _minWidth = 680;
 
   Widget _row(BuildContext context, String range) {
     return Row(

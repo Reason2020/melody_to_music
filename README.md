@@ -34,6 +34,12 @@ cd apps/melody_to_music && fvm flutter test integration_test -d macos  # real au
 cd apps/melody_to_music && fvm flutter run -d macos
 ```
 
+Regenerating the database code (only needed when a table changes):
+
+```sh
+cd apps/melody_to_music && fvm dart run build_runner build
+```
+
 Regenerating the theory fixtures (only needed when the oracle script changes):
 
 ```sh

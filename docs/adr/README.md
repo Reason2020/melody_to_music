@@ -14,3 +14,4 @@ history.
 | [0006](0006-theory-oracle.md) | music21 as an independent test oracle | Accepted |
 | [0007](0007-audio-playback.md) | Audio playback: SoLoud with a sampled piano | Accepted (device listening tests pending) |
 | [0008](0008-curriculum-and-progress.md) | Lesson content as typed Dart; progress in shared_preferences | Accepted |
+| [0009](0009-saved-progressions-drift.md) | Saved progressions in SQLite with drift | Accepted |

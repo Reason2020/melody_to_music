@@ -4,6 +4,7 @@ import 'package:music_theory/music_theory.dart';
 
 import 'exercise.dart';
 import 'interval_teaching.dart';
+import 'mode_teaching.dart';
 import 'scale_teaching.dart';
 
 /// "In D major, which note is the 3rd?" The options include the right
@@ -90,8 +91,8 @@ final class FindScaleNoteQuestion extends KeyQuestion {
   }
 }
 
-/// Ear training: a scale is played going up (keyboard hidden). Major or
-/// natural minor?
+/// Ear training: a scale is played going up (keyboard hidden). Which of
+/// [choices] is it?
 final class HearScaleQuestion extends ChoiceQuestion {
   HearScaleQuestion(this.scale, this.choices);
 
@@ -113,10 +114,12 @@ final class HearScaleQuestion extends ChoiceQuestion {
   @override
   AnswerFeedback choose(int index) {
     final chosen = choices[index];
-    final third = scale.type.degrees[2];
-    final hint =
-        'Its 3rd note is a ${third.fullName} (${third.semitones} semitones) '
-        'above the first.';
+    final n = _tellingDegree;
+    final interval = scale.type.degrees[n - 1];
+    final hint = scale.type.family == ScaleFamily.mode
+        ? explainMode(scale)
+        : 'Its ${shortNumber(n)} note is a ${interval.fullName} '
+              '(${interval.semitones} semitones) above the first.';
     return chosen == scale.type
         ? AnswerFeedback(
             correct: true,
@@ -126,8 +129,24 @@ final class HearScaleQuestion extends ChoiceQuestion {
             correct: false,
             message:
                 'It was ${scale.type.name}. $hint Play it again and listen '
-                'to the 3rd note.',
+                'to the ${shortNumber(n)} note.',
           );
+  }
+
+  /// The degree to listen for: what sets a mode apart from major or minor,
+  /// otherwise the first degree in which the choices differ (the 3rd for major
+  /// and minor, the 7th for natural and harmonic minor).
+  int get _tellingDegree {
+    if (scale.type.family == ScaleFamily.mode) {
+      final altered = modeAlterations(scale.type);
+      return altered.isEmpty ? 3 : altered.first.$1;
+    }
+    for (var i = 0; i < scale.type.length; i++) {
+      if (choices.any((c) => c.degrees[i] != scale.type.degrees[i])) {
+        return i + 1;
+      }
+    }
+    return 3;
   }
 }
 
@@ -233,6 +252,7 @@ final class HearScaleExercise extends ExerciseGenerator {
     this.count = 6,
     this.lowest = 55,
     this.highest = 67,
+    this.tonicNames,
   });
 
   final List<String> typeIds;
@@ -241,6 +261,10 @@ final class HearScaleExercise extends ExerciseGenerator {
   /// Range of the tonic (MIDI). The scale goes an octave up from it.
   final int lowest;
   final int highest;
+
+  /// Tonics to choose from instead of the range, e.g. ['D4', 'A3']. Use it
+  /// for scales whose feedback names notes, to avoid double flats.
+  final List<String>? tonicNames;
 
   @override
   int get firstMidi => 48;
@@ -255,13 +279,13 @@ final class HearScaleExercise extends ExerciseGenerator {
     return [
       for (final type in order)
         HearScaleQuestion(
-          Scale(
-            Note.fromMidi(
+          Scale(switch (tonicNames) {
+            final names? => Note.parse(names[random.nextInt(names.length)]),
+            null => Note.fromMidi(
               lowest + random.nextInt(highest - lowest + 1),
               prefer: AccidentalPreference.flats,
             ),
-            type,
-          ),
+          }, type),
           types,
         ),
     ];

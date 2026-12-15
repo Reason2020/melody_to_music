@@ -35,16 +35,26 @@ class ProgressPage extends StatelessWidget {
                         ),
                         const SizedBox(height: 4),
                         LinearProgressIndicator(
+                          semanticsLabel: 'Steps done',
                           value:
                               entry.progress.completedSections.length /
                               entry.lesson.sections.length,
                         ),
                         const SizedBox(height: 4),
-                        for (final s in entry.progress.exerciseScores.entries)
-                          Text(
-                            '${s.key}: ${s.value.firstTryCorrect}/'
-                            '${s.value.total} first time',
-                          ),
+                        Text(
+                          entry.progress.isComplete
+                              ? 'Completed'
+                              : '${entry.progress.completedSections.length} of '
+                                    '${entry.lesson.sections.length} steps '
+                                    'done',
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                        for (final e in entry.lesson.exercises)
+                          if (entry.progress.exerciseScores[e.id] case final s?)
+                            Text(
+                              '${e.title}: ${s.firstTryCorrect} of ${s.total} '
+                              'right first time',
+                            ),
                       ],
                     ),
                   ),

@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:curriculum/curriculum.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -29,9 +31,26 @@ final class QuizState extends Equatable {
 }
 
 /// A knowledge check: pick until right, with an explanation either way.
+///
+/// The options of each question are shuffled, so the position of the right
+/// answer says nothing.
 class QuizCubit extends Cubit<QuizState> {
-  QuizCubit(List<QuizQuestion> questions)
-    : super(QuizState(questions: questions));
+  QuizCubit(List<QuizQuestion> questions, {Random? random})
+    : super(QuizState(questions: _shuffled(questions, random ?? Random())));
+
+  static List<QuizQuestion> _shuffled(List<QuizQuestion> qs, Random random) => [
+    for (final q in qs)
+      () {
+        final order = [for (var i = 0; i < q.options.length; i++) i]
+          ..shuffle(random);
+        return QuizQuestion(
+          prompt: q.prompt,
+          options: [for (final i in order) q.options[i]],
+          correctIndex: order.indexOf(q.correctIndex),
+          explanation: q.explanation,
+        );
+      }(),
+  ];
 
   void choose(int option) {
     final q = state.current;

@@ -150,7 +150,7 @@ final class HearCadenceQuestion extends ChoiceQuestion {
     final chosen = Cadence.values[index];
     final why =
         'The phrase was ${progression.symbol} in ${progression.key.name} '
-        '(${progression.chordSymbols}): ${explainCadence(answer)}';
+        '(${progression.chordSymbols}): ${explainCadence(answer, mode: progression.key.mode)}';
     return chosen == answer
         ? AnswerFeedback(correct: true, message: 'Yes, ${answer.name}. $why')
         : AnswerFeedback(
@@ -170,18 +170,23 @@ List<T> _cycle<T>(List<T> pool, int count, Random random) {
   return out.sublist(0, count);
 }
 
-MusicalKey _key(String tonic) => MusicalKey(Note.parse(tonic), KeyMode.major);
+MusicalKey _key(String tonic, String mode) =>
+    MusicalKey(Note.parse(tonic), KeyMode.values.byName(mode));
 
 final class NameNumeralExercise extends ExerciseGenerator {
   const NameNumeralExercise({
     required this.tonics,
+    this.mode = 'major',
     this.count = 6,
     required this.firstMidi,
     required this.lastMidi,
   });
 
-  /// Major-key tonics with octave, e.g. ['C4', 'G4', 'F4'].
+  /// Tonics with octave, e.g. ['C4', 'G4', 'F4'].
   final List<String> tonics;
+
+  /// 'major' or 'minor'.
+  final String mode;
   final int count;
 
   @override
@@ -192,7 +197,7 @@ final class NameNumeralExercise extends ExerciseGenerator {
   @override
   List<ExerciseQuestion> generate(Random random) => [
     for (final degree in _cycle([1, 2, 3, 4, 5, 6, 7], count, random))
-      _question(_key(tonics[random.nextInt(tonics.length)]), degree),
+      _question(_key(tonics[random.nextInt(tonics.length)], mode), degree),
   ];
 
   NameNumeralQuestion _question(MusicalKey key, int degree) =>
@@ -202,6 +207,7 @@ final class NameNumeralExercise extends ExerciseGenerator {
 final class BuildNumeralExercise extends ExerciseGenerator {
   const BuildNumeralExercise({
     required this.tonics,
+    this.mode = 'major',
     this.numerals = const ['I', 'ii', 'IV', 'V', 'vi'],
     this.count = 5,
     required this.firstMidi,
@@ -209,6 +215,9 @@ final class BuildNumeralExercise extends ExerciseGenerator {
   });
 
   final List<String> tonics;
+
+  /// 'major' or 'minor'.
+  final String mode;
   final List<String> numerals;
   final int count;
 
@@ -221,7 +230,7 @@ final class BuildNumeralExercise extends ExerciseGenerator {
   List<ExerciseQuestion> generate(Random random) => [
     for (final n in _cycle(numerals, count, random))
       BuildNumeralQuestion(
-        _key(tonics[random.nextInt(tonics.length)]),
+        _key(tonics[random.nextInt(tonics.length)], mode),
         RomanNumeral.parse(n),
       ),
   ];
@@ -230,11 +239,15 @@ final class BuildNumeralExercise extends ExerciseGenerator {
 final class ChordFunctionExercise extends ExerciseGenerator {
   const ChordFunctionExercise({
     required this.tonics,
+    this.mode = 'major',
     this.numerals = const ['I', 'ii', 'IV', 'V', 'vii°', 'vi'],
     this.count = 6,
   });
 
   final List<String> tonics;
+
+  /// 'major' or 'minor'.
+  final String mode;
   final List<String> numerals;
   final int count;
 
@@ -247,7 +260,7 @@ final class ChordFunctionExercise extends ExerciseGenerator {
   List<ExerciseQuestion> generate(Random random) => [
     for (final n in _cycle(numerals, count, random))
       ChordFunctionQuestion(
-        _key(tonics[random.nextInt(tonics.length)]),
+        _key(tonics[random.nextInt(tonics.length)], mode),
         RomanNumeral.parse(n),
       ),
   ];
@@ -256,11 +269,12 @@ final class ChordFunctionExercise extends ExerciseGenerator {
 final class HearCadenceExercise extends ExerciseGenerator {
   const HearCadenceExercise({
     required this.tonics,
+    this.mode = 'major',
     this.phrases = defaultPhrases,
     this.count = 6,
   });
 
-  /// Four phrases for each cadence.
+  /// Two phrases for each cadence, in major.
   static const List<String> defaultPhrases = [
     'I IV V I',
     'I ii V7 I',
@@ -272,7 +286,22 @@ final class HearCadenceExercise extends ExerciseGenerator {
     'I ii V vi',
   ];
 
+  /// Two phrases for each cadence, in minor (with the major V).
+  static const List<String> minorPhrases = [
+    'i iv V i',
+    'i ii° V7 i',
+    'i iv i V',
+    'i VI iv V',
+    'i V iv i',
+    'i VI iv i',
+    'i iv V VI',
+    'i ii° V VI',
+  ];
+
   final List<String> tonics;
+
+  /// 'major' or 'minor'.
+  final String mode;
   final List<String> phrases;
   final int count;
 
@@ -285,7 +314,7 @@ final class HearCadenceExercise extends ExerciseGenerator {
   List<ExerciseQuestion> generate(Random random) => [
     for (final p in _cycle(phrases, count, random))
       HearCadenceQuestion(
-        Progression.parse(_key(tonics[random.nextInt(tonics.length)]), p),
+        Progression.parse(_key(tonics[random.nextInt(tonics.length)], mode), p),
       ),
   ];
 }

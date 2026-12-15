@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart' show mapEquals, setEquals;
+import 'package:flutter/semantics.dart' show OrdinalSortKey;
 import 'package:material_ui/material_ui.dart';
 
+import '../spoken_music.dart';
 import 'keyboard_layout.dart';
 
 /// How a key is marked on the keyboard (selected note, scale member, …).
@@ -29,6 +31,11 @@ abstract final class PianoColors {
   static const Color border = Color(0xFF8A8A8A);
   static const Color whiteLabel = Color(0xFF5F5F5F);
   static const Color blackLabel = Color(0xFFE8E8E8);
+
+  /// Black or white, whichever contrasts more with a coloured key. The two
+  /// contrast equally at a luminance of about 0.18 (WCAG contrast formula).
+  static Color textOn(Color fill) =>
+      fill.computeLuminance() > 0.179 ? Colors.black : Colors.white;
 }
 
 /// An interactive piano keyboard.
@@ -51,6 +58,7 @@ class PianoKeyboard extends StatefulWidget {
     required this.onKeyUp,
     this.highlights = const {},
     this.labelFor,
+    this.semanticLabelFor,
     this.pressedColor,
   });
 
@@ -62,6 +70,12 @@ class PianoKeyboard extends StatefulWidget {
 
   /// Text printed at the bottom of a key, or null for none.
   final String? Function(int midi)? labelFor;
+
+  /// What a screen reader calls a key. Defaults to the printed label, and
+  /// where there is none, to the key's place among the black keys
+  /// ([keyPosition]), which tells the learner what a sighted learner sees
+  /// without giving the name away.
+  final String? Function(int midi)? semanticLabelFor;
 
   /// Colour of a key while it is held. Defaults to the theme's primary colour.
   final Color? pressedColor;
@@ -99,6 +113,13 @@ class _PianoKeyboardState extends State<PianoKeyboard> {
     _down(pointer, midi);
   }
 
+  String _semanticLabel(int midi) {
+    final named = widget.semanticLabelFor?.call(midi);
+    if (named != null) return named;
+    final printed = widget.labelFor?.call(midi);
+    return printed == null ? keyPosition(midi) : spokenMusic(printed);
+  }
+
   @override
   Widget build(BuildContext context) {
     final pressedColor =
@@ -116,33 +137,44 @@ class _PianoKeyboardState extends State<PianoKeyboard> {
           onPointerMove: (e) => _move(e.pointer, e.localPosition, layout),
           onPointerUp: (e) => _up(e.pointer),
           onPointerCancel: (e) => _up(e.pointer),
-          child: Stack(
-            children: [
-              Positioned.fill(
-                child: CustomPaint(
-                  painter: _KeyboardPainter(
-                    layout: layout,
-                    pressed: _pressed,
-                    pressedColor: pressedColor,
-                    highlights: widget.highlights,
-                    labelFor: widget.labelFor,
+          child: Semantics(
+            explicitChildNodes: true,
+            container: true,
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: CustomPaint(
+                    painter: _KeyboardPainter(
+                      layout: layout,
+                      pressed: _pressed,
+                      pressedColor: pressedColor,
+                      highlights: widget.highlights,
+                      labelFor: widget.labelFor,
+                    ),
                   ),
                 ),
-              ),
-              // Accessibility: one semantic node per key.
-              for (final key in [...layout.whiteKeys, ...layout.blackKeys])
-                Positioned.fromRect(
-                  rect: key.rect,
-                  child: Semantics(
-                    button: true,
-                    label: widget.labelFor?.call(key.midi) ?? 'key ${key.midi}',
-                    onTap: () {
-                      widget.onKeyDown(key.midi);
-                      widget.onKeyUp(key.midi);
-                    },
+                // Accessibility: one semantic node per key, read from low to
+                // high (not all white keys first).
+                for (final key in [...layout.whiteKeys, ...layout.blackKeys])
+                  Positioned.fromRect(
+                    rect: key.rect,
+                    child: Semantics(
+                      button: true,
+                      sortKey: OrdinalSortKey(key.midi.toDouble()),
+                      selected: widget.highlights.containsKey(key.midi),
+                      label: _semanticLabel(key.midi),
+                      value: switch (widget.highlights[key.midi]) {
+                        final h? => spokenMark(h.badge),
+                        null => null,
+                      },
+                      onTap: () {
+                        widget.onKeyDown(key.midi);
+                        widget.onKeyUp(key.midi);
+                      },
+                    ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
         );
       },
@@ -212,7 +244,7 @@ class _KeyboardPainter extends CustomPainter {
     final coloured =
         pressed.contains(key.midi) || highlights.containsKey(key.midi);
     final textColor = coloured
-        ? (_fill(key).computeLuminance() > 0.5 ? Colors.black : Colors.white)
+        ? PianoColors.textOn(_fill(key))
         : (key.isBlack ? PianoColors.blackLabel : PianoColors.whiteLabel);
     final fontSize = (key.rect.width * (key.isBlack ? 0.42 : 0.32)).clamp(
       8.0,

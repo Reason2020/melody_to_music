@@ -6,6 +6,7 @@ import 'package:music_theory/music_theory.dart';
 
 import '../../../../shared/music_ui/key_sounder.dart';
 import '../../../../shared/music_ui/progression_player.dart';
+import '../domain/saved_progression.dart';
 
 final class ProgressionExplorerState extends Equatable {
   const ProgressionExplorerState({
@@ -229,6 +230,28 @@ class ProgressionExplorerCubit extends Cubit<ProgressionExplorerState> {
     emit(
       state.copyWith(
         numerals: Progression.parse(state.key, preset.numerals).numerals,
+        active: () => null,
+      ),
+    );
+    play();
+  }
+
+  /// Opens a saved progression: its key, chords and tempo, and plays it.
+  void loadSaved(SavedProgression saved) {
+    _player.stop();
+    final key = saved.progression.key;
+    emit(
+      state.copyWith(
+        tonicMidi: key.tonic.midi,
+        // A natural tonic reads the same either way: keep the user's choice.
+        preference: switch (key.tonic.accidental.alteration) {
+          > 0 => AccidentalPreference.sharps,
+          < 0 => AccidentalPreference.flats,
+          _ => null,
+        },
+        mode: key.mode,
+        numerals: saved.progression.numerals,
+        bpm: saved.bpm,
         active: () => null,
       ),
     );

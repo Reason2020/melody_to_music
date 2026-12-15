@@ -84,6 +84,7 @@ class LessonPlayerCubit extends Cubit<LessonPlayerState> {
     required Lesson lesson,
     required this._repository,
     DateTime Function()? clock,
+    this.onProgress,
   }) : _clock = clock ?? DateTime.now,
        super(
          LessonPlayerState(
@@ -94,6 +95,9 @@ class LessonPlayerCubit extends Cubit<LessonPlayerState> {
 
   final ProgressRepository _repository;
   final DateTime Function() _clock;
+
+  /// Called with every change of progress, e.g. to update the lesson list.
+  final void Function(LessonProgress progress)? onProgress;
 
   /// Loads progress and resumes at the first unfinished section.
   Future<void> start() async {
@@ -166,6 +170,7 @@ class LessonPlayerCubit extends Cubit<LessonPlayerState> {
 
   Future<void> _save(LessonProgress progress) async {
     emit(state.copyWith(progress: progress));
+    onProgress?.call(progress);
     final result = await _repository.save(progress);
     emit(
       result is Err<void>

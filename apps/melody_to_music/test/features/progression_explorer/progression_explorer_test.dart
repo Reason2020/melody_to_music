@@ -2,11 +2,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' hide Interval;
 import 'package:melody_to_music/features/playground/progression_explorer/application/progression_explorer_cubit.dart';
+import 'package:melody_to_music/features/playground/progression_explorer/application/saved_progressions_cubit.dart';
 import 'package:melody_to_music/features/playground/progression_explorer/presentation/progression_explorer_page.dart';
 import 'package:melody_to_music/shared/music_ui/piano_keyboard/piano_keyboard.dart';
 import 'package:music_theory/music_theory.dart';
 
 import '../../helpers/fake_audio_engine.dart';
+import '../../helpers/in_memory_saved_progressions.dart';
 
 RomanNumeral rn(String s) => RomanNumeral.parse(s);
 
@@ -153,7 +155,10 @@ void main() {
       MaterialApp(
         home: BlocProvider.value(
           value: cubit,
-          child: const ProgressionExplorerPage(),
+          child: BlocProvider(
+            create: (_) => SavedProgressionsCubit(InMemorySavedProgressions()),
+            child: const ProgressionExplorerPage(),
+          ),
         ),
       ),
     );
@@ -176,7 +181,10 @@ void main() {
       MaterialApp(
         home: BlocProvider(
           create: (_) => ProgressionExplorerCubit(audio),
-          child: const ProgressionExplorerPage(),
+          child: BlocProvider(
+            create: (_) => SavedProgressionsCubit(InMemorySavedProgressions()),
+            child: const ProgressionExplorerPage(),
+          ),
         ),
       ),
     );

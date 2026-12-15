@@ -10,7 +10,7 @@ import 'references.dart';
 const int _c4 = 60, _c6 = 84;
 
 /// Lesson 5: triads built from stacked thirds, their spelling, inversions and
-/// chord symbols. Seventh chords are previewed and get their own lesson later.
+/// chord symbols. Seventh chords are previewed; lesson 9 teaches them.
 const Lesson chordsTriads = Lesson(
   id: 'chords.triads',
   title: 'Chords: triads',

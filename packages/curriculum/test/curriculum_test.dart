@@ -33,6 +33,10 @@ void main() {
             KeyboardDemoBlock(:final firstMidi, :final lastMidi) ||
             IntervalDemoBlock(:final firstMidi, :final lastMidi) ||
             ScaleDemoBlock(:final firstMidi, :final lastMidi) ||
+            ChordDemoBlock(:final firstMidi, :final lastMidi) ||
+            DiatonicChordsBlock(:final firstMidi, :final lastMidi) ||
+            ProgressionDemoBlock(:final firstMidi, :final lastMidi) ||
+            CircleOfFifthsBlock(:final firstMidi, :final lastMidi) ||
             ListenBlock(:final firstMidi, :final lastMidi) ||
             KeyboardTaskBlock(:final firstMidi, :final lastMidi) ||
             CompositionBlock(
@@ -114,11 +118,28 @@ void main() {
         for (final block in blocks.whereType<ScaleDemoBlock>()) {
           expect(block.scales, isNotEmpty);
           for (final ref in block.scales) {
-            for (final note in ref.scale.ascending()) {
+            for (final note in [
+              ...ref.scale.ascending(),
+              ...ref.scale.descending(),
+            ]) {
               expect(
                 note.midi,
                 inInclusiveRange(block.firstMidi, block.lastMidi),
                 reason: '${ref.tonic} ${ref.typeId}',
+              );
+            }
+          }
+        }
+      });
+
+      test('the circle of fifths fits its keyboard', () {
+        for (final block in blocks.whereType<CircleOfFifthsBlock>()) {
+          for (final p in circleOfFifths) {
+            for (final note in p.key.scale.ascending()) {
+              expect(
+                note.midi,
+                inInclusiveRange(block.firstMidi, block.lastMidi),
+                reason: p.majorLabel,
               );
             }
           }

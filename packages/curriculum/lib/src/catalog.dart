@@ -1,8 +1,12 @@
 import 'lessons/chords_in_a_key.dart';
 import 'lessons/chords_triads.dart';
 import 'lessons/intervals_basics.dart';
+import 'lessons/key_signatures.dart';
 import 'lessons/keyboard_and_alphabet.dart';
+import 'lessons/minor_keys.dart';
+import 'lessons/modes.dart';
 import 'lessons/scales_major_minor.dart';
+import 'lessons/seventh_chords.dart';
 import 'lessons/sharps_flats_steps.dart';
 import 'model/lesson.dart';
 
@@ -15,6 +19,10 @@ abstract final class Curriculum {
     scalesMajorMinor,
     chordsTriads,
     chordsInAKey,
+    keySignatures,
+    minorKeys,
+    seventhChords,
+    modesLesson,
   ];
 
   static Lesson? byId(String id) {
@@ -22,5 +30,11 @@ abstract final class Curriculum {
       if (lesson.id == id) return lesson;
     }
     return null;
+  }
+
+  /// The lesson taught after [lesson], or null for the last one.
+  static Lesson? after(Lesson lesson) {
+    final index = lessons.indexWhere((l) => l.id == lesson.id);
+    return index < 0 || index + 1 >= lessons.length ? null : lessons[index + 1];
   }
 }

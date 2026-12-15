@@ -113,6 +113,21 @@ final class ScaleDemoBlock extends LessonBlock {
   final int lastMidi;
 }
 
+/// The circle of fifths: tap a position to hear the major scale and see its
+/// key signature and relative minor. Everything shown comes from the theory
+/// engine.
+final class CircleOfFifthsBlock extends LessonBlock {
+  const CircleOfFifthsBlock({
+    required this.caption,
+    required this.firstMidi,
+    required this.lastMidi,
+  });
+
+  final String caption;
+  final int firstMidi;
+  final int lastMidi;
+}
+
 /// A chord named by its spelled root, its [ChordType.id] and inversion, e.g.
 /// `ChordRef('C4', 'major', inversion: 1)` for C/E.
 final class ChordRef {

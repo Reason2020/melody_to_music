@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart' hide Interval;
 import 'package:music_theory/music_theory.dart';
 
 import 'piano_keyboard/piano_keyboard.dart';
+import 'spoken_music.dart';
 
 /// A row of chords: Roman numeral, chord symbol and function (T, PD, D, or
 /// "→ V" for an applied chord). The [active] chord is highlighted.
@@ -35,26 +36,33 @@ class ProgressionStrip extends StatelessWidget {
                 ? scheme.primaryContainer
                 : scheme.surfaceContainerHighest,
             borderRadius: BorderRadius.circular(8),
-            child: InkWell(
-              borderRadius: BorderRadius.circular(8),
+            child: Semantics(
+              button: onTap != null,
+              selected: i == active,
+              excludeSemantics: true,
+              label: spokenChordStep(numerals[i], chords[i]),
               onTap: onTap == null ? null : () => onTap!(i),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 6,
-                ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(numerals[i].symbol, style: text.titleMedium),
-                    Text(chords[i].symbol, style: text.bodyMedium),
-                    Text(
-                      functionLabel(numerals[i]),
-                      style: text.labelSmall?.copyWith(
-                        color: scheme.onSurfaceVariant,
+              child: InkWell(
+                borderRadius: BorderRadius.circular(8),
+                onTap: onTap == null ? null : () => onTap!(i),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 6,
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(numerals[i].symbol, style: text.titleMedium),
+                      Text(chords[i].symbol, style: text.bodyMedium),
+                      Text(
+                        functionLabel(numerals[i]),
+                        style: text.labelSmall?.copyWith(
+                          color: scheme.onSurfaceVariant,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -86,6 +94,6 @@ String? cadenceSentence(Progression progression) =>
     switch (progression.cadence) {
       final c? =>
         'Ends with a${c == Cadence.authentic ? 'n' : ''} ${c.name}: '
-            '${explainCadence(c)}',
+            '${explainCadence(c, mode: progression.key.mode)}',
       null => null,
     };

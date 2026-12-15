@@ -8,6 +8,7 @@ import 'package:music_theory/music_theory.dart';
 import '../../../../shared/music_ui/piano_keyboard/piano_keyboard.dart';
 import '../../../../shared/music_ui/progression_strip.dart';
 import '../application/progression_explorer_cubit.dart';
+import 'saved_progressions_menu.dart';
 
 /// Playground: build a chord progression in any key and hear it.
 class ProgressionExplorerPage extends StatefulWidget {
@@ -190,6 +191,7 @@ class _Toolbar extends StatelessWidget {
                   ),
                 ),
               ),
+              SavedProgressionsMenu(state: state, onOpen: cubit.loadSaved),
               IconButton(
                 tooltip: 'Slower',
                 onPressed: () => cubit.changeTempo(-10),

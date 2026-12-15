@@ -15,6 +15,7 @@ import '../../application/listen_cubit.dart';
 import '../../application/quiz_cubit.dart';
 import '../../domain/lesson_progress.dart';
 import 'chord_block_views.dart';
+import 'circle_of_fifths_view.dart';
 import 'interval_block_views.dart';
 import 'progression_block_views.dart';
 import 'scale_block_views.dart';
@@ -53,6 +54,7 @@ class LessonBlockView extends StatelessWidget {
       final ChordDemoBlock b => ChordDemoView(b),
       final DiatonicChordsBlock b => DiatonicChordsView(b),
       final ProgressionDemoBlock b => ProgressionDemoView(b),
+      final CircleOfFifthsBlock b => CircleOfFifthsView(b),
     };
   }
 }
@@ -96,36 +98,40 @@ class FeedbackMessage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    return Container(
-      width: double.infinity,
-      margin: const EdgeInsets.only(top: 8),
-      padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(
-        color: positive ? scheme.primaryContainer : scheme.secondaryContainer,
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(
-            positive ? Icons.check_circle_outline : Icons.lightbulb_outline,
-            size: 20,
-            color: positive
-                ? scheme.onPrimaryContainer
-                : scheme.onSecondaryContainer,
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Text(
-              text,
-              style: TextStyle(
-                color: positive
-                    ? scheme.onPrimaryContainer
-                    : scheme.onSecondaryContainer,
+    // A live region: screen readers announce feedback when it appears.
+    return Semantics(
+      liveRegion: true,
+      child: Container(
+        width: double.infinity,
+        margin: const EdgeInsets.only(top: 8),
+        padding: const EdgeInsets.all(10),
+        decoration: BoxDecoration(
+          color: positive ? scheme.primaryContainer : scheme.secondaryContainer,
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(
+              positive ? Icons.check_circle_outline : Icons.lightbulb_outline,
+              size: 20,
+              color: positive
+                  ? scheme.onPrimaryContainer
+                  : scheme.onSecondaryContainer,
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                text,
+                style: TextStyle(
+                  color: positive
+                      ? scheme.onPrimaryContainer
+                      : scheme.onSecondaryContainer,
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

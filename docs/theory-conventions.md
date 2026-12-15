@@ -127,6 +127,22 @@ mention the alternative when a learner is likely to meet it.
   position from C4–B4 in the right hand, each chord the arrangement that moves
   least from the one before.
 
+## Key signatures and the circle of fifths (lessons)
+- Signatures go from 7 flats (C♭ major) to 7 sharps (C♯ major). Theoretical
+  keys with double sharps or flats in the signature are not taught.
+- The circle shows 12 positions, named by the key with fewer accidentals. The
+  three that have a second name in use show both: B/C♭, F♯/G♭, D♭/C♯. F♯ and G♭
+  tie (6 each); F♯ is listed first.
+- A minor key's signature is that of **natural minor**; the raised 6th and 7th
+  are written as accidentals.
+
+## Modes (lessons)
+- Each mode is described by how it differs from the familiar scale with the
+  same 3rd on the same tonic: major for Lydian and Mixolydian, natural minor
+  for Dorian, Phrygian and Locrian. Other texts compare every mode with major
+  (Dorian = ♭3 ♭7); both are right.
+- "Bright" and "dark" are presented as common impressions, not rules.
+
 ## To be decided in later milestones
 - Mode mixture (borrowed chords such as ♭VI, iv in major), Neapolitan and
   augmented sixth chords; cadential 6/4 as a dominant-function chord.

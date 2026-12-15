@@ -1,39 +1,28 @@
-<!--
-This README describes the package. If you publish this package to pub.dev,
-this README's contents appear on the landing page for your package.
+# audio_engine
 
-For information about how to write a good package README, see the guide for
-[writing package pages](https://dart.dev/tools/pub/writing-package-pages).
-
-For general information about developing packages, see the Dart guide for
-[creating packages](https://dart.dev/guides/libraries/create-packages)
-and the Flutter guide for
-[developing packages and plugins](https://flutter.dev/to/develop-packages).
--->
-
-TODO: Put a short description of the package here that helps potential users
-know whether this package might be useful for them.
-
-## Features
-
-TODO: List what your package can do. Maybe include images, gifs, or videos.
-
-## Getting started
-
-TODO: List prerequisites and provide or point to information on how to
-start using the package.
-
-## Usage
-
-TODO: Include short and useful examples for package users. Add longer examples
-to `/example` folder.
+Note playback for Melody to Music: the `AudioEngine` interface and its
+implementation, `SoloudAudioEngine` (SoLoud with a sampled piano). App features
+depend on the interface only; tests use a fake.
 
 ```dart
-const like = 'sample';
+await engine.initialize();
+final voice = engine.noteOn(60);
+engine.noteOff(voice);
+engine.schedule([
+  const ScheduledNote(
+    midi: 60,
+    offset: Duration.zero,
+    duration: Duration(milliseconds: 500),
+  ),
+]);
 ```
 
-## Additional information
+`schedule` puts a whole phrase on the audio clock at once, so rhythm does not
+depend on Dart timers.
 
-TODO: Tell users more about the package: where to find more information, how to
-contribute to the package, how to file issues, what response they can expect
-from the package authors, and more.
+Design: ADR 0007. Samples and licences: `assets/CREDITS.md`
+(`registerAudioLicenses` adds them to the app's licence page). Scripts that
+build and measure the samples: `tools/audio_assets`.
+
+Unit tests: `fvm flutter test`. Tests with real sound run on a device from
+`apps/melody_to_music/integration_test`.

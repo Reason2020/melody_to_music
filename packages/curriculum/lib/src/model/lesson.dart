@@ -33,6 +33,10 @@ final class Lesson {
 
   /// Sources the content follows.
   final List<Reference> references;
+
+  /// The lesson's exercises, in order.
+  Iterable<ExerciseBlock> get exercises =>
+      sections.expand((s) => s.blocks).whereType<ExerciseBlock>();
 }
 
 final class LessonSection {

@@ -17,7 +17,7 @@ final class LessonEntry extends Equatable {
 }
 
 /// All lessons with the learner's progress. Shared by the Learn and Progress
-/// tabs; [refresh] after a lesson changes progress.
+/// tabs. The lesson player reports changes through [update].
 class LessonCatalogCubit extends Cubit<List<LessonEntry>> {
   LessonCatalogCubit(this._repository, {List<Lesson>? lessons})
     : _lessons = lessons ?? Curriculum.lessons,
@@ -38,5 +38,19 @@ class LessonCatalogCubit extends Cubit<List<LessonEntry>> {
       );
     }
     if (!isClosed) emit(entries);
+  }
+
+  /// Shows [progress] for its lesson without reading storage again.
+  void update(LessonProgress progress) => emit([
+    for (final e in state)
+      e.lesson.id == progress.lessonId ? LessonEntry(e.lesson, progress) : e,
+  ]);
+
+  /// The lesson to suggest: the first one started but not finished, otherwise
+  /// the first not finished. Null when every lesson is complete.
+  static LessonEntry? nextUp(List<LessonEntry> entries) {
+    final open = entries.where((e) => !e.progress.isComplete);
+    return open.where((e) => e.progress.isStarted).firstOrNull ??
+        open.firstOrNull;
   }
 }

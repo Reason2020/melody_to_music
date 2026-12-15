@@ -10,7 +10,7 @@ import 'references.dart';
 const int _c4 = 60, _c6 = 84;
 
 /// Lesson 4: the major scale's step pattern and spelling, and a first look at
-/// natural minor. Harmonic and melodic minor come in a later lesson.
+/// natural minor. Harmonic and melodic minor are in lesson 8.
 const Lesson scalesMajorMinor = Lesson(
   id: 'scales.major-minor',
   title: 'Scales: major and minor',
@@ -96,8 +96,8 @@ const Lesson scalesMajorMinor = Lesson(
           'A natural minor uses only white keys: the same notes as C major, '
           'starting on A. Scales that share their notes like this are called '
           'relative: A minor is the relative minor of C major.\n\n'
-          'Minor has two other common forms, harmonic and melodic minor. A '
-          'later lesson covers them.',
+          'Minor has two other common forms, harmonic and melodic minor. '
+          'The lesson "Minor keys" covers them.',
         ),
         ScaleDemoBlock(
           caption: 'C major and its relative minor, A minor.',

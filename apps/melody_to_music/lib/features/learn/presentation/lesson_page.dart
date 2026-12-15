@@ -10,7 +10,11 @@ import 'blocks/block_views.dart';
 
 /// Plays one lesson: Learn → Experiment → Practice → Apply.
 class LessonPage extends StatefulWidget {
-  const LessonPage({super.key});
+  const LessonPage({super.key, this.nextLesson, this.onOpenLesson});
+
+  /// Offered when this lesson is finished; null after the last lesson.
+  final Lesson? nextLesson;
+  final void Function(Lesson lesson)? onOpenLesson;
 
   @override
   State<LessonPage> createState() => _LessonPageState();
@@ -48,7 +52,11 @@ class _LessonPageState extends State<LessonPage> {
           body: state.loading
               ? const Center(child: CircularProgressIndicator())
               : state.finished
-              ? _Summary(state: state)
+              ? _Summary(
+                  state: state,
+                  nextLesson: widget.nextLesson,
+                  onOpenLesson: widget.onOpenLesson,
+                )
               : _SectionView(state: state, scroll: _scroll),
           bottomNavigationBar: state.loading || state.finished
               ? null
@@ -79,7 +87,13 @@ class _SectionView extends StatelessWidget {
           _Objectives(lesson: state.lesson),
           const SizedBox(height: 12),
         ],
-        Text(section.title, style: Theme.of(context).textTheme.headlineSmall),
+        Semantics(
+          header: true,
+          child: Text(
+            section.title,
+            style: Theme.of(context).textTheme.headlineSmall,
+          ),
+        ),
         const SizedBox(height: 12),
         for (final (i, block) in section.blocks.indexed)
           Padding(
@@ -178,14 +192,18 @@ class _BottomBar extends StatelessWidget {
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
               ),
-            Row(
+            // Side by side, or stacked when large text does not fit.
+            OverflowBar(
+              alignment: state.sectionIndex > 0
+                  ? MainAxisAlignment.spaceBetween
+                  : MainAxisAlignment.end,
+              overflowAlignment: OverflowBarAlignment.end,
               children: [
                 if (state.sectionIndex > 0)
                   TextButton(
                     onPressed: () => cubit.goToSection(state.sectionIndex - 1),
                     child: const Text('Back'),
                   ),
-                const Spacer(),
                 FilledButton(
                   onPressed: state.canContinue ? cubit.next : null,
                   child: Text(
@@ -202,17 +220,24 @@ class _BottomBar extends StatelessWidget {
 }
 
 class _Summary extends StatelessWidget {
-  const _Summary({required this.state});
+  const _Summary({
+    required this.state,
+    required this.nextLesson,
+    required this.onOpenLesson,
+  });
 
   final LessonPlayerState state;
+  final Lesson? nextLesson;
+  final void Function(Lesson lesson)? onOpenLesson;
 
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     final lesson = state.lesson;
-    final exercises = [
-      for (final s in lesson.sections) ...s.blocks.whereType<ExerciseBlock>(),
-    ];
+    final exercises = lesson.exercises;
+    final next = nextLesson;
+    final open = onOpenLesson;
+    final canOpenNext = next != null && open != null;
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
@@ -245,10 +270,24 @@ class _Summary extends StatelessWidget {
         for (final r in lesson.references)
           Text('${r.title}: ${r.url}', style: text.bodySmall),
         const SizedBox(height: 24),
-        FilledButton(
-          onPressed: () => Navigator.of(context).maybePop(),
-          child: const Text('Back to lessons'),
-        ),
+        if (canOpenNext) ...[
+          FilledButton(
+            onPressed: () => open(next),
+            child: Text(
+              'Next lesson: ${next.title}',
+              textAlign: TextAlign.center,
+            ),
+          ),
+          const SizedBox(height: 8),
+          OutlinedButton(
+            onPressed: () => Navigator.of(context).maybePop(),
+            child: const Text('Back to lessons'),
+          ),
+        ] else
+          FilledButton(
+            onPressed: () => Navigator.of(context).maybePop(),
+            child: const Text('Back to lessons'),
+          ),
         TextButton(
           onPressed: context.read<LessonPlayerCubit>().reviewFromStart,
           child: const Text('Review this lesson'),

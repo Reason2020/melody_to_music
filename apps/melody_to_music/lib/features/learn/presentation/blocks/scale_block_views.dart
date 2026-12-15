@@ -7,8 +7,9 @@ import 'package:music_theory/music_theory.dart';
 import '../../../../shared/music_ui/lesson_keyboard.dart';
 import '../../../../shared/music_ui/piano_keyboard/piano_keyboard.dart';
 
-/// Tap a scale to hear it go up and see its notes, degree numbers and step
-/// pattern. Everything shown comes from the theory engine.
+/// Tap a scale to hear it go up (and come down again, if it uses other notes
+/// on the way down) and see its notes, degree numbers and step pattern.
+/// Everything shown comes from the theory engine.
 class ScaleDemoView extends StatefulWidget {
   const ScaleDemoView(this.block, {super.key});
 
@@ -39,7 +40,10 @@ class _ScaleDemoViewState extends State<ScaleDemoView> {
     if (!audio.isReady) return;
     _playback?.cancel();
     _playback = audio.schedule([
-      for (final (i, note) in scale.ascending().indexed)
+      for (final (i, note) in [
+        ...scale.ascending(),
+        if (scale.type.differsDescending) ...scale.descending().skip(1),
+      ].indexed)
         ScheduledNote(
           midi: note.midi,
           offset: _noteLength * i,
@@ -95,6 +99,11 @@ class _ScaleDemoViewState extends State<ScaleDemoView> {
               Text(noteNames(selected), style: text.titleMedium),
               const SizedBox(height: 4),
               Text('Steps: ${stepPattern(selected)}'),
+              if (selected.type.differsDescending)
+                Text(
+                  'Coming down: '
+                  '${selected.descending().map((n) => n.displayName).join(' ')}',
+                ),
             ],
           ],
         ),

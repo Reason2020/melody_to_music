@@ -168,9 +168,13 @@ final class HearChordQuestion extends ChoiceQuestion {
   @override
   AnswerFeedback choose(int index) {
     final third = chord.intervals[1];
+    final seventh = chord.type.family == ChordFamily.seventh
+        ? chord.intervals[3]
+        : null;
     final hint =
         'Its ${chord.type.toneName(1)} is a ${third.fullName} '
-        '(${third.semitones} semitones) above the root.';
+        '(${third.semitones} semitones) above the root'
+        '${seventh == null ? '' : ', and its 7th is a ${seventh.fullName} (${seventh.semitones})'}.';
     return choices[index] == chord.type
         ? AnswerFeedback(
             correct: true,
@@ -180,7 +184,8 @@ final class HearChordQuestion extends ChoiceQuestion {
             correct: false,
             message:
                 'It was ${_article(chord.type.name)} ${chord.type.name}. '
-                '$hint Play it again and listen to the middle note.',
+                '$hint Play it again and listen to the '
+                '${seventh == null ? 'middle note' : '3rd and the top note'}.',
           );
   }
 }

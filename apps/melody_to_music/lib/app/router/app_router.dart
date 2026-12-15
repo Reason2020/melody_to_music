@@ -1,10 +1,12 @@
 import 'package:audio_engine/audio_engine.dart';
 import 'package:curriculum/curriculum.dart';
+import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../features/dev/audio_lab/audio_lab_page.dart';
+import '../../features/learn/application/lesson_catalog_cubit.dart';
 import '../../features/learn/application/lesson_player_cubit.dart';
 import '../../features/learn/domain/progress_repository.dart';
 import '../../features/learn/presentation/learn_page.dart';
@@ -17,6 +19,8 @@ import '../../features/playground/keyboard_explorer/application/keyboard_explore
 import '../../features/playground/keyboard_explorer/presentation/keyboard_explorer_page.dart';
 import '../../features/playground/presentation/playground_page.dart';
 import '../../features/playground/progression_explorer/application/progression_explorer_cubit.dart';
+import '../../features/playground/progression_explorer/application/saved_progressions_cubit.dart';
+import '../../features/playground/progression_explorer/domain/saved_progression_repository.dart';
 import '../../features/playground/progression_explorer/presentation/progression_explorer_page.dart';
 import '../../features/playground/scale_explorer/application/scale_explorer_cubit.dart';
 import '../../features/playground/scale_explorer/presentation/scale_explorer_page.dart';
@@ -61,8 +65,16 @@ GoRouter createAppRouter() {
                           create: (_) => LessonPlayerCubit(
                             lesson: lesson,
                             repository: getIt<ProgressRepository>(),
+                            onProgress: context
+                                .read<LessonCatalogCubit>()
+                                .update,
                           ),
-                          child: const LessonPage(),
+                          child: LessonPage(
+                            nextLesson: Curriculum.after(lesson),
+                            onOpenLesson: (next) => context.pushReplacement(
+                              AppRoutes.lesson(next.id),
+                            ),
+                          ),
                         ),
                       );
                     },
@@ -114,18 +126,28 @@ GoRouter createAppRouter() {
                   GoRoute(
                     path: 'progressions',
                     parentNavigatorKey: rootKey,
-                    builder: (context, state) => BlocProvider(
-                      create: (_) =>
-                          ProgressionExplorerCubit(getIt<AudioEngine>()),
+                    builder: (context, state) => MultiBlocProvider(
+                      providers: [
+                        BlocProvider(
+                          create: (_) =>
+                              ProgressionExplorerCubit(getIt<AudioEngine>()),
+                        ),
+                        BlocProvider(
+                          create: (_) => SavedProgressionsCubit(
+                            getIt<SavedProgressionRepository>(),
+                          ),
+                        ),
+                      ],
                       child: const ProgressionExplorerPage(),
                     ),
                   ),
-                  GoRoute(
-                    path: 'audio-lab',
-                    parentNavigatorKey: rootKey,
-                    builder: (context, state) =>
-                        AudioLabPage(engine: getIt<AudioEngine>()),
-                  ),
+                  if (!kReleaseMode)
+                    GoRoute(
+                      path: 'audio-lab',
+                      parentNavigatorKey: rootKey,
+                      builder: (context, state) =>
+                          AudioLabPage(engine: getIt<AudioEngine>()),
+                    ),
                 ],
               ),
             ],

@@ -1,9 +1,12 @@
 import 'package:audio_engine/audio_engine.dart';
 import 'package:get_it/get_it.dart';
 
+import '../../core/database/app_database.dart';
 import '../../features/learn/data/key_value_store.dart';
 import '../../features/learn/data/local_progress_repository.dart';
 import '../../features/learn/domain/progress_repository.dart';
+import '../../features/playground/progression_explorer/data/drift_saved_progression_repository.dart';
+import '../../features/playground/progression_explorer/domain/saved_progression_repository.dart';
 
 /// The app-wide service locator.
 ///
@@ -21,5 +24,12 @@ void configureDependencies() {
     ..registerLazySingleton<KeyValueStore>(SharedPreferencesStore.new)
     ..registerLazySingleton<ProgressRepository>(
       () => LocalProgressRepository(getIt<KeyValueStore>()),
+    )
+    ..registerLazySingleton<AppDatabase>(
+      AppDatabase.new,
+      dispose: (db) => db.close(),
+    )
+    ..registerLazySingleton<SavedProgressionRepository>(
+      () => DriftSavedProgressionRepository(getIt<AppDatabase>()),
     );
 }

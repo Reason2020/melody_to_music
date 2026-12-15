@@ -129,9 +129,12 @@ String explainNumeral(RomanNumeral numeral, MusicalKey key) {
   final position = numeral.inversion == 0
       ? ''
       : ' In ${chord.inversionName} it gets the figure ${numeral.figure}.';
+  // In minor, lower-case vi° and vii° stand on the raised degrees.
+  final raised = key.scale.contains(chord.root) ? '' : 'raised ';
   return '${chord.symbol} (${_names(chord)}) is ${_article(chord.type.name)} '
       '${chord.type.name} on ${chord.root.displayName}, the '
-      '${degreeOrdinal(numeral.degree)} degree of ${key.name}. Its numeral is '
+      '$raised${degreeOrdinal(numeral.degree)} degree of ${key.name}. Its '
+      'numeral is '
       '$numberWord, $caseWord$mark: ${numeral.numeral}.$position';
 }
 
@@ -152,7 +155,7 @@ String explainFunction(RomanNumeral numeral, MusicalKey key) {
     HarmonicFunction.dominant =>
       '$name contains the leading tone, ${_leadingTone(key).displayName}, '
           'which pulls up to the tonic: it creates tension that wants to '
-          'resolve to I (dominant).',
+          'resolve to ${key.mode == KeyMode.major ? 'I' : 'i'} (dominant).',
     null => '$name has no single usual function.',
   };
 }
@@ -160,14 +163,23 @@ String explainFunction(RomanNumeral numeral, MusicalKey key) {
 /// The leading tone: a semitone below the tonic (raised 7th in minor).
 Note _leadingTone(MusicalKey key) => key.tonic.transpose(Interval.majorSeventh);
 
-/// What a cadence is and how it sounds.
-String explainCadence(Cadence cadence) => switch (cadence) {
-  Cadence.authentic => 'V goes to I: the strongest ending, it sounds finished.',
-  Cadence.half => 'The phrase stops on V: it sounds open, like a question.',
-  Cadence.plagal => 'IV goes to I: a gentle ending, the "amen" of hymns.',
-  Cadence.deceptive =>
-    'V goes to vi instead of I: the ear expects home and gets a surprise.',
-};
+/// What a cadence is and how it sounds, with the numerals of [mode] (in minor
+/// the tonic is i, the subdominant iv and the submediant VI).
+String explainCadence(Cadence cadence, {KeyMode mode = KeyMode.major}) {
+  final (one, four, six) = mode == KeyMode.major
+      ? ('I', 'IV', 'vi')
+      : ('i', 'iv', 'VI');
+  return switch (cadence) {
+    Cadence.authentic =>
+      'V goes to $one: the strongest ending, it sounds finished.',
+    Cadence.half => 'The phrase stops on V: it sounds open, like a question.',
+    Cadence.plagal =>
+      '$four goes to $one: a gentle ending, the "amen" of hymns.',
+    Cadence.deceptive =>
+      'V goes to $six instead of $one: the ear expects home and gets a '
+          'surprise.',
+  };
+}
 
 String _article(String word) =>
     'aeiou'.contains(word[0].toLowerCase()) ? 'an' : 'a';
