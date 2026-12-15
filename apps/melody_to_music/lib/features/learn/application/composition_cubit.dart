@@ -21,15 +21,24 @@ final class CompositionState extends Equatable {
 }
 
 /// A tiny composition task: collect notes, check them against the rules, play
-/// them back.
+/// them back, over [backing] chords if there are any.
 class CompositionCubit extends Cubit<CompositionState> {
-  CompositionCubit(this.rules, this._audio) : super(const CompositionState());
+  CompositionCubit(this.rules, this._audio, {this.backing = const []})
+    : super(const CompositionState());
 
   final List<MelodyRule> rules;
   final AudioEngine _audio;
+
+  /// Chords (MIDI notes) played under the melody, one per note. They sound
+  /// an octave lower than written so the melody stands out.
+  final List<List<int>> backing;
   ScheduledPlayback? _playback;
 
   static const noteLength = Duration(milliseconds: 450);
+
+  /// Note length when there are chords underneath: slower, so each chord can
+  /// be heard.
+  static const backedNoteLength = Duration(milliseconds: 900);
 
   void addNote(int midi) => emit(
     CompositionState(notes: [...state.notes, midi], succeeded: state.succeeded),
@@ -64,9 +73,18 @@ class CompositionCubit extends Cubit<CompositionState> {
   void play() {
     if (state.notes.isEmpty || !_audio.isReady) return;
     _playback?.cancel();
+    final length = backing.isEmpty ? noteLength : backedNoteLength;
     _playback = _audio.schedule([
       for (final (i, midi) in state.notes.indexed)
-        ScheduledNote(midi: midi, offset: noteLength * i, duration: noteLength),
+        ScheduledNote(midi: midi, offset: length * i, duration: length),
+      for (final (i, chord) in backing.take(state.notes.length).indexed)
+        for (final midi in chord)
+          ScheduledNote(
+            midi: midi - 12,
+            offset: length * i,
+            duration: length,
+            velocity: 0.5,
+          ),
     ]);
   }
 

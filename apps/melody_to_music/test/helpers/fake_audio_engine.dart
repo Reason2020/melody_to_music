@@ -3,6 +3,9 @@ import 'package:audio_engine/audio_engine.dart';
 /// Records what would be played instead of making sound.
 class FakeAudioEngine implements AudioEngine {
   final List<String> log = [];
+
+  /// Every batch passed to [schedule], in order.
+  final List<List<ScheduledNote>> scheduled = [];
   bool _ready = false;
   int _nextVoice = 1;
   final Map<VoiceId, int> _voices = {};
@@ -34,6 +37,7 @@ class FakeAudioEngine implements AudioEngine {
   @override
   ScheduledPlayback schedule(List<ScheduledNote> notes) {
     log.add('schedule ${notes.length}');
+    scheduled.add(notes);
     return _NoPlayback();
   }
 

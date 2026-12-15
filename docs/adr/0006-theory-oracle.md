@@ -23,3 +23,10 @@ misunderstanding can end up in both the code and the tests.
   any result whose name does not match its own semitone count.
 
 Both only affect spellings far beyond anything taught.
+
+- When naming a chord in a minor key, `romanNumeralFromChord` writes the
+  subtonic and submediant as ♭VII and ♭VI and adds accidentals to some figures
+  (vii°♯6/3), and it reports seventh-chord figures in expanded form
+  (viio♭7/5/3). Only triads it names without accidentals are used as fixtures;
+  the rest are hand-tested (`harmony_test`). Its *spelling* of Roman numerals
+  follows the same Kostka/Payne convention as the engine and is used in full.

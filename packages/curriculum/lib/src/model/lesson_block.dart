@@ -145,6 +145,73 @@ final class ChordDemoBlock extends LessonBlock {
   final int lastMidi;
 }
 
+/// A key named by its spelled tonic and mode, e.g. `KeyRef('G4', 'major')`.
+final class KeyRef {
+  const KeyRef(this.tonic, this.mode);
+
+  /// Spelled tonic with octave; chords are built from it upward.
+  final String tonic;
+
+  /// 'major' or 'minor'.
+  final String mode;
+
+  /// The key, built by the theory engine.
+  MusicalKey get key =>
+      MusicalKey(Note.parse(tonic), KeyMode.values.byName(mode));
+}
+
+/// A chord progression in a key, written as Roman numerals, e.g.
+/// `ProgressionRef(KeyRef('C4', 'major'), 'I IV V I')`.
+final class ProgressionRef {
+  const ProgressionRef(this.key, this.numerals, {this.label});
+
+  final KeyRef key;
+
+  /// Roman numerals separated by spaces, e.g. 'ii7 V7 I'.
+  final String numerals;
+
+  /// Optional name shown instead of the numerals, e.g. "Authentic cadence".
+  final String? label;
+
+  /// The progression, built by the theory engine.
+  Progression get progression => Progression.parse(key.key, numerals);
+}
+
+/// The seven triads (or seventh chords) of a key: tap one to hear it and see
+/// its Roman numeral, chord symbol, notes and function. Everything shown
+/// comes from the theory engine.
+final class DiatonicChordsBlock extends LessonBlock {
+  const DiatonicChordsBlock({
+    required this.caption,
+    required this.key,
+    this.sevenths = false,
+    required this.firstMidi,
+    required this.lastMidi,
+  });
+
+  final String caption;
+  final KeyRef key;
+  final bool sevenths;
+  final int firstMidi;
+  final int lastMidi;
+}
+
+/// Progressions to choose from: tap one to hear its chords in turn, shown on
+/// the keyboard with numerals, symbols, functions and the cadence.
+final class ProgressionDemoBlock extends LessonBlock {
+  const ProgressionDemoBlock({
+    required this.caption,
+    required this.progressions,
+    required this.firstMidi,
+    required this.lastMidi,
+  });
+
+  final String caption;
+  final List<ProgressionRef> progressions;
+  final int firstMidi;
+  final int lastMidi;
+}
+
 /// "Find and play every C": done when every target key has been played.
 /// Wrong keys simply sound; there is no penalty.
 final class KeyboardTaskBlock extends LessonBlock {
@@ -204,6 +271,7 @@ final class CompositionBlock extends LessonBlock {
     required this.firstMidi,
     required this.lastMidi,
     required this.successMessage,
+    this.backing,
   });
 
   final String instruction;
@@ -211,6 +279,9 @@ final class CompositionBlock extends LessonBlock {
   final int firstMidi;
   final int lastMidi;
   final String successMessage;
+
+  /// Chords played under the melody on playback, one per melody note.
+  final ProgressionRef? backing;
 
   @override
   bool get requiresCompletion => true;

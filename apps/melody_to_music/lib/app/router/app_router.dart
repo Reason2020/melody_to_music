@@ -16,6 +16,8 @@ import '../../features/playground/interval_explorer/presentation/interval_explor
 import '../../features/playground/keyboard_explorer/application/keyboard_explorer_cubit.dart';
 import '../../features/playground/keyboard_explorer/presentation/keyboard_explorer_page.dart';
 import '../../features/playground/presentation/playground_page.dart';
+import '../../features/playground/progression_explorer/application/progression_explorer_cubit.dart';
+import '../../features/playground/progression_explorer/presentation/progression_explorer_page.dart';
 import '../../features/playground/scale_explorer/application/scale_explorer_cubit.dart';
 import '../../features/playground/scale_explorer/presentation/scale_explorer_page.dart';
 import '../../features/progress/presentation/progress_page.dart';
@@ -107,6 +109,15 @@ GoRouter createAppRouter() {
                     builder: (context, state) => BlocProvider(
                       create: (_) => ChordExplorerCubit(getIt<AudioEngine>()),
                       child: const ChordExplorerPage(),
+                    ),
+                  ),
+                  GoRoute(
+                    path: 'progressions',
+                    parentNavigatorKey: rootKey,
+                    builder: (context, state) => BlocProvider(
+                      create: (_) =>
+                          ProgressionExplorerCubit(getIt<AudioEngine>()),
+                      child: const ProgressionExplorerPage(),
                     ),
                   ),
                   GoRoute(

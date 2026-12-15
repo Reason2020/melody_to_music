@@ -246,6 +246,49 @@ final class UsesEveryChordTone extends MelodyRule {
   }
 }
 
+/// One note per chord of [numerals] in [key], each a tone of its chord
+/// (checked by sound, any octave): a melody that fits the progression.
+final class FitsProgression extends MelodyRule {
+  const FitsProgression(this.tonic, this.mode, this.numerals);
+
+  /// Spelled tonic, e.g. 'C4'; [mode] is 'major' or 'minor'.
+  final String tonic;
+  final String mode;
+
+  /// Roman numerals separated by spaces, e.g. 'I IV V I'.
+  final String numerals;
+
+  Progression get progression => Progression.parse(
+    MusicalKey(Note.parse(tonic), KeyMode.values.byName(mode)),
+    numerals,
+  );
+
+  @override
+  String get description {
+    final p = progression;
+    return 'Play one note for each chord of ${p.symbol} '
+        '(${p.chordSymbols}), each a note of its chord.';
+  }
+
+  @override
+  String? problemWith(List<int> melody) {
+    final chords = progression.chords;
+    for (var i = 0; i < melody.length && i < chords.length; i++) {
+      final c = chords[i];
+      if (!c.pitchClasses.contains(PitchClass(melody[i]))) {
+        final names = c.tones.map((n) => n.displayName).join(' ');
+        return 'Note ${i + 1} (${Note.fromMidi(melody[i]).displayName}) is '
+            'not in ${c.symbol}. Its notes are $names.';
+      }
+    }
+    if (melody.length != chords.length) {
+      return 'Play exactly ${chords.length} notes, one per chord '
+          '(you have ${melody.length}).';
+    }
+    return null;
+  }
+}
+
 bool _isNatural(Note note, NoteLetter letter) =>
     note.letter == letter && note.accidental == Accidental.natural;
 

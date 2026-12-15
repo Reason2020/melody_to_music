@@ -175,4 +175,95 @@ void main() {
       });
     }
   });
+  MusicalKey keyOf(Map<String, Object?> c) => MusicalKey(
+    Note.parse('${c['tonic']}4'),
+    KeyMode.values.byName(c['mode']! as String),
+  );
+
+  group('oracle: keys', () {
+    final cases = loadCases('keys.json');
+
+    // 21 tonics (≤ one accidental) × 2 modes.
+    test('has cases', () => expect(cases, hasLength(42)));
+
+    for (final c in cases) {
+      test('${c['tonic']} ${c['mode']}', () {
+        final key = keyOf(c);
+        expect(key.signatureCount, c['sharps']);
+        final r = key.relative.tonic;
+        expect('${r.letter.symbol}${r.accidental.ascii}', c['relative']);
+        // The relative key shares the signature.
+        expect(key.relative.signatureCount, key.signatureCount);
+        expect(key.relative.relative, key);
+      });
+    }
+  });
+
+  group('oracle: Roman numerals in a key', () {
+    final cases = loadCases('roman_numerals.json');
+
+    // 42 keys × every diatonic numeral in every inversion and the applied
+    // chords V, V6, V7, V65, V42, vii°, vii°7, vii°65 (and viiø7 of major
+    // targets) of every tonicizable triad.
+    test('has cases', () => expect(cases, hasLength(4746)));
+
+    for (final c in cases) {
+      final notes = (c['notes'] as List<Object?>?)?.cast<String>();
+      test('${c['numeral']} in ${c['tonic']} ${c['mode']}', () {
+        final key = keyOf(c);
+        final numeral = RomanNumeral.parse(c['numeral']! as String);
+        expect(numeral.symbol, c['numeral']);
+        if (notes == null) {
+          expect(
+            () => numeral.chordIn(key),
+            throwsA(isA<SpellingOutOfRangeException>()),
+          );
+          return;
+        }
+        final chord = numeral.chordIn(key);
+        expect([
+          for (final n in chord.notes)
+            '${n.letter.symbol}${n.accidental.ascii}',
+        ], notes);
+        final root = chord.root;
+        expect('${root.letter.symbol}${root.accidental.ascii}', c['root']);
+        expect(chord.inversion, c['inversion']);
+        // The root lies in the octave from the tonic up.
+        expect(
+          root.staffPosition - key.tonic.staffPosition,
+          inInclusiveRange(0, 6),
+        );
+        // Reading the chord back in the key finds the same numeral, unless
+        // an applied chord is also a chord of the key (V/IV = I in major,
+        // V/VII = IV in minor): then only the diatonic reading is given.
+        final readings = RomanNumeral.identify(chord, key);
+        if (!readings.contains(numeral)) {
+          expect(numeral.isApplied, isTrue, reason: '$readings');
+          expect(readings, isNotEmpty);
+          for (final r in readings) {
+            expect(r.isApplied, isFalse);
+            expect(r.chordIn(key).notes, chord.notes);
+          }
+        }
+      });
+    }
+  });
+
+  group('oracle: naming a triad in a key', () {
+    final cases = loadCases('roman_identification.json');
+
+    test('has cases', () => expect(cases, hasLength(987)));
+
+    for (final c in cases) {
+      final notes = [
+        for (final n in (c['notes']! as List<Object?>).cast<String>())
+          Note.parse(n),
+      ];
+      test('${c['notes']} in ${c['tonic']} ${c['mode']} = ${c['numeral']}', () {
+        final key = keyOf(c);
+        final chord = Chord.identify(notes).single;
+        expect(RomanNumeral.identify(chord, key).first.symbol, c['numeral']);
+      });
+    }
+  });
 }

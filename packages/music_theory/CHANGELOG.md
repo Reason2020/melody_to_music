@@ -8,3 +8,8 @@
   dominant, minor, half-diminished, diminished and minor-major sevenths. Spelled
   tones, inversions (close position), lead-sheet symbols, identification from
   spelled notes, matching by sound for keyboard input.
+- Harmony: keys (`MusicalKey`, major and minor; signature, relative and
+  parallel keys), Roman numerals (`RomanNumeral`: Kostka/Payne notation,
+  figured-bass inversions, applied V/vii° chords, parsing, spelling in a key,
+  identification from a chord), the chords of a key (all three minor forms),
+  harmonic function as a tendency model, cadences, `Progression`.

@@ -1,0 +1,260 @@
+{
+ "meta": {
+  "generator": "music21",
+  "music21Version": "10.5.2"
+ },
+ "cases": [
+  {
+   "tonic": "Cb",
+   "mode": "major",
+   "sharps": -7,
+   "relative": "Ab"
+  },
+  {
+   "tonic": "Cb",
+   "mode": "minor",
+   "sharps": -10,
+   "relative": "Ebb"
+  },
+  {
+   "tonic": "C",
+   "mode": "major",
+   "sharps": 0,
+   "relative": "A"
+  },
+  {
+   "tonic": "C",
+   "mode": "minor",
+   "sharps": -3,
+   "relative": "Eb"
+  },
+  {
+   "tonic": "C#",
+   "mode": "major",
+   "sharps": 7,
+   "relative": "A#"
+  },
+  {
+   "tonic": "C#",
+   "mode": "minor",
+   "sharps": 4,
+   "relative": "E"
+  },
+  {
+   "tonic": "Db",
+   "mode": "major",
+   "sharps": -5,
+   "relative": "Bb"
+  },
+  {
+   "tonic": "Db",
+   "mode": "minor",
+   "sharps": -8,
+   "relative": "Fb"
+  },
+  {
+   "tonic": "D",
+   "mode": "major",
+   "sharps": 2,
+   "relative": "B"
+  },
+  {
+   "tonic": "D",
+   "mode": "minor",
+   "sharps": -1,
+   "relative": "F"
+  },
+  {
+   "tonic": "D#",
+   "mode": "major",
+   "sharps": 9,
+   "relative": "B#"
+  },
+  {
+   "tonic": "D#",
+   "mode": "minor",
+   "sharps": 6,
+   "relative": "F#"
+  },
+  {
+   "tonic": "Eb",
+   "mode": "major",
+   "sharps": -3,
+   "relative": "C"
+  },
+  {
+   "tonic": "Eb",
+   "mode": "minor",
+   "sharps": -6,
+   "relative": "Gb"
+  },
+  {
+   "tonic": "E",
+   "mode": "major",
+   "sharps": 4,
+   "relative": "C#"
+  },
+  {
+   "tonic": "E",
+   "mode": "minor",
+   "sharps": 1,
+   "relative": "G"
+  },
+  {
+   "tonic": "E#",
+   "mode": "major",
+   "sharps": 11,
+   "relative": "C##"
+  },
+  {
+   "tonic": "E#",
+   "mode": "minor",
+   "sharps": 8,
+   "relative": "G#"
+  },
+  {
+   "tonic": "Fb",
+   "mode": "major",
+   "sharps": -8,
+   "relative": "Db"
+  },
+  {
+   "tonic": "Fb",
+   "mode": "minor",
+   "sharps": -11,
+   "relative": "Abb"
+  },
+  {
+   "tonic": "F",
+   "mode": "major",
+   "sharps": -1,
+   "relative": "D"
+  },
+  {
+   "tonic": "F",
+   "mode": "minor",
+   "sharps": -4,
+   "relative": "Ab"
+  },
+  {
+   "tonic": "F#",
+   "mode": "major",
+   "sharps": 6,
+   "relative": "D#"
+  },
+  {
+   "tonic": "F#",
+   "mode": "minor",
+   "sharps": 3,
+   "relative": "A"
+  },
+  {
+   "tonic": "Gb",
+   "mode": "major",
+   "sharps": -6,
+   "relative": "Eb"
+  },
+  {
+   "tonic": "Gb",
+   "mode": "minor",
+   "sharps": -9,
+   "relative": "Bbb"
+  },
+  {
+   "tonic": "G",
+   "mode": "major",
+   "sharps": 1,
+   "relative": "E"
+  },
+  {
+   "tonic": "G",
+   "mode": "minor",
+   "sharps": -2,
+   "relative": "Bb"
+  },
+  {
+   "tonic": "G#",
+   "mode": "major",
+   "sharps": 8,
+   "relative": "E#"
+  },
+  {
+   "tonic": "G#",
+   "mode": "minor",
+   "sharps": 5,
+   "relative": "B"
+  },
+  {
+   "tonic": "Ab",
+   "mode": "major",
+   "sharps": -4,
+   "relative": "F"
+  },
+  {
+   "tonic": "Ab",
+   "mode": "minor",
+   "sharps": -7,
+   "relative": "Cb"
+  },
+  {
+   "tonic": "A",
+   "mode": "major",
+   "sharps": 3,
+   "relative": "F#"
+  },
+  {
+   "tonic": "A",
+   "mode": "minor",
+   "sharps": 0,
+   "relative": "C"
+  },
+  {
+   "tonic": "A#",
+   "mode": "major",
+   "sharps": 10,
+   "relative": "F##"
+  },
+  {
+   "tonic": "A#",
+   "mode": "minor",
+   "sharps": 7,
+   "relative": "C#"
+  },
+  {
+   "tonic": "Bb",
+   "mode": "major",
+   "sharps": -2,
+   "relative": "G"
+  },
+  {
+   "tonic": "Bb",
+   "mode": "minor",
+   "sharps": -5,
+   "relative": "Db"
+  },
+  {
+   "tonic": "B",
+   "mode": "major",
+   "sharps": 5,
+   "relative": "G#"
+  },
+  {
+   "tonic": "B",
+   "mode": "minor",
+   "sharps": 2,
+   "relative": "D"
+  },
+  {
+   "tonic": "B#",
+   "mode": "major",
+   "sharps": 12,
+   "relative": "G##"
+  },
+  {
+   "tonic": "B#",
+   "mode": "minor",
+   "sharps": 9,
+   "relative": "D#"
+  }
+ ]
+}

@@ -16,6 +16,7 @@ import '../../application/quiz_cubit.dart';
 import '../../domain/lesson_progress.dart';
 import 'chord_block_views.dart';
 import 'interval_block_views.dart';
+import 'progression_block_views.dart';
 import 'scale_block_views.dart';
 
 /// Builds the view for any lesson block.
@@ -50,6 +51,8 @@ class LessonBlockView extends StatelessWidget {
       final IntervalTableBlock b => IntervalTableView(b),
       final ScaleDemoBlock b => ScaleDemoView(b),
       final ChordDemoBlock b => ChordDemoView(b),
+      final DiatonicChordsBlock b => DiatonicChordsView(b),
+      final ProgressionDemoBlock b => ProgressionDemoView(b),
     };
   }
 }
@@ -347,7 +350,7 @@ class _ExerciseViewState extends State<_ExerciseView> {
                     Expanded(
                       child: Text(question.prompt, style: text.titleMedium),
                     ),
-                    if (question.sound.isNotEmpty)
+                    if (question.hasSound)
                       IconButton.filledTonal(
                         tooltip: hasStarted ? 'Play again' : 'Play',
                         onPressed: cubit.playCurrent,
@@ -546,8 +549,17 @@ class _CompositionView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) =>
-          CompositionCubit(block.rules, context.read<AudioEngine>()),
+      create: (context) => CompositionCubit(
+        block.rules,
+        context.read<AudioEngine>(),
+        backing: switch (block.backing) {
+          final ref? => [
+            for (final chord in voiceProgression(ref.progression.chords))
+              [for (final n in chord) n.midi],
+          ],
+          null => const [],
+        },
+      ),
       child: BlocConsumer<CompositionCubit, CompositionState>(
         listenWhen: (before, after) => !before.succeeded && after.succeeded,
         listener: (_, _) => onCompleted(),

@@ -11,3 +11,15 @@ const List<Reference> fundamentalsReferences = [
     url: 'https://www.musictheory.net/lessons',
   ),
 ];
+
+/// Sources for the harmony lessons.
+const List<Reference> harmonyReferences = [
+  Reference(
+    title: 'Open Music Theory (Gotham et al.): Diatonic harmony',
+    url: 'https://viva.pressbooks.pub/openmusictheory/',
+  ),
+  Reference(
+    title: 'musictheory.net: Diatonic triads, Roman numeral analysis',
+    url: 'https://www.musictheory.net/lessons',
+  ),
+];

@@ -311,4 +311,56 @@ void main() {
       expect(c.state.notes, isEmpty);
     });
   });
+
+  group('M8: progressions in exercises and compositions', () {
+    test('a cadence question plays its chords one after another', () async {
+      final audio = FakeAudioEngine();
+      await audio.initialize();
+      final cubit = ExerciseCubit(
+        const HearCadenceExercise(tonics: ['C4'], count: 2),
+        audio,
+        random: Random(1),
+      )..start();
+      final q = cubit.state.current! as HearCadenceQuestion;
+      final batch = audio.scheduled.single;
+      final notes = q.chordSequence.expand((c) => c).toList();
+      expect([for (final n in batch) n.midi], notes);
+      // Chord i starts at i × chordGap; the last one rings longer.
+      final offsets = {for (final n in batch) n.offset};
+      expect(offsets, {
+        for (var i = 0; i < q.chordSequence.length; i++)
+          ExerciseCubit.chordGap * i,
+      });
+      expect(batch.last.duration, ExerciseCubit.harmonicLength);
+      cubit.playCurrent();
+      expect(audio.scheduled, hasLength(2));
+    });
+
+    test('a composition with backing plays chords under the melody', () async {
+      final audio = FakeAudioEngine();
+      await audio.initialize();
+      final block = [for (final s in chordsInAKey.sections) ...s.blocks]
+          .whereType<CompositionBlock>()
+          .single;
+      final backing = [
+        for (final c in voiceProgression(block.backing!.progression.chords))
+          [for (final n in c) n.midi],
+      ];
+      final cubit = CompositionCubit(block.rules, audio, backing: backing);
+      for (final m in [72, 69, 65, 67, 72]) {
+        cubit.addNote(m);
+      }
+      cubit.check();
+      expect(cubit.state.succeeded, isTrue);
+      final batch = audio.scheduled.single;
+      // 5 melody notes + 5 chords of 4 notes, an octave lower.
+      expect(batch, hasLength(5 + 20));
+      final chordNotes = batch.skip(5).toList();
+      expect(
+        [for (final n in chordNotes.take(4)) n.midi],
+        [for (final m in backing.first) m - 12],
+      );
+      expect(chordNotes.last.offset, CompositionCubit.backedNoteLength * 4);
+    });
+  });
 }

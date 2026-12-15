@@ -65,23 +65,40 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   ScheduledPlayback? _playback;
 
   static const melodicGap = Duration(milliseconds: 700);
+  static const harmonicLength = Duration(milliseconds: 1500);
+
+  /// Time between the chords of a [ExerciseQuestion.chordSequence].
+  static const chordGap = Duration(milliseconds: 900);
 
   /// Plays the first question's sound. Call once the audio engine is ready.
   void start() => playCurrent();
 
+  /// Plays the current question's [ExerciseQuestion.sound], then its
+  /// [ExerciseQuestion.chordSequence].
   void playCurrent() {
     final q = state.current;
-    if (q == null || q.sound.isEmpty || !_audio.isReady) return;
+    if (q == null || !q.hasSound || !_audio.isReady) return;
     _playback?.cancel();
+    final soundLength = q.sound.isEmpty
+        ? Duration.zero
+        : q.harmonic
+        ? harmonicLength
+        : melodicGap * q.sound.length;
+    final chords = q.chordSequence;
     _playback = _audio.schedule([
       for (final (i, midi) in q.sound.indexed)
         ScheduledNote(
           midi: midi,
           offset: q.harmonic ? Duration.zero : melodicGap * i,
-          duration: q.harmonic
-              ? const Duration(milliseconds: 1500)
-              : melodicGap,
+          duration: q.harmonic ? harmonicLength : melodicGap,
         ),
+      for (final (i, chord) in chords.indexed)
+        for (final midi in chord)
+          ScheduledNote(
+            midi: midi,
+            offset: soundLength + chordGap * i,
+            duration: i == chords.length - 1 ? harmonicLength : chordGap,
+          ),
     ]);
   }
 

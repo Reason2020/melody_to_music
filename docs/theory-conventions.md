@@ -83,11 +83,53 @@ mention the alternative when a learner is likely to meet it.
 - Not yet covered: 6th chords (C6 sounds like Am7/C, which is what the engine
   reports), extended chords (9, 11, 13), added-note chords, power chords.
 
+## Harmony (keys, Roman numerals, function, cadences)
+- **Keys** are major or minor. The engine class is `MusicalKey` (Flutter
+  already has a `Key`). The relative minor's tonic is placed a minor 3rd
+  *below* the major tonic (C4 major ↔ A3 minor).
+- **Roman numerals follow Kostka/Payne.** The numeral is the scale degree of
+  the root; **case shows the 3rd** (upper case = major 3rd: I, V, III+; lower
+  case = minor 3rd: ii, vii°). Marks: ° diminished (triad and diminished
+  7th), ø half-diminished, + augmented, M for a major 7th (IM7, IVM7). A
+  plain 7 after upper case is a dominant seventh (V7, IV7), after lower case a
+  minor seventh (ii7).
+- **Figured-bass inversions:** triads 6 and 64; seventh chords 7, 65, 43 and
+  42. "V2" is accepted as input and written V42.
+- **Minor keys use all three forms of the minor scale.** The chords taught
+  are i ii° III iv V VI vii° (and i7 iiø7 IIIM7 iv7 V7 VIM7 vii°7): V and vii°
+  take the harmonic minor's leading tone. The other forms' chords (v, VII,
+  ii, IV, III+, vi°, …) are also recognised. **Degrees 6 and 7 in minor:** a
+  lower-case numeral uses the raised note (vi°, vii° → F♯, G♯ in A minor), an
+  upper-case one the natural note (VI, VII → F, G). music21 uses the same rule
+  for spelling; when *naming* a chord it writes ♭VI/♭VII and adds accidentals
+  to figures (vii°♯6/3), so those cases are hand-tested. We write VII and VI
+  without flats, as Kostka/Payne do.
+- **Applied (secondary) chords:** V, V7, vii°, vii°7 of any major or minor
+  triad of the key except I (major keys: ii iii IV V vi; minor keys: III iv
+  V VI VII); viiø7 only of major triads (Kostka/Payne). The applied chord is
+  spelled as V or vii° in the key of its target, so V7/V in C is D F♯ A C and
+  vii°7/V is F♯ A C E♭.
+- **Naming a chord in a key** goes by spelling. A chord of the key is named as
+  such even when it could also be an applied chord: C E G in C is I, not
+  V/IV. Chords borrowed from the parallel key (A♭ in C major, vii°7 in
+  major) and other chromatic chords get no numeral yet.
+- **Harmonic function is a tendency model**, not a law (Open Music Theory,
+  Kostka/Payne): tonic I, vi, iii; predominant ii, IV; dominant V (major) and
+  vii°. Minor v, the subtonic VII and applied chords have no single function
+  in the engine. Lessons present T → PD → D → T as a common path, not a rule.
+- **Cadences** (from the last two chords, root position): authentic V(7)→I
+  (also vii°→I in any inversion); half = ends on V; plagal IV→I; deceptive
+  V(7)→vi. Perfect vs imperfect authentic needs the melody note, so the engine
+  does not decide it; the lesson explains the difference. Ending on V7 is not
+  counted as a half cadence.
+- **Voicing for playback** (curriculum `voiceProgression`, not the engine —
+  it is a stylistic habit): bass note in C3–B3, all chord tones in close
+  position from C4–B4 in the right hand, each chord the arrangement that moves
+  least from the one before.
+
 ## To be decided in later milestones
-- Roman numerals: case shows quality (I, ii, vii°), ° for diminished, ø for
-  half-diminished, figured-bass inversion symbols — following Kostka/Payne style.
-- Harmonic function (tonic / predominant / dominant) is taught as a tendency
-  model, not an absolute law.
+- Mode mixture (borrowed chords such as ♭VI, iv in major), Neapolitan and
+  augmented sixth chords; cadential 6/4 as a dominant-function chord.
 
 ## References
 - Open Music Theory (Gotham et al.), https://viva.pressbooks.pub/openmusictheory/

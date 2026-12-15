@@ -8,5 +8,6 @@ abstract final class AppRoutes {
   static const String intervals = '/playground/intervals';
   static const String scales = '/playground/scales';
   static const String chords = '/playground/chords';
+  static const String progressions = '/playground/progressions';
   static const String audioLab = '/playground/audio-lab';
 }

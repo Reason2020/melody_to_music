@@ -58,6 +58,18 @@ class PlaygroundPage extends StatelessWidget {
               onTap: () => context.push(AppRoutes.chords),
             ),
           ),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.queue_music),
+              title: const Text('Progressions'),
+              subtitle: const Text(
+                'Build a chord progression in any key: numerals, functions, '
+                'cadences.',
+              ),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push(AppRoutes.progressions),
+            ),
+          ),
           const SizedBox(height: 24),
           ListTile(
             leading: const Icon(Icons.science_outlined),

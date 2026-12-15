@@ -125,6 +125,61 @@ void main() {
         }
       });
 
+      test('diatonic chord demos can be spelled and fit their keyboards', () {
+        for (final block in blocks.whereType<DiatonicChordsBlock>()) {
+          final key = block.key.key;
+          for (final n in block.sevenths ? key.sevenths : key.triads) {
+            for (final note in n.chordIn(key).notes) {
+              expect(
+                note.midi,
+                inInclusiveRange(block.firstMidi, block.lastMidi),
+                reason: '${n.symbol} in ${key.name}',
+              );
+            }
+          }
+        }
+      });
+
+      test('progressions can be spelled and their voicings fit', () {
+        for (final block in blocks.whereType<ProgressionDemoBlock>()) {
+          expect(block.progressions, isNotEmpty);
+          for (final ref in block.progressions) {
+            final p = ref.progression;
+            for (final chord in voiceProgression(p.chords)) {
+              for (final note in chord) {
+                expect(
+                  note.midi,
+                  inInclusiveRange(block.firstMidi, block.lastMidi),
+                  reason: '$p',
+                );
+              }
+            }
+            // A label naming a cadence must be the cadence the engine finds.
+            final label = ref.label;
+            if (label != null) {
+              final named = Cadence.values.where(
+                (c) => c.name.startsWith(label.toLowerCase()),
+              );
+              if (named.isNotEmpty) {
+                expect(p.cadence, named.single, reason: '$p');
+              }
+            }
+          }
+        }
+      });
+
+      test('composition backings match their progression rules', () {
+        for (final block in blocks.whereType<CompositionBlock>()) {
+          final backing = block.backing;
+          if (backing == null) continue;
+          final p = backing.progression;
+          expect(p.chords, isNotEmpty);
+          for (final rule in block.rules.whereType<FitsProgression>()) {
+            expect(rule.progression, p);
+          }
+        }
+      });
+
       test('generated questions fit their keyboards (50 seeds)', () {
         for (final block in blocks.whereType<ExerciseBlock>()) {
           final g = block.generator;
@@ -132,7 +187,11 @@ void main() {
             final questions = g.generate(Random(seed));
             expect(questions, isNotEmpty);
             for (final q in questions) {
-              for (final k in {...q.markedKeys, ...q.sound}) {
+              for (final k in {
+                ...q.markedKeys,
+                ...q.sound,
+                for (final chord in q.chordSequence) ...chord,
+              }) {
                 expect(k, inInclusiveRange(g.firstMidi, g.lastMidi));
               }
               if (q is KeysQuestion) {

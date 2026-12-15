@@ -18,7 +18,9 @@ import music21
 from music21 import chord as m21chord
 from music21 import harmony as m21harmony
 from music21 import interval as m21interval
+from music21 import key as m21key
 from music21 import pitch as m21pitch
+from music21 import roman as m21roman
 from music21 import scale as m21scale
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -303,6 +305,138 @@ def _stack_upward(root: m21pitch.Pitch, pitches) -> list | None:
     return out
 
 
+# Keys whose tonic has at most one accidental, in both modes.
+KEY_TONICS = [(l, a) for l in LETTERS for a in (-1, 0, 1)]
+
+TRIAD_FIGURES = ["", "6", "64"]
+SEVENTH_FIGURES = ["7", "65", "43", "42"]
+
+# Roman numerals (Kostka/Payne style, our spelling) checked in every key.
+# Minor keys use every form of the minor scale (docs/theory-conventions.md).
+MAJOR_NUMERALS = (
+    [t + f for t in ["I", "ii", "iii", "IV", "V", "vi", "vii°"] for f in TRIAD_FIGURES]
+    + [t + f for t in ["IM", "ii", "iii", "IVM", "V", "vi", "viiø"] for f in SEVENTH_FIGURES]
+)
+MINOR_NUMERALS = (
+    [
+        t + f
+        for t in ["i", "ii°", "ii", "III", "III+", "iv", "IV", "v", "V", "VI", "vi°", "VII", "vii°"]
+        for f in TRIAD_FIGURES
+    ]
+    + [
+        t + f
+        for t in ["i", "iiø", "ii", "IIIM", "iv", "IV", "v", "V", "VIM", "viø", "VII", "vii°", "viiø"]
+        for f in SEVENTH_FIGURES
+    ]
+)
+MAJOR_TARGETS = ["ii", "iii", "IV", "V", "vi"]
+MINOR_TARGETS = ["III", "iv", "V", "VI", "VII"]
+APPLIED = ["V", "V6", "V7", "V65", "V42", "vii°", "vii°7", "vii°65", "viiø7"]
+
+
+def _m21_figure(figure: str) -> str:
+    return figure.replace("°", "o")
+
+
+def _key_name(letter: str, alt: int, mode: str) -> str:
+    """music21 key name: upper case tonic for major, lower case for minor."""
+    tonic = f"{letter}{M21_ACC[alt]}"
+    return tonic if mode == "major" else tonic.lower()
+
+
+def keys() -> list[dict]:
+    rows = []
+    for letter, alt in KEY_TONICS:
+        for mode in ("major", "minor"):
+            k = m21key.Key(_key_name(letter, alt, mode))
+            relative = k.relative
+            rows.append(
+                {
+                    "tonic": f"{letter}{ALTERATIONS[alt]}",
+                    "mode": mode,
+                    "sharps": k.sharps,
+                    "relative": to_ours(relative.tonic.name),
+                }
+            )
+    return rows
+
+
+def roman_numerals() -> list[dict]:
+    """The chord each numeral stands for in each key: tones from the bass up
+    (no octaves), root and inversion. None when a tone needs more than a
+    double accidental."""
+    rows = []
+    for letter, alt in KEY_TONICS:
+        for mode in ("major", "minor"):
+            numerals = MAJOR_NUMERALS if mode == "major" else MINOR_NUMERALS
+            targets = MAJOR_TARGETS if mode == "major" else MINOR_TARGETS
+            figures = list(numerals) + [
+                f"{a}/{t}"
+                for t in targets
+                for a in APPLIED
+                # viiø7/x only tonicizes major triads (Kostka/Payne).
+                if not (a.startswith("viiø") and t.islower())
+            ]
+            for figure in figures:
+                rn = m21roman.RomanNumeral(
+                    _m21_figure(figure), _key_name(letter, alt, mode)
+                )
+                names = [_result(p) for p in rn.pitches]
+                notes = None
+                if None not in names:
+                    notes = [n.rstrip("0123456789") for n in names]
+                rows.append(
+                    {
+                        "tonic": f"{letter}{ALTERATIONS[alt]}",
+                        "mode": mode,
+                        "numeral": figure,
+                        "notes": notes,
+                        "root": to_ours(rn.root().name) if notes else None,
+                        "inversion": rn.inversion(),
+                    }
+                )
+    return rows
+
+
+def roman_identification() -> list[dict]:
+    """music21 names each diatonic triad of each key, in every inversion,
+    from its notes alone. Cases where music21 writes a chromatic numeral
+    (e.g. bVII for G B D in A minor, which Kostka/Payne write VII) or adds
+    accidentals to the figure (vii°#63 for vii°6 in minor) are excluded and
+    hand-tested; so are seventh chords, whose figures music21
+    reports in an expanded form (e.g. "viiob753")."""
+    rows = []
+    triads = {
+        "major": ["I", "ii", "iii", "IV", "V", "vi", "vii°"],
+        "minor": ["i", "ii°", "III", "III+", "iv", "IV", "v", "V", "VI", "vi°", "VII", "vii°"],
+    }
+    for letter, alt in KEY_TONICS:
+        for mode in ("major", "minor"):
+            k = m21key.Key(_key_name(letter, alt, mode))
+            for numeral in triads[mode]:
+                for figure in TRIAD_FIGURES:
+                    rn = m21roman.RomanNumeral(_m21_figure(numeral + figure), k)
+                    names = [_result(p) for p in rn.pitches]
+                    if None in names:
+                        continue
+                    found = m21roman.romanNumeralFromChord(
+                        m21chord.Chord(rn.pitches), k
+                    ).figure
+                    # Chromatic numerals (bVII) and figures with accidentals
+                    # (music21 writes vii°#63 for vii°6 in minor).
+                    if any(ch in found for ch in "#b-"):
+                        continue
+                    rows.append(
+                        {
+                            "tonic": f"{letter}{ALTERATIONS[alt]}",
+                            "mode": mode,
+                            "notes": names,
+                            "numeral": found.replace("o", "°"),
+                        }
+                    )
+    return rows
+
+
 def main() -> None:
     meta = {"generator": "music21", "music21Version": music21.__version__}
     write("notes.json", {"meta": meta, "cases": notes()})
@@ -314,6 +448,12 @@ def main() -> None:
     write(
         "chord_identification.json",
         {"meta": meta, "cases": chord_identification()},
+    )
+    write("keys.json", {"meta": meta, "cases": keys()})
+    write("roman_numerals.json", {"meta": meta, "cases": roman_numerals()})
+    write(
+        "roman_identification.json",
+        {"meta": meta, "cases": roman_identification()},
     )
 
 

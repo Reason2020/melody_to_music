@@ -32,6 +32,13 @@ sealed class ExerciseQuestion {
   /// Whether [sound] is played together (harmonic) or one after another.
   bool get harmonic => false;
 
+  /// Chords played one after another when the question appears (and on
+  /// "play again"), e.g. a phrase ending in a cadence. Played after [sound].
+  List<List<int>> get chordSequence => const [];
+
+  /// Whether the question has anything to play.
+  bool get hasSound => sound.isNotEmpty || chordSequence.isNotEmpty;
+
   /// Whether to show the keyboard. Ear-training questions hide it so the
   /// answer is not visible.
   bool get showKeyboard => true;
