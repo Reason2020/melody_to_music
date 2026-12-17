@@ -1,22 +1,48 @@
 import 'package:curriculum/curriculum.dart';
+import 'package:equatable/equatable.dart';
 
-import '../../learn/domain/lesson_progress.dart';
+import 'lesson_progress.dart';
 
 /// Game rewards (XP, levels, stars, badges), worked out from stored lesson
 /// progress. Nothing here is stored, so the rules can change without a
-/// migration and the rewards always agree with the progress.
+/// migration and the rewards always agree with the progress (ADR 0010).
 abstract final class GameRules {
   static const int xpPerStep = 10;
   static const int xpPerLesson = 50;
   static const int xpPerFirstTryAnswer = 5;
 
+  /// Finished steps that still exist in [lesson]. Stored indexes beyond the
+  /// lesson's sections (after a lesson is shortened) are ignored.
+  static int stepsDone(Lesson lesson, LessonProgress progress) => progress
+      .completedSections
+      .where((i) => i >= 0 && i < lesson.sections.length)
+      .length;
+
+  /// Share of steps done, 0–1.
+  static double stepsFraction(Lesson lesson, LessonProgress progress) =>
+      lesson.sections.isEmpty
+      ? 0
+      : stepsDone(lesson, progress) / lesson.sections.length;
+
+  /// "Completed" or "2 of 4 steps done".
+  static String stepsStatus(Lesson lesson, LessonProgress progress) =>
+      progress.isComplete
+      ? 'Completed'
+      : '${stepsDone(lesson, progress)} of ${lesson.sections.length} steps '
+            'done';
+
+  /// "Find the key: 6 of 7 right first time", for each exercise still in the
+  /// lesson that has a score.
+  static List<String> scoreLines(Lesson lesson, LessonProgress progress) => [
+    for (final e in lesson.exercises)
+      if (progress.exerciseScores[e.id] case final s?)
+        '${e.title}: ${s.firstTryCorrect} of ${s.total} right first time',
+  ];
+
   /// XP earned in one lesson: finished steps, completion, and answers right
   /// first time (best score of each exercise still in the lesson).
   static int lessonXp(Lesson lesson, LessonProgress progress) {
-    final steps = progress.completedSections
-        .where((i) => i >= 0 && i < lesson.sections.length)
-        .length;
-    var xp = steps * xpPerStep;
+    var xp = stepsDone(lesson, progress) * xpPerStep;
     if (progress.isComplete) xp += xpPerLesson;
     for (final e in lesson.exercises) {
       final score = progress.exerciseScores[e.id];
@@ -25,9 +51,15 @@ abstract final class GameRules {
     return xp;
   }
 
-  /// 0 until the lesson is complete. Then 1 star, 2 for at least 80 % right
-  /// first time over its exercises, 3 for every exercise scored and perfect.
-  /// A lesson without exercises earns 3 stars when complete.
+  /// Stars for one lesson:
+  /// - 0 until the lesson is complete;
+  /// - 3 when every exercise in the lesson has a score and every answer was
+  ///   right first time (or the lesson has no exercises);
+  /// - 2 when at least 80 % of the *scored* answers were right first time;
+  /// - 1 otherwise, including when no exercise has a score yet.
+  ///
+  /// An exercise without a score (e.g. added after the lesson was finished)
+  /// keeps the lesson below 3 stars but does not count as wrong answers.
   static int lessonStars(Lesson lesson, LessonProgress progress) {
     if (!progress.isComplete) return 0;
     final exercises = lesson.exercises.toList();
@@ -46,12 +78,13 @@ abstract final class GameRules {
     }
     if (total == 0) return 1;
     if (allScored && right == total) return 3;
-    return right / total >= 0.8 ? 2 : 1;
+    // right / total >= 80 %, in integers.
+    return right * 5 >= total * 4 ? 2 : 1;
   }
 }
 
 /// A level and how far the learner is towards the next one.
-final class Level {
+final class Level extends Equatable {
   const Level({
     required this.number,
     required this.title,
@@ -97,27 +130,45 @@ final class Level {
     if (next == null) return 1;
     return ((xp - startXp) / (next - startXp)).clamp(0, 1);
   }
+
+  @override
+  List<Object?> get props => [number, title, startXp, nextXp];
 }
 
-/// An achievement shown in the trophy room.
-final class Achievement {
-  const Achievement({
-    required this.id,
-    required this.title,
-    required this.description,
-    required this.earned,
-  });
+/// The badges a learner can earn. (Not `Badge`: Material has a widget of
+/// that name.)
+enum Award {
+  firstStep('First notes', 'Finish your first lesson step.'),
+  firstLesson('Warmed up', 'Finish a whole lesson.'),
+  perfectExercise(
+    'Sharp ear',
+    'Get every question in an exercise right first time.',
+  ),
+  threeStars('Star performer', 'Earn 3 stars in a lesson.'),
+  halfway('Halfway there', 'Finish half of the lessons.'),
+  maestro('Maestro', 'Finish every lesson.');
 
-  final String id;
+  const Award(this.title, this.description);
+
   final String title;
 
   /// How to earn it.
   final String description;
+}
+
+/// An [Award] and whether it has been earned.
+final class Achievement extends Equatable {
+  const Achievement(this.award, {required this.earned});
+
+  final Award award;
   final bool earned;
+
+  @override
+  List<Object?> get props => [award, earned];
 }
 
 /// Everything the game UI shows, for all lessons.
-final class GameStats {
+final class GameStats extends Equatable {
   const GameStats({
     required this.xp,
     required this.level,
@@ -125,7 +176,7 @@ final class GameStats {
     required this.maxStars,
     required this.lessonsDone,
     required this.lessonCount,
-    required this.badges,
+    required this.achievements,
   });
 
   factory GameStats.from(List<(Lesson, LessonProgress)> lessons) {
@@ -152,6 +203,14 @@ final class GameStats {
       }
     }
     final count = lessons.length;
+    bool earned(Award b) => switch (b) {
+      Award.firstStep => anyStep,
+      Award.firstLesson => done >= 1,
+      Award.perfectExercise => perfectExercise,
+      Award.threeStars => threeStars,
+      Award.halfway => count > 0 && done * 2 >= count,
+      Award.maestro => count > 0 && done == count,
+    };
     return GameStats(
       xp: xp,
       level: Level.forXp(xp),
@@ -159,43 +218,8 @@ final class GameStats {
       maxStars: count * 3,
       lessonsDone: done,
       lessonCount: count,
-      badges: [
-        Achievement(
-          id: 'first-step',
-          title: 'First notes',
-          description: 'Finish your first lesson step.',
-          earned: anyStep,
-        ),
-        Achievement(
-          id: 'first-lesson',
-          title: 'Warmed up',
-          description: 'Finish a whole lesson.',
-          earned: done >= 1,
-        ),
-        Achievement(
-          id: 'perfect-exercise',
-          title: 'Sharp ear',
-          description: 'Get every question in an exercise right first time.',
-          earned: perfectExercise,
-        ),
-        Achievement(
-          id: 'three-stars',
-          title: 'Star performer',
-          description: 'Earn 3 stars in a lesson.',
-          earned: threeStars,
-        ),
-        Achievement(
-          id: 'halfway',
-          title: 'Halfway there',
-          description: 'Finish half of the lessons.',
-          earned: count > 0 && done * 2 >= count,
-        ),
-        Achievement(
-          id: 'maestro',
-          title: 'Maestro',
-          description: 'Finish every lesson.',
-          earned: count > 0 && done == count,
-        ),
+      achievements: [
+        for (final b in Award.values) Achievement(b, earned: earned(b)),
       ],
     );
   }
@@ -206,7 +230,20 @@ final class GameStats {
   final int maxStars;
   final int lessonsDone;
   final int lessonCount;
-  final List<Achievement> badges;
 
-  int get badgesEarned => badges.where((b) => b.earned).length;
+  /// Every badge, in [Award] order.
+  final List<Achievement> achievements;
+
+  int get badgesEarned => achievements.where((a) => a.earned).length;
+
+  @override
+  List<Object?> get props => [
+    xp,
+    level,
+    stars,
+    maxStars,
+    lessonsDone,
+    lessonCount,
+    achievements,
+  ];
 }

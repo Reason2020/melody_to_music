@@ -48,6 +48,13 @@ final class LessonPlayerState extends Equatable {
 
   bool get canContinue => remainingInSection == 0;
 
+  /// Only sections already reached can be revisited: the current one and any
+  /// earlier one, or one whose previous section is finished.
+  bool canGoTo(int index) =>
+      index >= 0 &&
+      index < lesson.sections.length &&
+      (index <= sectionIndex || progress.completedSections.contains(index - 1));
+
   LessonPlayerState copyWith({
     LessonProgress? progress,
     bool? loading,
@@ -156,12 +163,7 @@ class LessonPlayerCubit extends Cubit<LessonPlayerState> {
   }
 
   void goToSection(int index) {
-    if (index < 0 || index >= state.lesson.sections.length) return;
-    // Only sections already reached can be revisited.
-    final reachable =
-        index <= state.sectionIndex ||
-        state.progress.completedSections.contains(index - 1);
-    if (!reachable) return;
+    if (!state.canGoTo(index)) return;
     emit(state.copyWith(sectionIndex: index, finished: false));
   }
 

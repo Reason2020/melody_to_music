@@ -113,4 +113,5 @@ Orchestration:
 M0 foundation ✅ · M1 engine core ✅ · M2 audio ✅ (Android untested) ·
 M3 keyboard ✅ · M4 lesson slice ✅ · M5 intervals ✅ · M6 scales ✅ ·
 M7 chords ✅ · M8 progressions ✅ · M9 lessons + polish ✅ · gamified UI
-(ADR 0010, proposed). Next milestone: not yet chosen ([PRODUCT.md](PRODUCT.md) → Roadmap).
+(ADR 0010, proposed) · M10 rhythm ✅ (docs/milestones/M10-rhythm.md).
+Next: singing input (ADR 0011, proposed) — see [PRODUCT.md](PRODUCT.md) → Roadmap.

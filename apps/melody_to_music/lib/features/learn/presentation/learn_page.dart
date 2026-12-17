@@ -4,9 +4,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/router/app_routes.dart';
 import '../../../app/theme/app_palette.dart';
+import '../../../shared/widgets/about_button.dart';
+import '../../../shared/widgets/app_logo.dart';
 import '../../../shared/widgets/game_widgets.dart';
-import '../../progress/domain/game_stats.dart';
 import '../application/lesson_catalog_cubit.dart';
+import '../domain/game_stats.dart';
+import 'game_hud.dart';
 
 class LearnPage extends StatelessWidget {
   const LearnPage({super.key});
@@ -14,7 +17,11 @@ class LearnPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Learn')),
+      appBar: AppBar(
+        // The logo replaces the tab name; screen readers still hear it.
+        title: const AppLogo(semanticLabel: 'Melody to Music, Learn'),
+        actions: const [AboutButton()],
+      ),
       body: BlocBuilder<LessonCatalogCubit, List<LessonEntry>>(
         builder: (context, entries) {
           final stats = gameStatsOf(entries);
@@ -23,28 +30,9 @@ class LearnPage extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
             children: [
               if (entries.isNotEmpty) ...[
-                PlayerHud(stats: stats),
-                const SizedBox(height: 10),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    StatPill(
-                      icon: Icons.star_rounded,
-                      color: AppPalette.orange,
-                      label: '${stats.stars} of ${stats.maxStars} stars',
-                    ),
-                    StatPill(
-                      icon: Icons.emoji_events_rounded,
-                      color: AppPalette.skyDeep,
-                      label:
-                          '${stats.badgesEarned} '
-                          'badge${stats.badgesEarned == 1 ? '' : 's'}',
-                    ),
-                  ],
-                ),
+                GameHud(stats: stats, showBadges: true),
                 const SizedBox(height: 16),
-                _NextUpCard(entries: entries),
+                _NextUpCard(entries: entries, next: next),
                 const SizedBox(height: 20),
               ],
               for (final (i, entry) in entries.indexed)
@@ -70,22 +58,21 @@ class LearnPage extends StatelessWidget {
 
 /// What to do next: start, continue, or (when all is done) go and play.
 class _NextUpCard extends StatelessWidget {
-  const _NextUpCard({required this.entries});
+  const _NextUpCard({required this.entries, required this.next});
 
   final List<LessonEntry> entries;
+
+  /// [LessonCatalogCubit.nextUp] of [entries]; null when all are done.
+  final LessonEntry? next;
 
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    final next = LessonCatalogCubit.nextUp(entries);
+    final next = this.next;
     final number = next == null ? 0 : entries.indexOf(next) + 1;
     final started = next?.progress.isStarted ?? false;
     const ink = AppPalette.ink;
-    return ChunkyPanel(
-      color: AppPalette.yellow,
-      gradientTo: AppPalette.orange,
-      edge: AppPalette.orangeDeep,
-      padding: const EdgeInsets.all(18),
+    return ChunkyPanel.reward(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -175,12 +162,9 @@ class _PathNode extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
     final p = entry.progress;
-    final sections = entry.lesson.sections.length;
     final stars = GameRules.lessonStars(entry.lesson, p);
-    final status = p.isComplete
-        ? 'Completed'
-        : p.isStarted
-        ? '${p.completedSections.length} of $sections steps done'
+    final status = p.isStarted
+        ? GameRules.stepsStatus(entry.lesson, p)
         : 'Not started';
     final (fill, edge, onFill) = p.isComplete
         ? (AppPalette.orange, AppPalette.orangeDeep, AppPalette.ink)
@@ -238,6 +222,13 @@ class _PathNode extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        // The node's number is drawn, not read; say it here.
+                        Semantics(
+                          label: isNext
+                              ? 'Lesson $number, next up'
+                              : 'Lesson $number',
+                          child: const SizedBox.shrink(),
+                        ),
                         Text(entry.lesson.title, style: text.titleMedium),
                         const SizedBox(height: 2),
                         Text(

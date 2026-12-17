@@ -32,10 +32,22 @@ covers it) · **Planned** (named in an ADR or the conventions file; no code).
   `Note.fromMidi(midi, prefer: …)` for unspelled input (a tapped key). That
   is a documented display convenience.
 - `audio_engine` takes MIDI numbers only. Spelling is the theory engine's job.
-- **Planned:** musical time as integer ticks, PPQ 480, never floating-point
-  beats (ADR 0002). There is no rhythm, duration or meter model yet; playback
-  uses `Duration`s (`ScheduledNote`).
+- Playback in the app still uses fixed `Duration`s (`ScheduledNote`); it
+  moves to the engine's ticks and `Tempo` during M10.
 - **Planned, undesigned:** reading or writing MIDI files.
+
+## Rhythm and meter — Built, Taught (lesson 11, 2/4 3/4 4/4)
+Conventions: `docs/theory-conventions.md` → Rhythm and meter.
+| Concept | Engine | Notes |
+|---|---|---|
+| Ticks | `ticksPerQuarter` = 480 | Integer musical time (ADR 0002); never fractional beats. |
+| Note values, dots, rests | `NoteValue`, `RhythmicValue` (`dotted`), `TimedRest` | American names (`americanName`); British in `britishName`. Single dots only. |
+| Time signatures | `TimeSignature` (`parse('3/4')`, `ticksPerBar`, `beatCount`, `beatValue`, `isCompound`, `positionOf`) | Compound when the top is a multiple of 3 above 3. 3/8 is simple triple (music21 differs). |
+| Tempo | `Tempo(bpm, beat:)`, `Tempo.forMeter` | BPM counts the stated beat (♩. = 60 in 6/8). Whole microseconds, from absolute positions. |
+| Melody in time | `TimedSequence` of `TimedNote` / `TimedRest`; `layoutIn(meter)` → `BarLayout` (`fillOf`, `barlineCrossings`) | A note crossing a barline is reported, not split. |
+- **Planned:** ties, triplets and other tuplets, 32nd notes, uneven grouping
+  (5/8 as 2 + 3). Strong and weak beats are a tendency, taught in lessons,
+  not modelled.
 
 ## Intervals — Built, Taught (lesson 3)
 | Concept | Engine |
@@ -111,8 +123,10 @@ covers it) · **Planned** (named in an ADR or the conventions file; no code).
   These are exercise constraints, not theory claims.
 - Stylistic tendencies (stepwise motion is common; a leap is often followed by
   a step back) are taught as **habits of many styles, never as rules**.
-- **Planned, undesigned:** rhythm, phrases, motifs, harmonisation
-  suggestions. Per ADR 0002, any suggestion heuristics go in a
+- **Built (M10):** compositions can carry a rhythm (`RhythmSpec`) checked by
+  `RhythmRule`s: fills N bars, ends on a long note, uses a value, includes a
+  rest; a note crossing a barline is always reported (no ties yet).
+- **Planned, undesigned:** phrases, motifs, harmonisation suggestions. Per ADR 0002, any suggestion heuristics go in a
   module kept separate from rule-based theory.
 
 ## Classifying a claim (for lessons and code)

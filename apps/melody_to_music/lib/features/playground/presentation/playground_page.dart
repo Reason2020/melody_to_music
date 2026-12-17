@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/router/app_routes.dart';
 import '../../../app/theme/app_palette.dart';
+import '../../../shared/widgets/about_button.dart';
+import '../../../shared/widgets/app_logo.dart';
 
 /// Entry point to the Playground tools. Each milestone adds one.
 class PlaygroundPage extends StatelessWidget {
@@ -12,7 +14,11 @@ class PlaygroundPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Playground')),
+      appBar: AppBar(
+        // The logo replaces the tab name; screen readers still hear it.
+        title: const AppLogo(semanticLabel: 'Melody to Music, Playground'),
+        actions: const [AboutButton()],
+      ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
         children: [
@@ -64,6 +70,16 @@ class PlaygroundPage extends StatelessWidget {
                 'Build and save chord progressions in any key: numerals, '
                 'functions, cadences.',
             onTap: () => context.push(AppRoutes.progressions),
+          ),
+          _ToolCard(
+            icon: Icons.music_note_rounded,
+            color: AppPalette.sky,
+            onColor: AppPalette.navy,
+            title: 'Rhythm',
+            subtitle:
+                'Build a bar from note values and rests; hear it with a '
+                'metronome.',
+            onTap: () => context.push(AppRoutes.rhythm),
           ),
           if (!kReleaseMode) ...[
             const SizedBox(height: 24),

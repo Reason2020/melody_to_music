@@ -6,8 +6,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:melody_to_music/app/app.dart';
 import 'package:melody_to_music/app/di/injection.dart';
 import 'package:melody_to_music/features/learn/application/lesson_catalog_cubit.dart';
+import 'package:melody_to_music/features/learn/domain/game_stats.dart';
 import 'package:melody_to_music/features/learn/domain/lesson_progress.dart';
 import 'package:melody_to_music/features/learn/domain/progress_repository.dart';
+import 'package:melody_to_music/shared/widgets/app_logo.dart';
 
 import '../../helpers/test_dependencies.dart';
 
@@ -15,6 +17,11 @@ LessonProgress finished(Lesson l) => LessonProgress(
   lessonId: l.id,
   completedSections: const {0, 1, 2, 3},
   completedAt: DateTime(2026),
+);
+
+/// The logo at the top of a tab, labelled with the tab's name.
+Finder tabLogo(String tab) => find.byWidgetPredicate(
+  (w) => w is AppLogo && w.semanticLabel == 'Melody to Music, $tab',
 );
 
 void main() {
@@ -107,7 +114,7 @@ void main() {
     await start(tester, [for (final l in lessons) finished(l)]);
     await tester.tap(find.text('Open the Playground'));
     await tester.pumpAndSettle();
-    expect(find.widgetWithText(AppBar, 'Playground'), findsOneWidget);
+    expect(tabLogo('Playground'), findsOneWidget);
   });
 
   testWidgets('Progress shows exercise titles, not ids', (tester) async {
@@ -132,5 +139,46 @@ void main() {
     expect(find.text('2 of 4 steps done'), findsOneWidget);
     expect(find.textContaining(exercise.id), findsNothing);
     expect(find.textContaining('removed-exercise'), findsNothing);
+  });
+
+  testWidgets('a perfect lesson shows 3 stars, its XP, the level and badges', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    final lesson = lessons.first;
+    final perfect = LessonProgress(
+      lessonId: lesson.id,
+      completedSections: const {0, 1, 2, 3},
+      exerciseScores: {
+        for (final e in lesson.exercises)
+          e.id: const ExerciseScore(firstTryCorrect: 5, total: 5),
+      },
+    );
+    await start(tester, [perfect]);
+    await tester.tap(find.widgetWithText(FilledButton, 'Continue'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Finish lesson'));
+    await tester.pumpAndSettle();
+
+    final done = perfect.completed(DateTime(2026));
+    final xp = GameRules.lessonXp(lesson, done);
+    expect(GameRules.lessonStars(lesson, done), 3);
+    expect(
+      find.text('3 of 3 stars · $xp XP earned in this lesson'),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.byType(CloseButton));
+    await tester.pumpAndSettle();
+    final level = Level.forXp(xp);
+    expect(find.text('Level ${level.number} · ${level.title}'), findsOneWidget);
+    // The path row merges its semantics; the stars are part of its label.
+    expect(find.bySemanticsLabel(RegExp('3 of 3 stars')), findsOneWidget);
+
+    await tester.tap(find.text('Progress'));
+    await tester.pumpAndSettle();
+    expect(find.text(Award.perfectExercise.title), findsOneWidget);
+    expect(find.text('Earned'), findsNWidgets(4));
+    semantics.dispose();
   });
 }

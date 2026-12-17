@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme/app_palette.dart';
-import '../../features/progress/domain/game_stats.dart';
 
 /// A rounded, brightly coloured panel with a darker "pressed" edge along the
 /// bottom, like a game tile. Text on it should use [AppPalette.ink] or
@@ -15,6 +14,15 @@ class ChunkyPanel extends StatelessWidget {
     this.padding = const EdgeInsets.all(16),
     this.gradientTo,
   });
+
+  /// The yellow-to-orange panel used for "next up" and rewards.
+  const ChunkyPanel.reward({
+    super.key,
+    required this.child,
+    this.padding = const EdgeInsets.all(18),
+  }) : color = AppPalette.yellow,
+       gradientTo = AppPalette.orange,
+       edge = AppPalette.orangeDeep;
 
   final Color color;
   final Color edge;
@@ -51,54 +59,64 @@ class ChunkyPanel extends StatelessWidget {
   }
 }
 
-/// Level, title and XP towards the next level.
+/// Level, title and XP towards the next level. Takes plain values so shared
+/// UI does not depend on a feature's types.
 class PlayerHud extends StatelessWidget {
-  const PlayerHud({super.key, required this.stats});
+  const PlayerHud({
+    super.key,
+    required this.levelNumber,
+    required this.levelTitle,
+    required this.xp,
+    required this.nextLevelXp,
+    required this.levelProgress,
+  });
 
-  final GameStats stats;
+  final int levelNumber;
+  final String levelTitle;
+  final int xp;
+
+  /// Null at the top level.
+  final int? nextLevelXp;
+
+  /// 0–1 towards the next level.
+  final double levelProgress;
 
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    final level = stats.level;
-    final next = level.nextXp;
+    final next = nextLevelXp;
     return ChunkyPanel(
       color: AppPalette.sky,
       edge: AppPalette.skyDeep,
-      child: DefaultTextStyle.merge(
-        style: const TextStyle(color: AppPalette.navy),
-        child: Row(
-          children: [
-            _LevelMedal(number: level.number),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Level ${level.number} · ${level.title}',
-                    style: text.titleMedium?.copyWith(color: AppPalette.navy),
-                  ),
-                  const SizedBox(height: 8),
-                  LinearProgressIndicator(
-                    semanticsLabel: 'Progress to the next level',
-                    value: level.progress(stats.xp),
-                    minHeight: 12,
-                    color: AppPalette.yellow,
-                    backgroundColor: AppPalette.navy.withValues(alpha: 0.18),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    next == null
-                        ? '${stats.xp} XP · top level'
-                        : '${stats.xp} / $next XP',
-                    style: text.labelLarge?.copyWith(color: AppPalette.navy),
-                  ),
-                ],
-              ),
+      child: Row(
+        children: [
+          _LevelMedal(number: levelNumber),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Level $levelNumber · $levelTitle',
+                  style: text.titleMedium?.copyWith(color: AppPalette.navy),
+                ),
+                const SizedBox(height: 8),
+                LinearProgressIndicator(
+                  semanticsLabel: 'Progress to the next level',
+                  value: levelProgress,
+                  minHeight: 12,
+                  color: AppPalette.yellow,
+                  backgroundColor: AppPalette.navy.withValues(alpha: 0.18),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  next == null ? '$xp XP · top level' : '$xp / $next XP',
+                  style: text.labelLarge?.copyWith(color: AppPalette.navy),
+                ),
+              ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -131,26 +149,36 @@ class _LevelMedal extends StatelessWidget {
   }
 }
 
-/// 0–3 stars, read out as "2 of 3 stars".
+/// 0–3 stars, read out as "2 of 3 stars". Earned stars are filled, the rest
+/// outlined, so the count does not depend on colour alone.
 class StarRow extends StatelessWidget {
   const StarRow({
     super.key,
     required this.stars,
     this.size = 20,
-    this.filledColor = AppPalette.orange,
+    this.filledColor,
     this.emptyColor,
   });
 
   final int stars;
   final double size;
-  final Color filledColor;
 
-  /// Defaults to the theme's outline variant.
+  /// Defaults to a brand orange with at least 3:1 contrast on the theme's
+  /// surfaces.
+  final Color? filledColor;
+
+  /// Defaults to the theme's outline colour (at least 3:1).
   final Color? emptyColor;
 
   @override
   Widget build(BuildContext context) {
-    final empty = emptyColor ?? Theme.of(context).colorScheme.outlineVariant;
+    final scheme = Theme.of(context).colorScheme;
+    final filled =
+        filledColor ??
+        (scheme.brightness == Brightness.dark
+            ? AppPalette.orange
+            : AppPalette.orangeDeep);
+    final empty = emptyColor ?? scheme.outline;
     return Semantics(
       label: '$stars of 3 stars',
       child: ExcludeSemantics(
@@ -161,7 +189,7 @@ class StarRow extends StatelessWidget {
               Icon(
                 i < stars ? Icons.star_rounded : Icons.star_outline_rounded,
                 size: size,
-                color: i < stars ? filledColor : empty,
+                color: i < stars ? filled : empty,
               ),
           ],
         ),

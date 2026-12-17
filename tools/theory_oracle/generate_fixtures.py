@@ -16,12 +16,15 @@ from pathlib import Path
 
 import music21
 from music21 import chord as m21chord
+from music21 import duration as m21duration
 from music21 import harmony as m21harmony
 from music21 import interval as m21interval
 from music21 import key as m21key
+from music21 import meter as m21meter
 from music21 import pitch as m21pitch
 from music21 import roman as m21roman
 from music21 import scale as m21scale
+from music21 import tempo as m21tempo
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 OUT_DIR = REPO_ROOT / "packages" / "music_theory" / "test" / "fixtures"
@@ -437,6 +440,86 @@ def roman_identification() -> list[dict]:
     return rows
 
 
+# Rhythm and meter (docs/theory-conventions.md, "Rhythm and meter").
+PPQ = 480
+NOTE_VALUES = ["whole", "half", "quarter", "eighth", "16th"]
+
+
+def _ticks(quarter_length) -> int:
+    ticks = quarter_length * PPQ
+    if ticks != int(ticks):
+        raise SystemExit(f"{quarter_length} quarters is not a whole number of ticks")
+    return int(ticks)
+
+
+def rhythmic_values() -> list[dict]:
+    """Length in ticks of every note value, plain and single-dotted."""
+    return [
+        {
+            "type": "sixteenth" if t == "16th" else t,
+            "dotted": dots == 1,
+            "ticks": _ticks(m21duration.Duration(type=t, dots=dots).quarterLength),
+        }
+        for t in NOTE_VALUES
+        for dots in (0, 1)
+    ]
+
+
+def time_signatures() -> list[dict]:
+    """Bar length, beats and simple/compound classification. music21 calls
+    3/8 and 3/16 "Other Single" (one dotted beat per bar); we follow
+    Kostka/Payne and Open Music Theory (simple triple), so those are excluded
+    here and hand-tested (time_signature_test)."""
+    rows = []
+    for denominator in (1, 2, 4, 8, 16):
+        for numerator in range(1, 19):
+            if denominator == 1 and numerator > 3 and numerator % 3 == 0:
+                continue  # beat would be a dotted breve: not supported
+            ts = m21meter.TimeSignature(f"{numerator}/{denominator}")
+            kind = ts.classification.split()[0]
+            division = ts.beatDivisionCount
+            if kind == "Other":
+                if numerator == 3:
+                    continue
+                # 1/x: music21 says "Other Single" with a division count of
+                # 1. Its bar and beat match our simple-meter rule; the beat
+                # still divides in two for us, so that field is hand-tested.
+                kind = "Simple"
+                division = None
+            rows.append(
+                {
+                    "signature": f"{numerator}/{denominator}",
+                    "barTicks": _ticks(ts.barDuration.quarterLength),
+                    "beatCount": ts.beatCount,
+                    "beatTicks": _ticks(ts.beatDuration.quarterLength),
+                    "beatDivisionCount": division,
+                    "compound": kind == "Compound",
+                }
+            )
+    return rows
+
+
+def tempi() -> list[dict]:
+    """Seconds from the start to a tick position, from music21's metronome
+    marks (floating point; the engine rounds to whole microseconds)."""
+    referents = {"quarter": 1.0, "dottedQuarter": 1.5, "half": 2.0, "eighth": 0.5}
+    positions = [0, 1, 60, 120, 180, 240, 480, 720, 1440, 1920, 4000, 7777, 96000]
+    rows = []
+    for bpm in (30, 60, 97, 120, 133, 240):
+        for name, ql in referents.items():
+            mm = m21tempo.MetronomeMark(number=bpm, referent=m21duration.Duration(ql))
+            for tick in positions:
+                rows.append(
+                    {
+                        "bpm": bpm,
+                        "beat": name,
+                        "tick": tick,
+                        "seconds": mm.durationToSeconds(tick / PPQ),
+                    }
+                )
+    return rows
+
+
 def main() -> None:
     meta = {"generator": "music21", "music21Version": music21.__version__}
     write("notes.json", {"meta": meta, "cases": notes()})
@@ -455,6 +538,9 @@ def main() -> None:
         "roman_identification.json",
         {"meta": meta, "cases": roman_identification()},
     )
+    write("rhythmic_values.json", {"meta": meta, "cases": rhythmic_values()})
+    write("time_signatures.json", {"meta": meta, "cases": time_signatures()})
+    write("tempi.json", {"meta": meta, "cases": tempi()})
 
 
 if __name__ == "__main__":

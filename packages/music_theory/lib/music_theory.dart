@@ -1,8 +1,8 @@
 /// Pure Dart music theory engine for Melody to Music.
 ///
 /// Conventions (scientific pitch notation, C4 = MIDI 60, A4 = 440 Hz equal
-/// temperament, interval naming) are documented in
-/// docs/theory-conventions.md at the repository root.
+/// temperament, interval naming, rhythm at 480 ticks per quarter note) are
+/// documented in docs/theory-conventions.md at the repository root.
 library;
 
 export 'src/chord/chord.dart';
@@ -20,3 +20,7 @@ export 'src/pitch/note_letter.dart';
 export 'src/pitch/pitch_class.dart';
 export 'src/scale/scale.dart';
 export 'src/scale/scale_type.dart';
+export 'src/time/note_value.dart';
+export 'src/time/tempo.dart';
+export 'src/time/time_signature.dart';
+export 'src/time/timed_sequence.dart';

@@ -50,7 +50,7 @@ cd packages/curriculum   && fvm dart test
 cd packages/audio_engine && fvm flutter test
 cd apps/melody_to_music  && fvm flutter test             # unit, widget, accessibility
 cd apps/melody_to_music  && fvm flutter test test/accessibility_test.dart
-cd apps/melody_to_music  && fvm flutter test integration_test -d macos   # real audio device
+cd apps/melody_to_music  && fvm flutter test integration_test -d macos   # real audio: timing, tuning, rhythm alignment
 ```
 Filter with `--name '<regex>'` or pass a single file.
 
@@ -83,6 +83,18 @@ Fixtures land in `packages/music_theory/test/fixtures/` and are committed.
 `tools/audio_assets/` holds the scripts that prepare and measure the piano
 and metronome samples (`prepare_piano.sh`, `measure_pitch.py`, …). See
 ADR 0007 before changing samples or tuning.
+
+## Logo, splash screens and app icons
+The logo is drawn in code (`LogoPainter` in
+`apps/melody_to_music/lib/shared/widgets/app_logo.dart`). The native launch
+images and app icons for iOS, macOS and Android are rendered from it; after
+changing the logo, regenerate them:
+```sh
+cd apps/melody_to_music && fvm flutter test tool/render_brand_assets_test.dart
+```
+Splash backgrounds follow the app surface: cream in light mode, dark navy in
+dark mode (`android/.../values*/colors.xml`, iOS `LaunchBackground` colour).
+Android 12+ uses the system splash (`values-v31` styles).
 
 ## Build
 ```sh

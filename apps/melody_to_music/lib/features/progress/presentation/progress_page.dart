@@ -2,9 +2,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme/app_palette.dart';
+import '../../../shared/widgets/about_button.dart';
+import '../../../shared/widgets/app_logo.dart';
 import '../../../shared/widgets/game_widgets.dart';
 import '../../learn/application/lesson_catalog_cubit.dart';
-import '../domain/game_stats.dart';
+import '../../learn/domain/game_stats.dart';
+import '../../learn/presentation/game_hud.dart';
 
 /// The trophy room: level, totals, badges, and each lesson's result.
 class ProgressPage extends StatelessWidget {
@@ -14,43 +17,25 @@ class ProgressPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(title: const Text('Progress')),
+      appBar: AppBar(
+        // The logo replaces the tab name; screen readers still hear it.
+        title: const AppLogo(semanticLabel: 'Melody to Music, Progress'),
+        actions: const [AboutButton()],
+      ),
       body: BlocBuilder<LessonCatalogCubit, List<LessonEntry>>(
         builder: (context, entries) {
+          // Nothing to show until the catalogue has loaded.
+          if (entries.isEmpty) return const SizedBox.shrink();
           final stats = gameStatsOf(entries);
           return ListView(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
             children: [
-              PlayerHud(stats: stats),
-              const SizedBox(height: 12),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  StatPill(
-                    icon: Icons.bolt_rounded,
-                    color: AppPalette.orangeDeep,
-                    label: '${stats.xp} XP',
-                  ),
-                  StatPill(
-                    icon: Icons.star_rounded,
-                    color: AppPalette.orange,
-                    label: '${stats.stars} of ${stats.maxStars} stars',
-                  ),
-                  StatPill(
-                    icon: Icons.school_rounded,
-                    color: AppPalette.skyDeep,
-                    label:
-                        '${stats.lessonsDone} of ${stats.lessonCount} '
-                        'lesson${stats.lessonCount == 1 ? '' : 's'} completed',
-                  ),
-                ],
-              ),
+              GameHud(stats: stats, showXp: true, showLessons: true),
               const SizedBox(height: 24),
               _Heading(
                 title: 'Badges',
                 trailing:
-                    '${stats.badgesEarned} of ${stats.badges.length} earned',
+                    '${stats.badgesEarned} of ${stats.achievements.length} earned',
               ),
               const SizedBox(height: 8),
               LayoutBuilder(
@@ -63,10 +48,10 @@ class ProgressPage extends StatelessWidget {
                     spacing: gap,
                     runSpacing: gap,
                     children: [
-                      for (final badge in stats.badges)
+                      for (final a in stats.achievements)
                         SizedBox(
                           width: width,
-                          child: _BadgeTile(badge: badge),
+                          child: _BadgeTile(achievement: a),
                         ),
                     ],
                   );
@@ -113,25 +98,25 @@ class _Heading extends StatelessWidget {
 }
 
 class _BadgeTile extends StatelessWidget {
-  const _BadgeTile({required this.badge});
+  const _BadgeTile({required this.achievement});
 
-  final Achievement badge;
+  final Achievement achievement;
 
-  static IconData _icon(String id) => switch (id) {
-    'first-step' => Icons.music_note_rounded,
-    'first-lesson' => Icons.local_fire_department_rounded,
-    'perfect-exercise' => Icons.hearing_rounded,
-    'three-stars' => Icons.star_rounded,
-    'halfway' => Icons.flag_rounded,
-    'maestro' => Icons.emoji_events_rounded,
-    _ => Icons.military_tech_rounded,
+  static IconData _icon(Award award) => switch (award) {
+    Award.firstStep => Icons.music_note_rounded,
+    Award.firstLesson => Icons.local_fire_department_rounded,
+    Award.perfectExercise => Icons.hearing_rounded,
+    Award.threeStars => Icons.star_rounded,
+    Award.halfway => Icons.flag_rounded,
+    Award.maestro => Icons.emoji_events_rounded,
   };
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
-    final earned = badge.earned;
+    final earned = achievement.earned;
+    final award = achievement.award;
     return MergeSemantics(
       child: ChunkyPanel(
         color: earned ? AppPalette.cream : scheme.surfaceContainerLow,
@@ -150,20 +135,20 @@ class _BadgeTile extends StatelessWidget {
                     : scheme.surfaceContainerHighest,
               ),
               child: Icon(
-                earned ? _icon(badge.id) : Icons.lock_rounded,
+                earned ? _icon(award) : Icons.lock_rounded,
                 color: earned ? AppPalette.ink : scheme.onSurfaceVariant,
               ),
             ),
             const SizedBox(height: 8),
             Text(
-              badge.title,
+              award.title,
               style: text.titleSmall?.copyWith(
                 color: earned ? AppPalette.ink : scheme.onSurface,
               ),
             ),
             const SizedBox(height: 2),
             Text(
-              badge.description,
+              award.description,
               style: text.bodySmall?.copyWith(
                 color: earned ? AppPalette.ink : scheme.onSurfaceVariant,
               ),
@@ -193,7 +178,6 @@ class _LessonResult extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
     final p = entry.progress;
-    final sections = entry.lesson.sections.length;
     final xp = GameRules.lessonXp(entry.lesson, p);
     return Card(
       child: Padding(
@@ -205,7 +189,7 @@ class _LessonResult extends StatelessWidget {
             const SizedBox(height: 8),
             LinearProgressIndicator(
               semanticsLabel: 'Steps done',
-              value: p.completedSections.length / sections,
+              value: GameRules.stepsFraction(entry.lesson, p),
             ),
             const SizedBox(height: 8),
             Wrap(
@@ -214,10 +198,7 @@ class _LessonResult extends StatelessWidget {
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 Text(
-                  p.isComplete
-                      ? 'Completed'
-                      : '${p.completedSections.length} of $sections steps '
-                            'done',
+                  GameRules.stepsStatus(entry.lesson, p),
                   style: text.bodySmall,
                 ),
                 StarRow(stars: GameRules.lessonStars(entry.lesson, p)),
@@ -230,12 +211,8 @@ class _LessonResult extends StatelessWidget {
                 ),
               ],
             ),
-            for (final e in entry.lesson.exercises)
-              if (p.exerciseScores[e.id] case final s?)
-                Text(
-                  '${e.title}: ${s.firstTryCorrect} of ${s.total} '
-                  'right first time',
-                ),
+            for (final line in GameRules.scoreLines(entry.lesson, p))
+              Text(line),
           ],
         ),
       ),

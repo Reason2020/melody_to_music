@@ -30,3 +30,7 @@ Both only affect spellings far beyond anything taught.
   (viio♭7/5/3). Only triads it names without accidentals are used as fixtures;
   the rest are hand-tested (`harmony_test`). Its *spelling* of Roman numerals
   follows the same Kostka/Payne convention as the engine and is used in full.
+- **Meter (added in M10, 2026-12-17):** music21 treats 3/8 and 3/16 as one
+  dotted beat per bar, where we follow Kostka/Payne and Open Music Theory
+  (simple triple), and it gives 1/x a beat division of 1. Those cases are
+  left out of the oracle fixtures and hand-tested (`test/time/time_test.dart`).

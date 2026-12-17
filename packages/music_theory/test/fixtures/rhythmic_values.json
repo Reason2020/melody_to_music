@@ -1,0 +1,58 @@
+{
+ "meta": {
+  "generator": "music21",
+  "music21Version": "10.5.2"
+ },
+ "cases": [
+  {
+   "type": "whole",
+   "dotted": false,
+   "ticks": 1920
+  },
+  {
+   "type": "whole",
+   "dotted": true,
+   "ticks": 2880
+  },
+  {
+   "type": "half",
+   "dotted": false,
+   "ticks": 960
+  },
+  {
+   "type": "half",
+   "dotted": true,
+   "ticks": 1440
+  },
+  {
+   "type": "quarter",
+   "dotted": false,
+   "ticks": 480
+  },
+  {
+   "type": "quarter",
+   "dotted": true,
+   "ticks": 720
+  },
+  {
+   "type": "eighth",
+   "dotted": false,
+   "ticks": 240
+  },
+  {
+   "type": "eighth",
+   "dotted": true,
+   "ticks": 360
+  },
+  {
+   "type": "sixteenth",
+   "dotted": false,
+   "ticks": 120
+  },
+  {
+   "type": "sixteenth",
+   "dotted": true,
+   "ticks": 180
+  }
+ ]
+}

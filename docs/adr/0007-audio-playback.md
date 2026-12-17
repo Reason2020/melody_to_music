@@ -49,3 +49,12 @@ Measured by capturing the engine's mixed output (`integration_test/`):
 - Touch-to-sound latency and sound quality on an Android phone (iPhone: latency felt minimal).
 - Android build/runtime (Android SDK licences not yet accepted on the dev machine).
 - Memory on low-end Android devices (samples are decoded into RAM).
+
+## Notes
+- 2026-12-17: the piano credit is now visible in the app on **About &
+  credits** (opened from every tab), which also links to the full licence
+  list. Before that it was only registered with Flutter's licence registry,
+  with no screen showing it.
+- 2026-12-17 (M10): two separate `schedule` calls, and `schedule` plus
+  `scheduleClicks`, share the engine clock (measured on macOS,
+  `integration_test/rhythm_alignment_test.dart`); no interface change needed.

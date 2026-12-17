@@ -7,8 +7,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme/app_palette.dart';
 import '../../../shared/widgets/game_widgets.dart';
-import '../../progress/domain/game_stats.dart';
 import '../application/lesson_player_cubit.dart';
+import '../domain/game_stats.dart';
 import '../domain/lesson_progress.dart';
 import 'blocks/block_views.dart';
 
@@ -128,14 +128,12 @@ class _Steps extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<LessonPlayerCubit>();
-    final total = state.lesson.sections.length;
-    final done = state.progress.completedSections.length;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         LinearProgressIndicator(
           semanticsLabel: 'Lesson steps done',
-          value: done / total,
+          value: GameRules.stepsFraction(state.lesson, state.progress),
           minHeight: 14,
         ),
         const SizedBox(height: 10),
@@ -150,7 +148,10 @@ class _Steps extends StatelessWidget {
                     ? const Icon(Icons.check_rounded, size: 16)
                     : null,
                 selected: i == state.sectionIndex,
-                onSelected: (_) => cubit.goToSection(i),
+                // Unreached steps are shown disabled, not as dead buttons.
+                onSelected: state.canGoTo(i)
+                    ? (_) => cubit.goToSection(i)
+                    : null,
               ),
           ],
         ),
@@ -265,12 +266,8 @@ class _Summary extends StatelessWidget {
         if (exercises.isNotEmpty) ...[
           const SizedBox(height: 16),
           Text('Your best scores', style: text.titleSmall),
-          for (final e in exercises)
-            if (state.progress.exerciseScores[e.id] case final s?)
-              Text(
-                '${e.title}: ${s.firstTryCorrect} of ${s.total} right first '
-                'time',
-              ),
+          for (final line in GameRules.scoreLines(lesson, state.progress))
+            Text(line),
         ],
         const SizedBox(height: 16),
         Text('Sources', style: text.titleSmall),
@@ -317,10 +314,7 @@ class _Rewards extends StatelessWidget {
     final stars = GameRules.lessonStars(lesson, progress);
     final xp = GameRules.lessonXp(lesson, progress);
     const ink = AppPalette.ink;
-    return ChunkyPanel(
-      color: AppPalette.yellow,
-      gradientTo: AppPalette.orange,
-      edge: AppPalette.orangeDeep,
+    return ChunkyPanel.reward(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
       child: Column(
         children: [
@@ -334,11 +328,15 @@ class _Rewards extends StatelessWidget {
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 8),
-          StarRow(
-            stars: stars,
-            size: 44,
-            filledColor: Colors.white,
-            emptyColor: ink.withValues(alpha: 0.35),
+          // Ink on the bright panel: filled = earned, outline = not yet.
+          ExcludeSemantics(
+            // The pill below says the count in words.
+            child: StarRow(
+              stars: stars,
+              size: 44,
+              filledColor: ink,
+              emptyColor: ink.withValues(alpha: 0.6),
+            ),
           ),
           const SizedBox(height: 10),
           Container(
@@ -348,7 +346,7 @@ class _Rewards extends StatelessWidget {
               borderRadius: BorderRadius.circular(999),
             ),
             child: Text(
-              '$xp XP earned in this lesson',
+              '$stars of 3 stars · $xp XP earned in this lesson',
               style: text.labelLarge?.copyWith(color: ink),
               textAlign: TextAlign.center,
             ),

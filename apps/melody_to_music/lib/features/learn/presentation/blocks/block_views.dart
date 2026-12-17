@@ -18,6 +18,7 @@ import 'chord_block_views.dart';
 import 'circle_of_fifths_view.dart';
 import 'interval_block_views.dart';
 import 'progression_block_views.dart';
+import 'rhythm_block_views.dart';
 import 'scale_block_views.dart';
 
 /// Builds the view for any lesson block.
@@ -55,6 +56,7 @@ class LessonBlockView extends StatelessWidget {
       final DiatonicChordsBlock b => DiatonicChordsView(b),
       final ProgressionDemoBlock b => ProgressionDemoView(b),
       final CircleOfFifthsBlock b => CircleOfFifthsView(b),
+      final RhythmDemoBlock b => RhythmDemoView(b),
     };
   }
 }
@@ -419,6 +421,14 @@ class _ExerciseViewState extends State<_ExerciseView> {
                     ],
                   ),
                 ],
+                if (question is RhythmBuildQuestion) ...[
+                  const SizedBox(height: 8),
+                  RhythmBuildControls(
+                    question: question,
+                    state: state,
+                    cubit: cubit,
+                  ),
+                ],
                 if (question is ChoiceQuestion) ...[
                   const SizedBox(height: 8),
                   Wrap(
@@ -565,6 +575,8 @@ class _CompositionView extends StatelessWidget {
           ],
           null => const [],
         },
+        rhythm: block.rhythm,
+        rhythmRules: block.rhythmRules,
       ),
       child: BlocConsumer<CompositionCubit, CompositionState>(
         listenWhen: (before, after) => !before.succeeded && after.succeeded,
@@ -580,6 +592,8 @@ class _CompositionView extends StatelessWidget {
                 Text(block.instruction),
                 const SizedBox(height: 6),
                 for (final rule in block.rules) Text('•  ${rule.description}'),
+                for (final rule in block.rhythmRules)
+                  Text('•  ${rule.description}'),
                 const SizedBox(height: 8),
                 LessonKeyboard(
                   firstMidi: block.firstMidi,
@@ -587,33 +601,40 @@ class _CompositionView extends StatelessWidget {
                   onPlayed: cubit.addNote,
                 ),
                 const SizedBox(height: 8),
-                Text(
-                  state.notes.isEmpty
-                      ? 'Your melody: (play some keys)'
-                      : 'Your melody: ${state.notes.map((m) => Note.fromMidi(m).displayName).join('  ')}',
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
+                if (block.rhythm case final spec?)
+                  RhythmCompositionControls(
+                    spec: spec,
+                    state: state,
+                    cubit: cubit,
+                  )
+                else
+                  Text(
+                    state.notes.isEmpty
+                        ? 'Your melody: (play some keys)'
+                        : 'Your melody: ${state.notes.map((m) => Note.fromMidi(m).displayName).join('  ')}',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
                 const SizedBox(height: 4),
                 Wrap(
                   spacing: 8,
                   children: [
                     TextButton.icon(
-                      onPressed: state.notes.isEmpty ? null : cubit.undo,
+                      onPressed: state.events.isEmpty ? null : cubit.undo,
                       icon: const Icon(Icons.undo),
                       label: const Text('Undo'),
                     ),
                     TextButton.icon(
-                      onPressed: state.notes.isEmpty ? null : cubit.clear,
+                      onPressed: state.events.isEmpty ? null : cubit.clear,
                       icon: const Icon(Icons.clear),
                       label: const Text('Clear'),
                     ),
                     OutlinedButton.icon(
-                      onPressed: state.notes.isEmpty ? null : cubit.play,
+                      onPressed: state.events.isEmpty ? null : cubit.play,
                       icon: const Icon(Icons.play_arrow),
                       label: const Text('Play'),
                     ),
                     FilledButton(
-                      onPressed: state.notes.isEmpty ? null : cubit.check,
+                      onPressed: state.events.isEmpty ? null : cubit.check,
                       child: const Text('Check'),
                     ),
                   ],

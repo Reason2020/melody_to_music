@@ -143,6 +143,46 @@ mention the alternative when a learner is likely to meet it.
   (Dorian = ♭3 ♭7); both are right.
 - "Bright" and "dark" are presented as common impressions, not rules.
 
+## Rhythm and meter
+- **Ticks:** musical time is counted in whole ticks, 480 per quarter note
+  (PPQ 480), never in fractional beats. Whole note 1920, half 960, quarter
+  480, eighth 240, sixteenth 120. A **dot** adds half the value (dotted
+  quarter 720, dotted sixteenth 180). A rest lasts as long as the note value
+  of the same name. Only single dots; ties and tuplets come later.
+- **Names are American** (whole, half, quarter, eighth, sixteenth note/rest).
+  Lessons mention the British names once: semibreve, minim, crotchet,
+  quaver, semiquaver.
+- **Time signature** (Kostka/Payne; Open Music Theory, "Simple meter and time
+  signatures" and "Compound meter and time signatures"). In **simple** meter
+  the top number counts beats and the bottom number names the beat value
+  (3/4 = three quarter-note beats). A meter is **compound** when the top
+  number is a multiple of 3 greater than 3 (6, 9, 12, …): the top then counts
+  *divisions*, the beat is the dotted value of three of them, and there are
+  top ÷ 3 beats (6/8 = two dotted-quarter beats). So 6/8 and 3/4 both last
+  1440 ticks but have different beats.
+- **3/8 and 3/16 are simple triple** (Kostka/Payne, Open Music Theory).
+  music21 instead treats them as one dotted beat per bar; at fast tempos
+  musicians often count 3/8 "in one". Those two cases are hand-tested.
+- 5/8, 7/8 and other odd tops are modelled as simple (one beat per bottom
+  value). Grouping them unevenly (5/8 as 2 + 3) depends on the music and is
+  not modelled. Bottom numbers 1, 2, 4, 8 and 16 are supported; others are
+  rejected (non-powers of two are not time signatures, and 32 and beyond are
+  not supported yet).
+- **Bars:** the **downbeat** is beat 1, the start of each bar. The engine
+  counts bars and beats from 1. A value that would cross a barline is
+  reported, not split (that would need a tie). "Strong" and "weak" beats
+  (beat 1 strongest, beat 3 of 4/4 fairly strong) are a common way of hearing
+  meter, a tendency, not a rule, and they are not part of the engine.
+- **Tempo** counts beats per minute of a stated note value, as a metronome
+  mark does (♩ = 120, ♩. = 60). The default value is the quarter note. For a
+  meter, the counted value is that meter's beat: the bottom value in simple
+  meter, the dotted value in compound meter (6/8 at ♩. = 60 is 120 eighths a
+  minute). MIDI files and most DAWs always count quarter notes; lessons should
+  say so when tempo in 6/8 comes up.
+- Ticks convert to wall-clock time in whole microseconds, rounded to the
+  nearest (half rounds up). Times are computed from the absolute tick
+  position, so rounding never builds up along a melody.
+
 ## To be decided in later milestones
 - Mode mixture (borrowed chords such as ♭VI, iv in major), Neapolitan and
   augmented sixth chords; cadential 6/4 as a dominant-function chord.

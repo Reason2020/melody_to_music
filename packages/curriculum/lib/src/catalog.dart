@@ -5,6 +5,7 @@ import 'lessons/key_signatures.dart';
 import 'lessons/keyboard_and_alphabet.dart';
 import 'lessons/minor_keys.dart';
 import 'lessons/modes.dart';
+import 'lessons/rhythm_basics.dart';
 import 'lessons/scales_major_minor.dart';
 import 'lessons/seventh_chords.dart';
 import 'lessons/sharps_flats_steps.dart';
@@ -23,6 +24,7 @@ abstract final class Curriculum {
     minorKeys,
     seventhChords,
     modesLesson,
+    rhythmBasics,
   ];
 
   static Lesson? byId(String id) {

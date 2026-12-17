@@ -1,0 +1,1880 @@
+{
+ "meta": {
+  "generator": "music21",
+  "music21Version": "10.5.2"
+ },
+ "cases": [
+  {
+   "bpm": 30,
+   "beat": "quarter",
+   "tick": 0,
+   "seconds": 0.0
+  },
+  {
+   "bpm": 30,
+   "beat": "quarter",
+   "tick": 1,
+   "seconds": 0.004166666666666667
+  },
+  {
+   "bpm": 30,
+   "beat": "quarter",
+   "tick": 60,
+   "seconds": 0.25
+  },
+  {
+   "bpm": 30,
+   "beat": "quarter",
+   "tick": 120,
+   "seconds": 0.5
+  },
+  {
+   "bpm": 30,
+   "beat": "quarter",
+   "tick": 180,
+   "seconds": 0.75
+  },
+  {
+   "bpm": 30,
+   "beat": "quarter",
+   "tick": 240,
+   "seconds": 1.0
+  },
+  {
+   "bpm": 30,
+   "beat": "quarter",
+   "tick": 480,
+   "seconds": 2.0
+  },
+  {
+   "bpm": 30,
+   "beat": "quarter",
+   "tick": 720,
+   "seconds": 3.0
+  },
+  {
+   "bpm": 30,
+   "beat": "quarter",
+   "tick": 1440,
+   "seconds": 6.0
+  },
+  {
+   "bpm": 30,
+   "beat": "quarter",
+   "tick": 1920,
+   "seconds": 8.0
+  },
+  {
+   "bpm": 30,
+   "beat": "quarter",
+   "tick": 4000,
+   "seconds": 16.666666666666668
+  },
+  {
+   "bpm": 30,
+   "beat": "quarter",
+   "tick": 7777,
+   "seconds": 32.40416666666667
+  },
+  {
+   "bpm": 30,
+   "beat": "quarter",
+   "tick": 96000,
+   "seconds": 400.0
+  },
+  {
+   "bpm": 30,
+   "beat": "dottedQuarter",
+   "tick": 0,
+   "seconds": 0.0
+  },
+  {
+   "bpm": 30,
+   "beat": "dottedQuarter",
+   "tick": 1,
+   "seconds": 0.0027777777777777775
+  },
+  {
+   "bpm": 30,
+   "beat": "dottedQuarter",
+   "tick": 60,
+   "seconds": 0.16666666666666666
+  },
+  {
+   "bpm": 30,
+   "beat": "dottedQuarter",
+   "tick": 120,
+   "seconds": 0.3333333333333333
+  },
+  {
+   "bpm": 30,
+   "beat": "dottedQuarter",
+   "tick": 180,
+   "seconds": 0.5
+  },
+  {
+   "bpm": 30,
+   "beat": "dottedQuarter",
+   "tick": 240,
+   "seconds": 0.6666666666666666
+  },
+  {
+   "bpm": 30,
+   "beat": "dottedQuarter",
+   "tick": 480,
+   "seconds": 1.3333333333333333
+  },
+  {
+   "bpm": 30,
+   "beat": "dottedQuarter",
+   "tick": 720,
+   "seconds": 2.0
+  },
+  {
+   "bpm": 30,
+   "beat": "dottedQuarter",
+   "tick": 1440,
+   "seconds": 4.0
+  },
+  {
+   "bpm": 30,
+   "beat": "dottedQuarter",
+   "tick": 1920,
+   "seconds": 5.333333333333333
+  },
+  {
+   "bpm": 30,
+   "beat": "dottedQuarter",
+   "tick": 4000,
+   "seconds": 11.11111111111111
+  },
+  {
+   "bpm": 30,
+   "beat": "dottedQuarter",
+   "tick": 7777,
+   "seconds": 21.602777777777778
+  },
+  {
+   "bpm": 30,
+   "beat": "dottedQuarter",
+   "tick": 96000,
+   "seconds": 266.66666666666663
+  },
+  {
+   "bpm": 30,
+   "beat": "half",
+   "tick": 0,
+   "seconds": 0.0
+  },
+  {
+   "bpm": 30,
+   "beat": "half",
+   "tick": 1,
+   "seconds": 0.0020833333333333333
+  },
+  {
+   "bpm": 30,
+   "beat": "half",
+   "tick": 60,
+   "seconds": 0.125
+  },
+  {
+   "bpm": 30,
+   "beat": "half",
+   "tick": 120,
+   "seconds": 0.25
+  },
+  {
+   "bpm": 30,
+   "beat": "half",
+   "tick": 180,
+   "seconds": 0.375
+  },
+  {
+   "bpm": 30,
+   "beat": "half",
+   "tick": 240,
+   "seconds": 0.5
+  },
+  {
+   "bpm": 30,
+   "beat": "half",
+   "tick": 480,
+   "seconds": 1.0
+  },
+  {
+   "bpm": 30,
+   "beat": "half",
+   "tick": 720,
+   "seconds": 1.5
+  },
+  {
+   "bpm": 30,
+   "beat": "half",
+   "tick": 1440,
+   "seconds": 3.0
+  },
+  {
+   "bpm": 30,
+   "beat": "half",
+   "tick": 1920,
+   "seconds": 4.0
+  },
+  {
+   "bpm": 30,
+   "beat": "half",
+   "tick": 4000,
+   "seconds": 8.333333333333334
+  },
+  {
+   "bpm": 30,
+   "beat": "half",
+   "tick": 7777,
+   "seconds": 16.202083333333334
+  },
+  {
+   "bpm": 30,
+   "beat": "half",
+   "tick": 96000,
+   "seconds": 200.0
+  },
+  {
+   "bpm": 30,
+   "beat": "eighth",
+   "tick": 0,
+   "seconds": 0.0
+  },
+  {
+   "bpm": 30,
+   "beat": "eighth",
+   "tick": 1,
+   "seconds": 0.008333333333333333
+  },
+  {
+   "bpm": 30,
+   "beat": "eighth",
+   "tick": 60,
+   "seconds": 0.5
+  },
+  {
+   "bpm": 30,
+   "beat": "eighth",
+   "tick": 120,
+   "seconds": 1.0
+  },
+  {
+   "bpm": 30,
+   "beat": "eighth",
+   "tick": 180,
+   "seconds": 1.5
+  },
+  {
+   "bpm": 30,
+   "beat": "eighth",
+   "tick": 240,
+   "seconds": 2.0
+  },
+  {
+   "bpm": 30,
+   "beat": "eighth",
+   "tick": 480,
+   "seconds": 4.0
+  },
+  {
+   "bpm": 30,
+   "beat": "eighth",
+   "tick": 720,
+   "seconds": 6.0
+  },
+  {
+   "bpm": 30,
+   "beat": "eighth",
+   "tick": 1440,
+   "seconds": 12.0
+  },
+  {
+   "bpm": 30,
+   "beat": "eighth",
+   "tick": 1920,
+   "seconds": 16.0
+  },
+  {
+   "bpm": 30,
+   "beat": "eighth",
+   "tick": 4000,
+   "seconds": 33.333333333333336
+  },
+  {
+   "bpm": 30,
+   "beat": "eighth",
+   "tick": 7777,
+   "seconds": 64.80833333333334
+  },
+  {
+   "bpm": 30,
+   "beat": "eighth",
+   "tick": 96000,
+   "seconds": 800.0
+  },
+  {
+   "bpm": 60,
+   "beat": "quarter",
+   "tick": 0,
+   "seconds": 0.0
+  },
+  {
+   "bpm": 60,
+   "beat": "quarter",
+   "tick": 1,
+   "seconds": 0.0020833333333333333
+  },
+  {
+   "bpm": 60,
+   "beat": "quarter",
+   "tick": 60,
+   "seconds": 0.125
+  },
+  {
+   "bpm": 60,
+   "beat": "quarter",
+   "tick": 120,
+   "seconds": 0.25
+  },
+  {
+   "bpm": 60,
+   "beat": "quarter",
+   "tick": 180,
+   "seconds": 0.375
+  },
+  {
+   "bpm": 60,
+   "beat": "quarter",
+   "tick": 240,
+   "seconds": 0.5
+  },
+  {
+   "bpm": 60,
+   "beat": "quarter",
+   "tick": 480,
+   "seconds": 1.0
+  },
+  {
+   "bpm": 60,
+   "beat": "quarter",
+   "tick": 720,
+   "seconds": 1.5
+  },
+  {
+   "bpm": 60,
+   "beat": "quarter",
+   "tick": 1440,
+   "seconds": 3.0
+  },
+  {
+   "bpm": 60,
+   "beat": "quarter",
+   "tick": 1920,
+   "seconds": 4.0
+  },
+  {
+   "bpm": 60,
+   "beat": "quarter",
+   "tick": 4000,
+   "seconds": 8.333333333333334
+  },
+  {
+   "bpm": 60,
+   "beat": "quarter",
+   "tick": 7777,
+   "seconds": 16.202083333333334
+  },
+  {
+   "bpm": 60,
+   "beat": "quarter",
+   "tick": 96000,
+   "seconds": 200.0
+  },
+  {
+   "bpm": 60,
+   "beat": "dottedQuarter",
+   "tick": 0,
+   "seconds": 0.0
+  },
+  {
+   "bpm": 60,
+   "beat": "dottedQuarter",
+   "tick": 1,
+   "seconds": 0.0013888888888888887
+  },
+  {
+   "bpm": 60,
+   "beat": "dottedQuarter",
+   "tick": 60,
+   "seconds": 0.08333333333333333
+  },
+  {
+   "bpm": 60,
+   "beat": "dottedQuarter",
+   "tick": 120,
+   "seconds": 0.16666666666666666
+  },
+  {
+   "bpm": 60,
+   "beat": "dottedQuarter",
+   "tick": 180,
+   "seconds": 0.25
+  },
+  {
+   "bpm": 60,
+   "beat": "dottedQuarter",
+   "tick": 240,
+   "seconds": 0.3333333333333333
+  },
+  {
+   "bpm": 60,
+   "beat": "dottedQuarter",
+   "tick": 480,
+   "seconds": 0.6666666666666666
+  },
+  {
+   "bpm": 60,
+   "beat": "dottedQuarter",
+   "tick": 720,
+   "seconds": 1.0
+  },
+  {
+   "bpm": 60,
+   "beat": "dottedQuarter",
+   "tick": 1440,
+   "seconds": 2.0
+  },
+  {
+   "bpm": 60,
+   "beat": "dottedQuarter",
+   "tick": 1920,
+   "seconds": 2.6666666666666665
+  },
+  {
+   "bpm": 60,
+   "beat": "dottedQuarter",
+   "tick": 4000,
+   "seconds": 5.555555555555555
+  },
+  {
+   "bpm": 60,
+   "beat": "dottedQuarter",
+   "tick": 7777,
+   "seconds": 10.801388888888889
+  },
+  {
+   "bpm": 60,
+   "beat": "dottedQuarter",
+   "tick": 96000,
+   "seconds": 133.33333333333331
+  },
+  {
+   "bpm": 60,
+   "beat": "half",
+   "tick": 0,
+   "seconds": 0.0
+  },
+  {
+   "bpm": 60,
+   "beat": "half",
+   "tick": 1,
+   "seconds": 0.0010416666666666667
+  },
+  {
+   "bpm": 60,
+   "beat": "half",
+   "tick": 60,
+   "seconds": 0.0625
+  },
+  {
+   "bpm": 60,
+   "beat": "half",
+   "tick": 120,
+   "seconds": 0.125
+  },
+  {
+   "bpm": 60,
+   "beat": "half",
+   "tick": 180,
+   "seconds": 0.1875
+  },
+  {
+   "bpm": 60,
+   "beat": "half",
+   "tick": 240,
+   "seconds": 0.25
+  },
+  {
+   "bpm": 60,
+   "beat": "half",
+   "tick": 480,
+   "seconds": 0.5
+  },
+  {
+   "bpm": 60,
+   "beat": "half",
+   "tick": 720,
+   "seconds": 0.75
+  },
+  {
+   "bpm": 60,
+   "beat": "half",
+   "tick": 1440,
+   "seconds": 1.5
+  },
+  {
+   "bpm": 60,
+   "beat": "half",
+   "tick": 1920,
+   "seconds": 2.0
+  },
+  {
+   "bpm": 60,
+   "beat": "half",
+   "tick": 4000,
+   "seconds": 4.166666666666667
+  },
+  {
+   "bpm": 60,
+   "beat": "half",
+   "tick": 7777,
+   "seconds": 8.101041666666667
+  },
+  {
+   "bpm": 60,
+   "beat": "half",
+   "tick": 96000,
+   "seconds": 100.0
+  },
+  {
+   "bpm": 60,
+   "beat": "eighth",
+   "tick": 0,
+   "seconds": 0.0
+  },
+  {
+   "bpm": 60,
+   "beat": "eighth",
+   "tick": 1,
+   "seconds": 0.004166666666666667
+  },
+  {
+   "bpm": 60,
+   "beat": "eighth",
+   "tick": 60,
+   "seconds": 0.25
+  },
+  {
+   "bpm": 60,
+   "beat": "eighth",
+   "tick": 120,
+   "seconds": 0.5
+  },
+  {
+   "bpm": 60,
+   "beat": "eighth",
+   "tick": 180,
+   "seconds": 0.75
+  },
+  {
+   "bpm": 60,
+   "beat": "eighth",
+   "tick": 240,
+   "seconds": 1.0
+  },
+  {
+   "bpm": 60,
+   "beat": "eighth",
+   "tick": 480,
+   "seconds": 2.0
+  },
+  {
+   "bpm": 60,
+   "beat": "eighth",
+   "tick": 720,
+   "seconds": 3.0
+  },
+  {
+   "bpm": 60,
+   "beat": "eighth",
+   "tick": 1440,
+   "seconds": 6.0
+  },
+  {
+   "bpm": 60,
+   "beat": "eighth",
+   "tick": 1920,
+   "seconds": 8.0
+  },
+  {
+   "bpm": 60,
+   "beat": "eighth",
+   "tick": 4000,
+   "seconds": 16.666666666666668
+  },
+  {
+   "bpm": 60,
+   "beat": "eighth",
+   "tick": 7777,
+   "seconds": 32.40416666666667
+  },
+  {
+   "bpm": 60,
+   "beat": "eighth",
+   "tick": 96000,
+   "seconds": 400.0
+  },
+  {
+   "bpm": 97,
+   "beat": "quarter",
+   "tick": 0,
+   "seconds": 0.0
+  },
+  {
+   "bpm": 97,
+   "beat": "quarter",
+   "tick": 1,
+   "seconds": 0.001288659793814433
+  },
+  {
+   "bpm": 97,
+   "beat": "quarter",
+   "tick": 60,
+   "seconds": 0.07731958762886598
+  },
+  {
+   "bpm": 97,
+   "beat": "quarter",
+   "tick": 120,
+   "seconds": 0.15463917525773196
+  },
+  {
+   "bpm": 97,
+   "beat": "quarter",
+   "tick": 180,
+   "seconds": 0.23195876288659795
+  },
+  {
+   "bpm": 97,
+   "beat": "quarter",
+   "tick": 240,
+   "seconds": 0.30927835051546393
+  },
+  {
+   "bpm": 97,
+   "beat": "quarter",
+   "tick": 480,
+   "seconds": 0.6185567010309279
+  },
+  {
+   "bpm": 97,
+   "beat": "quarter",
+   "tick": 720,
+   "seconds": 0.9278350515463918
+  },
+  {
+   "bpm": 97,
+   "beat": "quarter",
+   "tick": 1440,
+   "seconds": 1.8556701030927836
+  },
+  {
+   "bpm": 97,
+   "beat": "quarter",
+   "tick": 1920,
+   "seconds": 2.4742268041237114
+  },
+  {
+   "bpm": 97,
+   "beat": "quarter",
+   "tick": 4000,
+   "seconds": 5.154639175257732
+  },
+  {
+   "bpm": 97,
+   "beat": "quarter",
+   "tick": 7777,
+   "seconds": 10.021907216494846
+  },
+  {
+   "bpm": 97,
+   "beat": "quarter",
+   "tick": 96000,
+   "seconds": 123.71134020618557
+  },
+  {
+   "bpm": 97,
+   "beat": "dottedQuarter",
+   "tick": 0,
+   "seconds": 0.0
+  },
+  {
+   "bpm": 97,
+   "beat": "dottedQuarter",
+   "tick": 1,
+   "seconds": 0.000859106529209622
+  },
+  {
+   "bpm": 97,
+   "beat": "dottedQuarter",
+   "tick": 60,
+   "seconds": 0.05154639175257732
+  },
+  {
+   "bpm": 97,
+   "beat": "dottedQuarter",
+   "tick": 120,
+   "seconds": 0.10309278350515463
+  },
+  {
+   "bpm": 97,
+   "beat": "dottedQuarter",
+   "tick": 180,
+   "seconds": 0.15463917525773196
+  },
+  {
+   "bpm": 97,
+   "beat": "dottedQuarter",
+   "tick": 240,
+   "seconds": 0.20618556701030927
+  },
+  {
+   "bpm": 97,
+   "beat": "dottedQuarter",
+   "tick": 480,
+   "seconds": 0.41237113402061853
+  },
+  {
+   "bpm": 97,
+   "beat": "dottedQuarter",
+   "tick": 720,
+   "seconds": 0.6185567010309279
+  },
+  {
+   "bpm": 97,
+   "beat": "dottedQuarter",
+   "tick": 1440,
+   "seconds": 1.2371134020618557
+  },
+  {
+   "bpm": 97,
+   "beat": "dottedQuarter",
+   "tick": 1920,
+   "seconds": 1.6494845360824741
+  },
+  {
+   "bpm": 97,
+   "beat": "dottedQuarter",
+   "tick": 4000,
+   "seconds": 3.436426116838488
+  },
+  {
+   "bpm": 97,
+   "beat": "dottedQuarter",
+   "tick": 7777,
+   "seconds": 6.6812714776632305
+  },
+  {
+   "bpm": 97,
+   "beat": "dottedQuarter",
+   "tick": 96000,
+   "seconds": 82.4742268041237
+  },
+  {
+   "bpm": 97,
+   "beat": "half",
+   "tick": 0,
+   "seconds": 0.0
+  },
+  {
+   "bpm": 97,
+   "beat": "half",
+   "tick": 1,
+   "seconds": 0.0006443298969072165
+  },
+  {
+   "bpm": 97,
+   "beat": "half",
+   "tick": 60,
+   "seconds": 0.03865979381443299
+  },
+  {
+   "bpm": 97,
+   "beat": "half",
+   "tick": 120,
+   "seconds": 0.07731958762886598
+  },
+  {
+   "bpm": 97,
+   "beat": "half",
+   "tick": 180,
+   "seconds": 0.11597938144329897
+  },
+  {
+   "bpm": 97,
+   "beat": "half",
+   "tick": 240,
+   "seconds": 0.15463917525773196
+  },
+  {
+   "bpm": 97,
+   "beat": "half",
+   "tick": 480,
+   "seconds": 0.30927835051546393
+  },
+  {
+   "bpm": 97,
+   "beat": "half",
+   "tick": 720,
+   "seconds": 0.4639175257731959
+  },
+  {
+   "bpm": 97,
+   "beat": "half",
+   "tick": 1440,
+   "seconds": 0.9278350515463918
+  },
+  {
+   "bpm": 97,
+   "beat": "half",
+   "tick": 1920,
+   "seconds": 1.2371134020618557
+  },
+  {
+   "bpm": 97,
+   "beat": "half",
+   "tick": 4000,
+   "seconds": 2.577319587628866
+  },
+  {
+   "bpm": 97,
+   "beat": "half",
+   "tick": 7777,
+   "seconds": 5.010953608247423
+  },
+  {
+   "bpm": 97,
+   "beat": "half",
+   "tick": 96000,
+   "seconds": 61.855670103092784
+  },
+  {
+   "bpm": 97,
+   "beat": "eighth",
+   "tick": 0,
+   "seconds": 0.0
+  },
+  {
+   "bpm": 97,
+   "beat": "eighth",
+   "tick": 1,
+   "seconds": 0.002577319587628866
+  },
+  {
+   "bpm": 97,
+   "beat": "eighth",
+   "tick": 60,
+   "seconds": 0.15463917525773196
+  },
+  {
+   "bpm": 97,
+   "beat": "eighth",
+   "tick": 120,
+   "seconds": 0.30927835051546393
+  },
+  {
+   "bpm": 97,
+   "beat": "eighth",
+   "tick": 180,
+   "seconds": 0.4639175257731959
+  },
+  {
+   "bpm": 97,
+   "beat": "eighth",
+   "tick": 240,
+   "seconds": 0.6185567010309279
+  },
+  {
+   "bpm": 97,
+   "beat": "eighth",
+   "tick": 480,
+   "seconds": 1.2371134020618557
+  },
+  {
+   "bpm": 97,
+   "beat": "eighth",
+   "tick": 720,
+   "seconds": 1.8556701030927836
+  },
+  {
+   "bpm": 97,
+   "beat": "eighth",
+   "tick": 1440,
+   "seconds": 3.711340206185567
+  },
+  {
+   "bpm": 97,
+   "beat": "eighth",
+   "tick": 1920,
+   "seconds": 4.948453608247423
+  },
+  {
+   "bpm": 97,
+   "beat": "eighth",
+   "tick": 4000,
+   "seconds": 10.309278350515465
+  },
+  {
+   "bpm": 97,
+   "beat": "eighth",
+   "tick": 7777,
+   "seconds": 20.04381443298969
+  },
+  {
+   "bpm": 97,
+   "beat": "eighth",
+   "tick": 96000,
+   "seconds": 247.42268041237114
+  },
+  {
+   "bpm": 120,
+   "beat": "quarter",
+   "tick": 0,
+   "seconds": 0.0
+  },
+  {
+   "bpm": 120,
+   "beat": "quarter",
+   "tick": 1,
+   "seconds": 0.0010416666666666667
+  },
+  {
+   "bpm": 120,
+   "beat": "quarter",
+   "tick": 60,
+   "seconds": 0.0625
+  },
+  {
+   "bpm": 120,
+   "beat": "quarter",
+   "tick": 120,
+   "seconds": 0.125
+  },
+  {
+   "bpm": 120,
+   "beat": "quarter",
+   "tick": 180,
+   "seconds": 0.1875
+  },
+  {
+   "bpm": 120,
+   "beat": "quarter",
+   "tick": 240,
+   "seconds": 0.25
+  },
+  {
+   "bpm": 120,
+   "beat": "quarter",
+   "tick": 480,
+   "seconds": 0.5
+  },
+  {
+   "bpm": 120,
+   "beat": "quarter",
+   "tick": 720,
+   "seconds": 0.75
+  },
+  {
+   "bpm": 120,
+   "beat": "quarter",
+   "tick": 1440,
+   "seconds": 1.5
+  },
+  {
+   "bpm": 120,
+   "beat": "quarter",
+   "tick": 1920,
+   "seconds": 2.0
+  },
+  {
+   "bpm": 120,
+   "beat": "quarter",
+   "tick": 4000,
+   "seconds": 4.166666666666667
+  },
+  {
+   "bpm": 120,
+   "beat": "quarter",
+   "tick": 7777,
+   "seconds": 8.101041666666667
+  },
+  {
+   "bpm": 120,
+   "beat": "quarter",
+   "tick": 96000,
+   "seconds": 100.0
+  },
+  {
+   "bpm": 120,
+   "beat": "dottedQuarter",
+   "tick": 0,
+   "seconds": 0.0
+  },
+  {
+   "bpm": 120,
+   "beat": "dottedQuarter",
+   "tick": 1,
+   "seconds": 0.0006944444444444444
+  },
+  {
+   "bpm": 120,
+   "beat": "dottedQuarter",
+   "tick": 60,
+   "seconds": 0.041666666666666664
+  },
+  {
+   "bpm": 120,
+   "beat": "dottedQuarter",
+   "tick": 120,
+   "seconds": 0.08333333333333333
+  },
+  {
+   "bpm": 120,
+   "beat": "dottedQuarter",
+   "tick": 180,
+   "seconds": 0.125
+  },
+  {
+   "bpm": 120,
+   "beat": "dottedQuarter",
+   "tick": 240,
+   "seconds": 0.16666666666666666
+  },
+  {
+   "bpm": 120,
+   "beat": "dottedQuarter",
+   "tick": 480,
+   "seconds": 0.3333333333333333
+  },
+  {
+   "bpm": 120,
+   "beat": "dottedQuarter",
+   "tick": 720,
+   "seconds": 0.5
+  },
+  {
+   "bpm": 120,
+   "beat": "dottedQuarter",
+   "tick": 1440,
+   "seconds": 1.0
+  },
+  {
+   "bpm": 120,
+   "beat": "dottedQuarter",
+   "tick": 1920,
+   "seconds": 1.3333333333333333
+  },
+  {
+   "bpm": 120,
+   "beat": "dottedQuarter",
+   "tick": 4000,
+   "seconds": 2.7777777777777777
+  },
+  {
+   "bpm": 120,
+   "beat": "dottedQuarter",
+   "tick": 7777,
+   "seconds": 5.4006944444444445
+  },
+  {
+   "bpm": 120,
+   "beat": "dottedQuarter",
+   "tick": 96000,
+   "seconds": 66.66666666666666
+  },
+  {
+   "bpm": 120,
+   "beat": "half",
+   "tick": 0,
+   "seconds": 0.0
+  },
+  {
+   "bpm": 120,
+   "beat": "half",
+   "tick": 1,
+   "seconds": 0.0005208333333333333
+  },
+  {
+   "bpm": 120,
+   "beat": "half",
+   "tick": 60,
+   "seconds": 0.03125
+  },
+  {
+   "bpm": 120,
+   "beat": "half",
+   "tick": 120,
+   "seconds": 0.0625
+  },
+  {
+   "bpm": 120,
+   "beat": "half",
+   "tick": 180,
+   "seconds": 0.09375
+  },
+  {
+   "bpm": 120,
+   "beat": "half",
+   "tick": 240,
+   "seconds": 0.125
+  },
+  {
+   "bpm": 120,
+   "beat": "half",
+   "tick": 480,
+   "seconds": 0.25
+  },
+  {
+   "bpm": 120,
+   "beat": "half",
+   "tick": 720,
+   "seconds": 0.375
+  },
+  {
+   "bpm": 120,
+   "beat": "half",
+   "tick": 1440,
+   "seconds": 0.75
+  },
+  {
+   "bpm": 120,
+   "beat": "half",
+   "tick": 1920,
+   "seconds": 1.0
+  },
+  {
+   "bpm": 120,
+   "beat": "half",
+   "tick": 4000,
+   "seconds": 2.0833333333333335
+  },
+  {
+   "bpm": 120,
+   "beat": "half",
+   "tick": 7777,
+   "seconds": 4.050520833333334
+  },
+  {
+   "bpm": 120,
+   "beat": "half",
+   "tick": 96000,
+   "seconds": 50.0
+  },
+  {
+   "bpm": 120,
+   "beat": "eighth",
+   "tick": 0,
+   "seconds": 0.0
+  },
+  {
+   "bpm": 120,
+   "beat": "eighth",
+   "tick": 1,
+   "seconds": 0.0020833333333333333
+  },
+  {
+   "bpm": 120,
+   "beat": "eighth",
+   "tick": 60,
+   "seconds": 0.125
+  },
+  {
+   "bpm": 120,
+   "beat": "eighth",
+   "tick": 120,
+   "seconds": 0.25
+  },
+  {
+   "bpm": 120,
+   "beat": "eighth",
+   "tick": 180,
+   "seconds": 0.375
+  },
+  {
+   "bpm": 120,
+   "beat": "eighth",
+   "tick": 240,
+   "seconds": 0.5
+  },
+  {
+   "bpm": 120,
+   "beat": "eighth",
+   "tick": 480,
+   "seconds": 1.0
+  },
+  {
+   "bpm": 120,
+   "beat": "eighth",
+   "tick": 720,
+   "seconds": 1.5
+  },
+  {
+   "bpm": 120,
+   "beat": "eighth",
+   "tick": 1440,
+   "seconds": 3.0
+  },
+  {
+   "bpm": 120,
+   "beat": "eighth",
+   "tick": 1920,
+   "seconds": 4.0
+  },
+  {
+   "bpm": 120,
+   "beat": "eighth",
+   "tick": 4000,
+   "seconds": 8.333333333333334
+  },
+  {
+   "bpm": 120,
+   "beat": "eighth",
+   "tick": 7777,
+   "seconds": 16.202083333333334
+  },
+  {
+   "bpm": 120,
+   "beat": "eighth",
+   "tick": 96000,
+   "seconds": 200.0
+  },
+  {
+   "bpm": 133,
+   "beat": "quarter",
+   "tick": 0,
+   "seconds": 0.0
+  },
+  {
+   "bpm": 133,
+   "beat": "quarter",
+   "tick": 1,
+   "seconds": 0.0009398496240601503
+  },
+  {
+   "bpm": 133,
+   "beat": "quarter",
+   "tick": 60,
+   "seconds": 0.05639097744360902
+  },
+  {
+   "bpm": 133,
+   "beat": "quarter",
+   "tick": 120,
+   "seconds": 0.11278195488721804
+  },
+  {
+   "bpm": 133,
+   "beat": "quarter",
+   "tick": 180,
+   "seconds": 0.16917293233082706
+  },
+  {
+   "bpm": 133,
+   "beat": "quarter",
+   "tick": 240,
+   "seconds": 0.22556390977443608
+  },
+  {
+   "bpm": 133,
+   "beat": "quarter",
+   "tick": 480,
+   "seconds": 0.45112781954887216
+  },
+  {
+   "bpm": 133,
+   "beat": "quarter",
+   "tick": 720,
+   "seconds": 0.6766917293233082
+  },
+  {
+   "bpm": 133,
+   "beat": "quarter",
+   "tick": 1440,
+   "seconds": 1.3533834586466165
+  },
+  {
+   "bpm": 133,
+   "beat": "quarter",
+   "tick": 1920,
+   "seconds": 1.8045112781954886
+  },
+  {
+   "bpm": 133,
+   "beat": "quarter",
+   "tick": 4000,
+   "seconds": 3.7593984962406015
+  },
+  {
+   "bpm": 133,
+   "beat": "quarter",
+   "tick": 7777,
+   "seconds": 7.309210526315789
+  },
+  {
+   "bpm": 133,
+   "beat": "quarter",
+   "tick": 96000,
+   "seconds": 90.22556390977444
+  },
+  {
+   "bpm": 133,
+   "beat": "dottedQuarter",
+   "tick": 0,
+   "seconds": 0.0
+  },
+  {
+   "bpm": 133,
+   "beat": "dottedQuarter",
+   "tick": 1,
+   "seconds": 0.0006265664160401002
+  },
+  {
+   "bpm": 133,
+   "beat": "dottedQuarter",
+   "tick": 60,
+   "seconds": 0.03759398496240601
+  },
+  {
+   "bpm": 133,
+   "beat": "dottedQuarter",
+   "tick": 120,
+   "seconds": 0.07518796992481203
+  },
+  {
+   "bpm": 133,
+   "beat": "dottedQuarter",
+   "tick": 180,
+   "seconds": 0.11278195488721804
+  },
+  {
+   "bpm": 133,
+   "beat": "dottedQuarter",
+   "tick": 240,
+   "seconds": 0.15037593984962405
+  },
+  {
+   "bpm": 133,
+   "beat": "dottedQuarter",
+   "tick": 480,
+   "seconds": 0.3007518796992481
+  },
+  {
+   "bpm": 133,
+   "beat": "dottedQuarter",
+   "tick": 720,
+   "seconds": 0.45112781954887216
+  },
+  {
+   "bpm": 133,
+   "beat": "dottedQuarter",
+   "tick": 1440,
+   "seconds": 0.9022556390977443
+  },
+  {
+   "bpm": 133,
+   "beat": "dottedQuarter",
+   "tick": 1920,
+   "seconds": 1.2030075187969924
+  },
+  {
+   "bpm": 133,
+   "beat": "dottedQuarter",
+   "tick": 4000,
+   "seconds": 2.506265664160401
+  },
+  {
+   "bpm": 133,
+   "beat": "dottedQuarter",
+   "tick": 7777,
+   "seconds": 4.87280701754386
+  },
+  {
+   "bpm": 133,
+   "beat": "dottedQuarter",
+   "tick": 96000,
+   "seconds": 60.150375939849624
+  },
+  {
+   "bpm": 133,
+   "beat": "half",
+   "tick": 0,
+   "seconds": 0.0
+  },
+  {
+   "bpm": 133,
+   "beat": "half",
+   "tick": 1,
+   "seconds": 0.00046992481203007516
+  },
+  {
+   "bpm": 133,
+   "beat": "half",
+   "tick": 60,
+   "seconds": 0.02819548872180451
+  },
+  {
+   "bpm": 133,
+   "beat": "half",
+   "tick": 120,
+   "seconds": 0.05639097744360902
+  },
+  {
+   "bpm": 133,
+   "beat": "half",
+   "tick": 180,
+   "seconds": 0.08458646616541353
+  },
+  {
+   "bpm": 133,
+   "beat": "half",
+   "tick": 240,
+   "seconds": 0.11278195488721804
+  },
+  {
+   "bpm": 133,
+   "beat": "half",
+   "tick": 480,
+   "seconds": 0.22556390977443608
+  },
+  {
+   "bpm": 133,
+   "beat": "half",
+   "tick": 720,
+   "seconds": 0.3383458646616541
+  },
+  {
+   "bpm": 133,
+   "beat": "half",
+   "tick": 1440,
+   "seconds": 0.6766917293233082
+  },
+  {
+   "bpm": 133,
+   "beat": "half",
+   "tick": 1920,
+   "seconds": 0.9022556390977443
+  },
+  {
+   "bpm": 133,
+   "beat": "half",
+   "tick": 4000,
+   "seconds": 1.8796992481203008
+  },
+  {
+   "bpm": 133,
+   "beat": "half",
+   "tick": 7777,
+   "seconds": 3.6546052631578947
+  },
+  {
+   "bpm": 133,
+   "beat": "half",
+   "tick": 96000,
+   "seconds": 45.11278195488722
+  },
+  {
+   "bpm": 133,
+   "beat": "eighth",
+   "tick": 0,
+   "seconds": 0.0
+  },
+  {
+   "bpm": 133,
+   "beat": "eighth",
+   "tick": 1,
+   "seconds": 0.0018796992481203006
+  },
+  {
+   "bpm": 133,
+   "beat": "eighth",
+   "tick": 60,
+   "seconds": 0.11278195488721804
+  },
+  {
+   "bpm": 133,
+   "beat": "eighth",
+   "tick": 120,
+   "seconds": 0.22556390977443608
+  },
+  {
+   "bpm": 133,
+   "beat": "eighth",
+   "tick": 180,
+   "seconds": 0.3383458646616541
+  },
+  {
+   "bpm": 133,
+   "beat": "eighth",
+   "tick": 240,
+   "seconds": 0.45112781954887216
+  },
+  {
+   "bpm": 133,
+   "beat": "eighth",
+   "tick": 480,
+   "seconds": 0.9022556390977443
+  },
+  {
+   "bpm": 133,
+   "beat": "eighth",
+   "tick": 720,
+   "seconds": 1.3533834586466165
+  },
+  {
+   "bpm": 133,
+   "beat": "eighth",
+   "tick": 1440,
+   "seconds": 2.706766917293233
+  },
+  {
+   "bpm": 133,
+   "beat": "eighth",
+   "tick": 1920,
+   "seconds": 3.6090225563909772
+  },
+  {
+   "bpm": 133,
+   "beat": "eighth",
+   "tick": 4000,
+   "seconds": 7.518796992481203
+  },
+  {
+   "bpm": 133,
+   "beat": "eighth",
+   "tick": 7777,
+   "seconds": 14.618421052631579
+  },
+  {
+   "bpm": 133,
+   "beat": "eighth",
+   "tick": 96000,
+   "seconds": 180.45112781954887
+  },
+  {
+   "bpm": 240,
+   "beat": "quarter",
+   "tick": 0,
+   "seconds": 0.0
+  },
+  {
+   "bpm": 240,
+   "beat": "quarter",
+   "tick": 1,
+   "seconds": 0.0005208333333333333
+  },
+  {
+   "bpm": 240,
+   "beat": "quarter",
+   "tick": 60,
+   "seconds": 0.03125
+  },
+  {
+   "bpm": 240,
+   "beat": "quarter",
+   "tick": 120,
+   "seconds": 0.0625
+  },
+  {
+   "bpm": 240,
+   "beat": "quarter",
+   "tick": 180,
+   "seconds": 0.09375
+  },
+  {
+   "bpm": 240,
+   "beat": "quarter",
+   "tick": 240,
+   "seconds": 0.125
+  },
+  {
+   "bpm": 240,
+   "beat": "quarter",
+   "tick": 480,
+   "seconds": 0.25
+  },
+  {
+   "bpm": 240,
+   "beat": "quarter",
+   "tick": 720,
+   "seconds": 0.375
+  },
+  {
+   "bpm": 240,
+   "beat": "quarter",
+   "tick": 1440,
+   "seconds": 0.75
+  },
+  {
+   "bpm": 240,
+   "beat": "quarter",
+   "tick": 1920,
+   "seconds": 1.0
+  },
+  {
+   "bpm": 240,
+   "beat": "quarter",
+   "tick": 4000,
+   "seconds": 2.0833333333333335
+  },
+  {
+   "bpm": 240,
+   "beat": "quarter",
+   "tick": 7777,
+   "seconds": 4.050520833333334
+  },
+  {
+   "bpm": 240,
+   "beat": "quarter",
+   "tick": 96000,
+   "seconds": 50.0
+  },
+  {
+   "bpm": 240,
+   "beat": "dottedQuarter",
+   "tick": 0,
+   "seconds": 0.0
+  },
+  {
+   "bpm": 240,
+   "beat": "dottedQuarter",
+   "tick": 1,
+   "seconds": 0.0003472222222222222
+  },
+  {
+   "bpm": 240,
+   "beat": "dottedQuarter",
+   "tick": 60,
+   "seconds": 0.020833333333333332
+  },
+  {
+   "bpm": 240,
+   "beat": "dottedQuarter",
+   "tick": 120,
+   "seconds": 0.041666666666666664
+  },
+  {
+   "bpm": 240,
+   "beat": "dottedQuarter",
+   "tick": 180,
+   "seconds": 0.0625
+  },
+  {
+   "bpm": 240,
+   "beat": "dottedQuarter",
+   "tick": 240,
+   "seconds": 0.08333333333333333
+  },
+  {
+   "bpm": 240,
+   "beat": "dottedQuarter",
+   "tick": 480,
+   "seconds": 0.16666666666666666
+  },
+  {
+   "bpm": 240,
+   "beat": "dottedQuarter",
+   "tick": 720,
+   "seconds": 0.25
+  },
+  {
+   "bpm": 240,
+   "beat": "dottedQuarter",
+   "tick": 1440,
+   "seconds": 0.5
+  },
+  {
+   "bpm": 240,
+   "beat": "dottedQuarter",
+   "tick": 1920,
+   "seconds": 0.6666666666666666
+  },
+  {
+   "bpm": 240,
+   "beat": "dottedQuarter",
+   "tick": 4000,
+   "seconds": 1.3888888888888888
+  },
+  {
+   "bpm": 240,
+   "beat": "dottedQuarter",
+   "tick": 7777,
+   "seconds": 2.7003472222222222
+  },
+  {
+   "bpm": 240,
+   "beat": "dottedQuarter",
+   "tick": 96000,
+   "seconds": 33.33333333333333
+  },
+  {
+   "bpm": 240,
+   "beat": "half",
+   "tick": 0,
+   "seconds": 0.0
+  },
+  {
+   "bpm": 240,
+   "beat": "half",
+   "tick": 1,
+   "seconds": 0.00026041666666666666
+  },
+  {
+   "bpm": 240,
+   "beat": "half",
+   "tick": 60,
+   "seconds": 0.015625
+  },
+  {
+   "bpm": 240,
+   "beat": "half",
+   "tick": 120,
+   "seconds": 0.03125
+  },
+  {
+   "bpm": 240,
+   "beat": "half",
+   "tick": 180,
+   "seconds": 0.046875
+  },
+  {
+   "bpm": 240,
+   "beat": "half",
+   "tick": 240,
+   "seconds": 0.0625
+  },
+  {
+   "bpm": 240,
+   "beat": "half",
+   "tick": 480,
+   "seconds": 0.125
+  },
+  {
+   "bpm": 240,
+   "beat": "half",
+   "tick": 720,
+   "seconds": 0.1875
+  },
+  {
+   "bpm": 240,
+   "beat": "half",
+   "tick": 1440,
+   "seconds": 0.375
+  },
+  {
+   "bpm": 240,
+   "beat": "half",
+   "tick": 1920,
+   "seconds": 0.5
+  },
+  {
+   "bpm": 240,
+   "beat": "half",
+   "tick": 4000,
+   "seconds": 1.0416666666666667
+  },
+  {
+   "bpm": 240,
+   "beat": "half",
+   "tick": 7777,
+   "seconds": 2.025260416666667
+  },
+  {
+   "bpm": 240,
+   "beat": "half",
+   "tick": 96000,
+   "seconds": 25.0
+  },
+  {
+   "bpm": 240,
+   "beat": "eighth",
+   "tick": 0,
+   "seconds": 0.0
+  },
+  {
+   "bpm": 240,
+   "beat": "eighth",
+   "tick": 1,
+   "seconds": 0.0010416666666666667
+  },
+  {
+   "bpm": 240,
+   "beat": "eighth",
+   "tick": 60,
+   "seconds": 0.0625
+  },
+  {
+   "bpm": 240,
+   "beat": "eighth",
+   "tick": 120,
+   "seconds": 0.125
+  },
+  {
+   "bpm": 240,
+   "beat": "eighth",
+   "tick": 180,
+   "seconds": 0.1875
+  },
+  {
+   "bpm": 240,
+   "beat": "eighth",
+   "tick": 240,
+   "seconds": 0.25
+  },
+  {
+   "bpm": 240,
+   "beat": "eighth",
+   "tick": 480,
+   "seconds": 0.5
+  },
+  {
+   "bpm": 240,
+   "beat": "eighth",
+   "tick": 720,
+   "seconds": 0.75
+  },
+  {
+   "bpm": 240,
+   "beat": "eighth",
+   "tick": 1440,
+   "seconds": 1.5
+  },
+  {
+   "bpm": 240,
+   "beat": "eighth",
+   "tick": 1920,
+   "seconds": 2.0
+  },
+  {
+   "bpm": 240,
+   "beat": "eighth",
+   "tick": 4000,
+   "seconds": 4.166666666666667
+  },
+  {
+   "bpm": 240,
+   "beat": "eighth",
+   "tick": 7777,
+   "seconds": 8.101041666666667
+  },
+  {
+   "bpm": 240,
+   "beat": "eighth",
+   "tick": 96000,
+   "seconds": 100.0
+  }
+ ]
+}

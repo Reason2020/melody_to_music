@@ -4,7 +4,9 @@ import 'package:audio_engine/audio_engine.dart';
 import 'package:curriculum/curriculum.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:music_theory/music_theory.dart';
 
+import '../../../shared/music_ui/rhythm_playback.dart';
 import '../domain/lesson_progress.dart';
 
 final class ExerciseState extends Equatable {
@@ -16,6 +18,7 @@ final class ExerciseState extends Equatable {
     this.missedCurrent = false,
     this.wrongChoices = const {},
     this.selectedKeys = const {},
+    this.addedValues = const [],
   });
 
   final List<ExerciseQuestion> questions;
@@ -34,6 +37,9 @@ final class ExerciseState extends Equatable {
   /// Keys selected so far for the current [KeysQuestion].
   final Set<int> selectedKeys;
 
+  /// Values added so far for the current [RhythmBuildQuestion].
+  final List<RhythmicValue> addedValues;
+
   bool get done => index >= questions.length;
   ExerciseQuestion? get current => done ? null : questions[index];
   bool get answeredCorrectly => feedback?.correct ?? false;
@@ -51,6 +57,7 @@ final class ExerciseState extends Equatable {
     missedCurrent,
     wrongChoices,
     selectedKeys,
+    addedValues,
   ];
 }
 
@@ -59,10 +66,17 @@ final class ExerciseState extends Equatable {
 /// sound are played when they appear and on [playCurrent].
 class ExerciseCubit extends Cubit<ExerciseState> {
   ExerciseCubit(ExerciseGenerator generator, this._audio, {Random? random})
-    : super(ExerciseState(questions: generator.generate(random ?? Random())));
+    : super(ExerciseState(questions: generator.generate(random ?? Random()))) {
+    _rhythmPlayer = RhythmPlayer(_audio, onStep: (_) {});
+  }
 
   final AudioEngine _audio;
   ScheduledPlayback? _playback;
+  late final RhythmPlayer _rhythmPlayer;
+
+  /// Tempo for playing back a built rhythm (beats of its meter per minute)
+  /// when the question has no tempo of its own.
+  static const builtRhythmBpm = 80;
 
   static const melodicGap = Duration(milliseconds: 700);
   static const harmonicLength = Duration(milliseconds: 1500);
@@ -79,6 +93,13 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     final q = state.current;
     if (q == null || !q.hasSound || !_audio.isReady) return;
     _playback?.cancel();
+    _rhythmPlayer.stop();
+    if (q.rhythm case final r?) {
+      // Rhythm questions are heard over the metronome after a bar of
+      // count-in, so the beat is clear before the rhythm starts.
+      _rhythmPlayer.play(r.sequence, r.tempo, r.meter, countInBars: 1);
+    }
+    if (q.sound.isEmpty && q.chordSequence.isEmpty) return;
     final soundLength = q.sound.isEmpty
         ? Duration.zero
         : q.harmonic
@@ -148,16 +169,74 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     ]);
   }
 
-  /// The current state with a new key selection.
-  ExerciseState _copy({required Set<int> selectedKeys}) => ExerciseState(
+  /// The current state with a new key or value selection.
+  ExerciseState _copy({
+    Set<int>? selectedKeys,
+    List<RhythmicValue>? addedValues,
+  }) => ExerciseState(
     questions: state.questions,
     index: state.index,
     feedback: state.feedback,
     firstTryCorrect: state.firstTryCorrect,
     missedCurrent: state.missedCurrent,
     wrongChoices: state.wrongChoices,
-    selectedKeys: selectedKeys,
+    selectedKeys: selectedKeys ?? state.selectedKeys,
+    addedValues: addedValues ?? state.addedValues,
   );
+
+  /// Adds a note of [value] to the current [RhythmBuildQuestion].
+  void addValue(RhythmicValue value) {
+    if (state.current is! RhythmBuildQuestion || state.answeredCorrectly) {
+      return;
+    }
+    emit(_copy(addedValues: [...state.addedValues, value]));
+  }
+
+  void undoValue() {
+    if (state.answeredCorrectly || state.addedValues.isEmpty) return;
+    emit(
+      _copy(
+        addedValues: state.addedValues.sublist(0, state.addedValues.length - 1),
+      ),
+    );
+  }
+
+  void clearValues() {
+    if (state.answeredCorrectly) return;
+    emit(_copy(addedValues: const []));
+  }
+
+  /// The given events followed by notes of the added values, as checked:
+  /// added notes use the pitch of the given notes (the question's pitch),
+  /// or [rhythmPitch] when nothing is given.
+  static List<TimedEvent> builtEvents(
+    RhythmBuildQuestion q,
+    List<RhythmicValue> added,
+  ) {
+    final pitch =
+        q.given.whereType<TimedNote>().firstOrNull?.note ?? rhythmPitch;
+    return [...q.given, for (final v in added) TimedNote(pitch, v)];
+  }
+
+  /// Checks the added values; plays the finished rhythm when it is right.
+  void checkRhythm() {
+    final q = state.current;
+    if (q is! RhythmBuildQuestion ||
+        state.answeredCorrectly ||
+        state.addedValues.isEmpty) {
+      return;
+    }
+    final feedback = q.check(state.addedValues);
+    _apply(feedback);
+    if (feedback.correct && _audio.isReady) {
+      _rhythmPlayer.play(
+        TimedSequence(builtEvents(q, state.addedValues)),
+        // The question's own tempo when it has one (CompleteBarQuestion).
+        q.rhythm?.tempo ?? Tempo.forMeter(builtRhythmBpm, q.meter),
+        q.meter,
+      );
+    }
+  }
 
   void choose(int option) {
     final q = state.current;
@@ -181,6 +260,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
             ? {...state.wrongChoices, option}
             : state.wrongChoices,
         selectedKeys: state.selectedKeys,
+        addedValues: state.addedValues,
       ),
     );
   }
@@ -201,6 +281,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   @override
   Future<void> close() {
     _playback?.cancel();
+    _rhythmPlayer.dispose();
     return super.close();
   }
 }

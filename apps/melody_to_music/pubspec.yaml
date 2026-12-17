@@ -39,3 +39,11 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    # Shown on the licences page (registerFontLicenses).
+    - assets/fonts/OFL.txt
+  fonts:
+    # SMuFL music symbols, SIL OFL 1.1, unmodified (ADR 0012, assets/fonts/CREDITS.md).
+    - family: Bravura
+      fonts:
+        - asset: assets/fonts/Bravura.otf

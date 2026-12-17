@@ -45,17 +45,18 @@ and a workshop, not a song generator.
 | Journey | Status |
 |---|---|
 | Open the app → Learn → follow the next lesson on the path → finish its steps → see stars/XP → next lesson | Built (M4–M9, gamified UI in ADR 0010) |
-| Look up a concept in the Playground (keyboard, intervals, scales, chords, progressions) and hear it | Built (M3, M5–M8) |
+| Look up a concept in the Playground (keyboard, intervals, scales, chords, progressions, rhythm) and hear it | Built (M3, M5–M8, M10) |
 | Build a chord progression in any key, hear it, save it, reopen it later | Built (M8–M9) |
-| Compose a short melody under constraints inside a lesson ("start on C, white keys only") and hear it | Built (lesson Apply steps) |
+| Compose a short melody under constraints inside a lesson ("start on C, white keys only"), with note values from lesson 11 on, and hear it | Built (lesson Apply steps; rhythm in M10) |
+| See who made the piano sound and the music symbols, and every licence | Built (About & credits, from any tab) |
 | Review progress, scores, badges | Built (Progress tab) |
 | **Sing a melody → see it as notes → harmonise it → arrange it into a song** | Planned (the product's namesake; no design yet) |
 
 ## Learning experience (Built)
-- 10 lessons in `packages/curriculum`, in teaching order: keyboard and
+- 11 lessons in `packages/curriculum`, in teaching order: keyboard and
   alphabet; sharps, flats, half and whole steps; intervals; major and minor
   scales; triads; chords in a key; key signatures; minor keys; seventh chords;
-  modes.
+  modes; rhythm (beat, note values, 2/4 3/4 4/4).
 - Each lesson: objectives, explanation, keyboard demos, listening, keyboard
   tasks, generated exercises (seeded, explained answers), a quiz, and a
   composition challenge.
@@ -65,7 +66,8 @@ and a workshop, not a song generator.
 ## Music Playground (Built)
 Free exploration, no scores: Keyboard (names, steps), Intervals, Scales (14
 types), Chords (triads, sus, sevenths, inversions), Progressions (Roman
-numerals, function, cadences, presets, tempo, save/load).
+numerals, function, cadences, presets, tempo, save/load), Rhythm (meter,
+tempo, note values and rests on a beat grid, metronome).
 
 ## Composition Studio (Planned)
 A workspace to capture a melody (sung, played or tapped), give it rhythm,
@@ -85,15 +87,16 @@ Composition Studio.
 ## Roadmap
 Done: M0 foundation · M1 engine core · M2 audio · M3 keyboard · M4 lesson
 slice · M5 intervals · M6 scales · M7 chords · M8 progressions · M9 lessons +
-polish. Device checks on iPhone/Android are still pending for several
+polish · M10 rhythm (engine, lesson 11, Playground → Rhythm). Device checks on iPhone/Android are still pending for several
 milestones (see `docs/milestones/`).
 
 Next milestones are **Open**. Candidates already named in the repository:
 - Mode mixture, Neapolitan and augmented-sixth chords, cadential 6/4
   (`docs/theory-conventions.md` → "To be decided").
-- Rhythm and musical time in integer ticks, PPQ 480 (ADR 0002, not built).
+- Ties, triplets and compound meter (6/8) in a later rhythm lesson.
 - Daily streaks (needs a stored activity log; ADR 0010 → Consequences).
-- Singing input / pitch detection, Composition Studio (product vision).
+- Singing input (Proposed ADR 0011: record then analyse, pYIN, `record`),
+  then the Composition Studio (product vision).
 - Accounts, sync and sharing with a Go/PostgreSQL backend (ADR 0004: only
   when a feature needs it).
 

@@ -3,7 +3,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/error/result.dart';
-import '../../progress/domain/game_stats.dart';
+import '../domain/game_stats.dart';
 import '../domain/lesson_progress.dart';
 import '../domain/progress_repository.dart';
 

@@ -34,11 +34,18 @@ lib/
   app/        composition root: di/ (get_it), router/ (go_router), theme/
   core/       error/ (Failure, Result), database/ (drift AppDatabase)
   features/<feature>/{domain,application,data,presentation}   (only layers needed)
-    learn/       lesson catalogue, lesson player, block views, progress storage
-    playground/  keyboard, interval, scale, chord, progression explorers
-    progress/    trophy room; game rules (domain/game_stats.dart)
+    learn/       lesson catalogue, lesson player, block views, progress storage,
+                 game rules (domain/game_stats.dart: XP, levels, stars, badges)
+    playground/  keyboard, interval, scale, chord, progression, rhythm explorers
+    progress/    trophy room (presentation only; depends on learn)
+    about/       About & credits (licences page)
     dev/         Audio Lab (debug builds only)
-  shared/     music_ui/ (piano keyboard, lesson keyboard, progression player), widgets/
+  shared/     music_ui/ (piano keyboard, lesson keyboard, progression player,
+              rhythm playback, rhythm grid, note symbols), widgets/ (app logo,
+              game widgets)
+tool/         render_brand_assets_test.dart: native splash images and app icons
+              rendered from the logo painter
+assets/fonts/ Bravura music font, unmodified, with its OFL licence (ADR 0012)
 ```
 
 | Layer | Holds | May depend on |
@@ -88,6 +95,8 @@ src/interval  IntervalQuality, Interval (number + quality; between, transpose, i
 src/scale     ScaleType (14 types), Scale (spelled degrees, directions, degree names)
 src/chord     ChordType, Chord (spelled tones, inversions, symbols, identify)
 src/harmony   MusicalKey, RomanNumeral, HarmonicFunction, Cadence, Progression
+src/time      NoteValue, RhythmicValue, TimeSignature, Tempo, TimedSequence → BarLayout
+              (integer ticks, PPQ 480)
 exceptions    MusicTheoryException subtypes (e.g. SpellingOutOfRangeException)
 ```
 - The spelled `Note` is the core value. MIDI number, pitch class and frequency
@@ -101,8 +110,10 @@ exceptions    MusicTheoryException subtypes (e.g. SpellingOutOfRangeException)
 ## Curriculum (`packages/curriculum`) — Built
 Lessons as typed Dart values (ADR 0008): `Lesson` → `LessonSection`s → sealed
 `LessonBlock`s (text, keyboard demo, listen, keyboard task, exercise, quiz,
-composition). Exercises are seeded generators with pure answer checkers that
-explain mistakes. Stylistic helpers (e.g. `voiceProgression`, melody rules)
+composition, rhythm demo). Rhythms are declared as const `RhythmRef`s;
+compositions may carry a `RhythmSpec` and `RhythmRule`s, kept separate from
+pitch `MelodyRule`s. Exercises are seeded generators with pure answer checkers
+that explain mistakes. Stylistic helpers (e.g. `voiceProgression`, melody rules)
 live here, not in the engine.
 
 ## Audio (`packages/audio_engine`) — Built for playback
@@ -112,12 +123,18 @@ live here, not in the engine.
 - `SoloudAudioEngine`: flutter_soloud, Salamander Grand Piano samples with
   per-sample tuning corrections, 512-frame buffer (ADR 0007).
 - Notes are MIDI numbers: spelling is the theory engine's job.
+- Rhythm reaches audio through the app (`shared/music_ui/rhythm_playback.dart`):
+  `planRhythm` turns ticks into `ScheduledNote`s from absolute positions;
+  `RhythmPlayer` adds metronome clicks. Measured on macOS: two separate
+  `schedule` calls share the engine clock exactly; click → piano onset is a
+  constant 3.2 ms (attack shape) (`integration_test/rhythm_alignment_test.dart`).
 
-### Audio input — Planned, not designed
-Singing input (pitch detection, monophonic melody extraction, audio → notes)
-is part of the product vision only. There is no recording code, no
-permission handling and no chosen technology. ADR 0001 leaves room for
-`services/` (possibly Python). **This needs an ADR before any code.**
+### Audio input — Proposed (ADR 0011), not built
+Record a sung phrase, then analyse it: pYIN-style pitch tracking in a new
+pure-Dart `packages/pitch_analysis`; capture with `record` behind an
+`AudioInput` interface in `audio_engine`, which owns the audio session; no
+playback while recording. Needs a device check and the product owner's
+answers before any code.
 
 ## Backend — Planned, not started
 ADR 0001 reserves `backend/` (Go) and ADR 0004 introduces a Go/PostgreSQL
@@ -139,7 +156,7 @@ auth design exists.
 | Engine unit + oracle | `packages/music_theory/test` | Hand tests explain the convention; oracle fixtures from music21 |
 | Curriculum | `packages/curriculum/test` | Lesson integrity; every musical claim tested against the engine |
 | App unit/widget | `apps/melody_to_music/test` | Cubits (`bloc_test`), pages with fakes (`test/helpers`), accessibility (`test/accessibility_test.dart`), theme contrast |
-| Device | `apps/melody_to_music/integration_test` | Real audio engine on macOS (timing, tuning) |
+| Device | `apps/melody_to_music/integration_test` | Real audio engine on macOS (timing, tuning, click/note alignment) |
 
 Gate: `tools/check.sh` (format, analyze `--fatal-infos`, all tests). No CI yet.
 

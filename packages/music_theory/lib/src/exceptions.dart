@@ -25,3 +25,14 @@ final class SpellingOutOfRangeException extends MusicTheoryException {
 final class InvalidIntervalException extends MusicTheoryException {
   const InvalidIntervalException(super.message);
 }
+
+/// A time signature that cannot exist (0/4, 3/5) or is not supported yet
+/// (3/32). See docs/theory-conventions.md, "Rhythm and meter".
+final class InvalidTimeSignatureException extends MusicTheoryException {
+  const InvalidTimeSignatureException(super.message);
+}
+
+/// A tempo that cannot exist, such as 0 beats per minute.
+final class InvalidTempoException extends MusicTheoryException {
+  const InvalidTempoException(super.message);
+}

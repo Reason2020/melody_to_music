@@ -24,6 +24,8 @@ void main() {
     double textScale = 1,
     Brightness brightness = Brightness.light,
     Set<int> doneSections = const {},
+    // Every lesson finished with perfect scores: shows stars, XP, badges.
+    bool allComplete = false,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -37,7 +39,19 @@ void main() {
     await registerTestDependencies();
     for (final l in Curriculum.lessons) {
       await getIt<ProgressRepository>().save(
-        LessonProgress(lessonId: l.id, completedSections: doneSections),
+        allComplete
+            ? LessonProgress(
+                lessonId: l.id,
+                completedSections: {
+                  for (var i = 0; i < l.sections.length; i++) i,
+                },
+                exerciseScores: {
+                  for (final e in l.exercises)
+                    e.id: const ExerciseScore(firstTryCorrect: 5, total: 5),
+                },
+                completedAt: DateTime(2026),
+              )
+            : LessonProgress(lessonId: l.id, completedSections: doneSections),
       );
     }
     final router = createAppRouter();
@@ -49,15 +63,18 @@ void main() {
   }
 
   const tabs = [AppRoutes.learn, AppRoutes.playground, AppRoutes.progress];
+  // Portrait screens: the tabs plus pages opened from them.
+  const pages = [...tabs, AppRoutes.about];
   const tools = [
     AppRoutes.keyboard,
     AppRoutes.intervals,
     AppRoutes.scales,
     AppRoutes.chords,
     AppRoutes.progressions,
+    AppRoutes.rhythm,
   ];
 
-  for (final route in tabs) {
+  for (final route in pages) {
     for (final brightness in Brightness.values) {
       testWidgets('$route (${brightness.name}): labels, targets, contrast', (
         tester,
@@ -72,7 +89,70 @@ void main() {
     }
   }
 
-  for (final route in tabs) {
+  // Earned state: done path nodes and stars, "all clear" card, earned badges.
+  for (final route in [AppRoutes.learn, AppRoutes.progress]) {
+    for (final brightness in Brightness.values) {
+      testWidgets('$route all earned (${brightness.name}): targets, contrast', (
+        tester,
+      ) async {
+        final handle = tester.ensureSemantics();
+        await open(tester, route, brightness: brightness, allComplete: true);
+        await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(textContrastGuideline));
+        handle.dispose();
+      });
+    }
+    testWidgets('$route all earned fits at 2× text on a small phone', (
+      tester,
+    ) async {
+      await open(
+        tester,
+        route,
+        size: const Size(320, 640),
+        textScale: 2,
+        allComplete: true,
+      );
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  // The lesson-complete screen with its rewards panel.
+  for (final brightness in Brightness.values) {
+    testWidgets('lesson summary (${brightness.name}): 2× text, contrast', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      final lesson = Curriculum.lessons.first;
+      await open(
+        tester,
+        AppRoutes.lesson(lesson.id),
+        size: const Size(320, 2400),
+        textScale: 2,
+        brightness: brightness,
+        doneSections: {for (var i = 0; i < lesson.sections.length; i++) i},
+      );
+      // Every step is done: continue to the last one (the player resumes
+      // part-way), then finish.
+      final finish = find.widgetWithText(FilledButton, 'Finish lesson');
+      for (
+        var i = 0;
+        i < lesson.sections.length && finish.evaluate().isEmpty;
+        i++
+      ) {
+        await tester.tap(find.widgetWithText(FilledButton, 'Continue'));
+        await tester.pumpAndSettle();
+      }
+      await tester.tap(finish);
+      await tester.pumpAndSettle();
+      expect(find.text('Lesson complete'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await expectLater(tester, meetsGuideline(textContrastGuideline));
+      handle.dispose();
+    });
+  }
+
+  for (final route in pages) {
     testWidgets('$route fits at 2× text on a small phone', (tester) async {
       await open(tester, route, size: const Size(320, 640), textScale: 2);
       expect(tester.takeException(), isNull);

@@ -60,3 +60,32 @@ String spokenChordStep(RomanNumeral numeral, Chord chord) {
     ?function?.name,
   ].join(', ');
 }
+
+/// A spelled note for screen readers: "C 4", "F sharp 4".
+String spokenNote(Note note) =>
+    '${spokenMusic(note.displayName)} ${note.octave}';
+
+/// "dotted quarter note", or "dotted quarter rest" when [rest].
+String spokenValue(RhythmicValue value, {bool rest = false}) =>
+    '${value.americanName} ${rest ? 'rest' : 'note'}';
+
+/// One event of a rhythm, where it falls in the bar:
+/// "C 4, quarter note, bar 1, beat 2"; "quarter rest, bar 1, after beat 3";
+/// adds ", crosses the barline" when it does.
+String spokenPlacedEvent(PlacedEvent placed) {
+  final position = placed.position;
+  final what = switch (placed.event) {
+    TimedNote(:final note, :final value) =>
+      '${spokenNote(note)}, ${spokenValue(value)}',
+    TimedRest(:final value) => spokenValue(value, rest: true),
+  };
+  final beat = position.isOnBeat
+      ? 'beat ${position.beat}'
+      : 'after beat ${position.beat}';
+  return [
+    what,
+    'bar ${position.bar}',
+    beat,
+    if (placed.crossesBarline) 'crosses the barline',
+  ].join(', ');
+}

@@ -3,6 +3,8 @@ import 'package:music_theory/music_theory.dart';
 import '../exercises/exercise.dart';
 import '../exercises/melody_rule.dart';
 import '../exercises/quiz.dart';
+import '../exercises/rhythm_rule.dart';
+import 'rhythm_ref.dart';
 
 /// One piece of a lesson section. Blocks are data; the app decides how to
 /// show them.
@@ -52,6 +54,26 @@ final class ListenBlock extends LessonBlock {
   final int firstMidi;
   final int lastMidi;
   final Duration noteLength;
+}
+
+/// Rhythms to choose from: tap one to hear it over the metronome (after a
+/// count-in) and see it on a beat grid.
+final class RhythmDemoBlock extends LessonBlock {
+  const RhythmDemoBlock({
+    required this.caption,
+    required this.rhythms,
+    this.metronome = true,
+    this.countInBars = 1,
+  });
+
+  final String caption;
+  final List<RhythmRef> rhythms;
+
+  /// Whether clicks mark the beats while a rhythm plays.
+  final bool metronome;
+
+  /// Bars of clicks before the rhythm starts.
+  final int countInBars;
 }
 
 /// Intervals from one root: tap an interval to hear it and see it.
@@ -287,16 +309,28 @@ final class CompositionBlock extends LessonBlock {
     required this.lastMidi,
     required this.successMessage,
     this.backing,
+    this.rhythm,
+    this.rhythmRules = const [],
   });
 
   final String instruction;
+
+  /// Pitch rules; they see only the notes' sounds, in order (rests skipped).
   final List<MelodyRule> rules;
   final int firstMidi;
   final int lastMidi;
   final String successMessage;
 
   /// Chords played under the melody on playback, one per melody note.
+  /// Not used together with [rhythm].
   final ProgressionRef? backing;
+
+  /// When set, each note gets a value from the palette and the melody is
+  /// played in time. Null: notes are played evenly, as before.
+  final RhythmSpec? rhythm;
+
+  /// Rhythm rules, checked only when [rhythm] is set.
+  final List<RhythmRule> rhythmRules;
 
   @override
   bool get requiresCompletion => true;

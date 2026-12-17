@@ -55,9 +55,11 @@ Context or Options instead of a separate section.
 | [0008](docs/adr/0008-curriculum-and-progress.md) | Lesson content as typed Dart; progress in shared_preferences | Accepted |
 | [0009](docs/adr/0009-saved-progressions-drift.md) | Saved progressions in SQLite with drift | Accepted |
 | [0010](docs/adr/0010-gamified-ui-derived-rewards.md) | Gamified UI; rewards derived from progress, not stored | Proposed |
+| [0011](docs/adr/0011-singing-input.md) | Singing input: record, then analyse; pYIN in a pure-Dart package; `record` for capture | Proposed (device check pending) |
+| [0012](docs/adr/0012-rhythm-display-and-music-font.md) | Rhythm shown as a beat grid plus Bravura note symbols | Accepted |
 
 ## Not yet decided (no ADR until they are)
-- Singing input: pitch-detection approach, on-device vs service, packages.
+- Singing input: see the Proposed ADR 0011 and its open questions.
 - Composition Studio scope and data model; musical time model in code
   (ADR 0002 fixes PPQ 480 but nothing implements it).
 - Backend: when, API style, auth, hosting (ADR 0004 only says Go/PostgreSQL

@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:music_theory/music_theory.dart';
 
+import '../model/rhythm_ref.dart';
 import 'keyboard_landmarks.dart';
 
 /// The result of checking one answer. Mistakes are information, not failure:
@@ -16,8 +17,8 @@ final class AnswerFeedback {
 /// One question of an exercise.
 ///
 /// A question can mark keys on the keyboard and play sounds; it is answered
-/// either on the keyboard ([KeyQuestion]) or by picking an option
-/// ([ChoiceQuestion]).
+/// on the keyboard ([KeyQuestion], [KeysQuestion]), by picking an option
+/// ([ChoiceQuestion]) or by building a rhythm ([RhythmBuildQuestion]).
 sealed class ExerciseQuestion {
   const ExerciseQuestion();
 
@@ -36,8 +37,13 @@ sealed class ExerciseQuestion {
   /// "play again"), e.g. a phrase ending in a cadence. Played after [sound].
   List<List<int>> get chordSequence => const [];
 
+  /// A rhythm played when the question appears (and on "play again"),
+  /// over the metronome. Null for questions without rhythm.
+  RhythmRef? get rhythm => null;
+
   /// Whether the question has anything to play.
-  bool get hasSound => sound.isNotEmpty || chordSequence.isNotEmpty;
+  bool get hasSound =>
+      sound.isNotEmpty || chordSequence.isNotEmpty || rhythm != null;
 
   /// Whether to show the keyboard. Ear-training questions hide it so the
   /// answer is not visible.
@@ -61,6 +67,34 @@ abstract class KeysQuestion extends ExerciseQuestion {
   Set<int> get exampleAnswer;
 
   AnswerFeedback check(Set<int> keys);
+}
+
+/// Answered by adding note values until the bar(s) are full, e.g. "complete
+/// the bar". Any answer that fills [bars] bars exactly, without a note
+/// running over a barline, is right; there is no single stored answer.
+abstract class RhythmBuildQuestion extends ExerciseQuestion {
+  const RhythmBuildQuestion();
+
+  TimeSignature get meter;
+
+  /// Notes and rests already in place, before the learner's values.
+  List<TimedEvent> get given;
+
+  /// How many bars the finished rhythm fills.
+  int get bars;
+
+  /// Values the learner can add.
+  List<RhythmicValue> get palette;
+
+  /// One right answer (used by tests to make sure every question can be
+  /// answered with the palette).
+  List<RhythmicValue> get exampleAnswer;
+
+  /// Checks [given] followed by notes of the [added] values.
+  AnswerFeedback check(List<RhythmicValue> added);
+
+  @override
+  bool get showKeyboard => false;
 }
 
 /// Answered by choosing one of [options].

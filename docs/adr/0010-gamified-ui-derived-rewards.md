@@ -13,7 +13,8 @@ The UI moves to a playful, game-like look (palette FF933E · FFCB56 · FFE9A9 ·
   `test/app/app_theme_test.dart` checks every text pair is ≥ 4.5:1.
   Piano keys keep their fixed `PianoColors`.
 - **Rewards are computed, not stored.** `GameRules` / `GameStats`
-  (`features/progress/domain/game_stats.dart`) derive XP, level, 0–3 stars per
+  (`features/learn/domain/game_stats.dart`, next to the progress they read;
+  the Progress tab only presents them) derive XP, level, 0–3 stars per
   lesson and badges from the existing `LessonProgress` (finished steps,
   completion, best first-try scores). No new storage, no migration; changing
   a rule re-scores everyone consistently.

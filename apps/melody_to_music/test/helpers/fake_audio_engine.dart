@@ -6,6 +6,16 @@ class FakeAudioEngine implements AudioEngine {
 
   /// Every batch passed to [schedule], in order.
   final List<List<ScheduledNote>> scheduled = [];
+
+  /// Every call to [scheduleClicks], in order. (Not added to [log], so
+  /// existing log expectations are unchanged.)
+  final List<
+    ({int count, Duration interval, int accentEvery, Duration startOffset})
+  >
+  clicks = [];
+
+  /// How many returned playbacks were cancelled.
+  int cancelled = 0;
   bool _ready = false;
   int _nextVoice = 1;
   final Map<VoiceId, int> _voices = {};
@@ -38,7 +48,7 @@ class FakeAudioEngine implements AudioEngine {
   ScheduledPlayback schedule(List<ScheduledNote> notes) {
     log.add('schedule ${notes.length}');
     scheduled.add(notes);
-    return _NoPlayback();
+    return _NoPlayback(this);
   }
 
   @override
@@ -47,7 +57,15 @@ class FakeAudioEngine implements AudioEngine {
     required Duration interval,
     int accentEvery = 4,
     Duration startOffset = Duration.zero,
-  }) => _NoPlayback();
+  }) {
+    clicks.add((
+      count: count,
+      interval: interval,
+      accentEvery: accentEvery,
+      startOffset: startOffset,
+    ));
+    return _NoPlayback(this);
+  }
 
   @override
   void stopAll() => log.add('stopAll');
@@ -57,6 +75,10 @@ class FakeAudioEngine implements AudioEngine {
 }
 
 class _NoPlayback implements ScheduledPlayback {
+  _NoPlayback(this._engine);
+
+  final FakeAudioEngine _engine;
+
   @override
-  void cancel() {}
+  void cancel() => _engine.cancelled++;
 }

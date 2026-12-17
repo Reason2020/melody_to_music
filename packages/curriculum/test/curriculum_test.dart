@@ -201,6 +201,30 @@ void main() {
         }
       });
 
+      test('compositions with rhythm have no backing and a palette', () {
+        for (final block in blocks.whereType<CompositionBlock>()) {
+          final rhythm = block.rhythm;
+          if (rhythm == null) {
+            expect(block.rhythmRules, isEmpty);
+            continue;
+          }
+          // Backing means one chord per note; with rhythm it has no meaning.
+          expect(block.backing, isNull);
+          expect(rhythm.palette, contains(rhythm.defaultValue));
+          expect(rhythm.bars, greaterThan(0));
+        }
+      });
+
+      test('rhythm demos have rhythms with pitches', () {
+        for (final block in blocks.whereType<RhythmDemoBlock>()) {
+          expect(block.rhythms, isNotEmpty);
+          for (final r in block.rhythms) {
+            expect(r.events.whereType<TimedNote>(), isNotEmpty);
+            expect(r.layout.barlineCrossings, isEmpty);
+          }
+        }
+      });
+
       test('generated questions fit their keyboards (50 seeds)', () {
         for (final block in blocks.whereType<ExerciseBlock>()) {
           final g = block.generator;
@@ -221,6 +245,18 @@ void main() {
                 }
                 expect(q.check(q.exampleAnswer).correct, isTrue);
                 expect(q.check(const {}).correct, isFalse);
+              }
+              for (final e in [...?q.rhythm?.events]) {
+                if (e is TimedNote) {
+                  expect(
+                    e.note.midi,
+                    inInclusiveRange(g.firstMidi, g.lastMidi),
+                  );
+                }
+              }
+              if (q is RhythmBuildQuestion) {
+                expect(q.check(q.exampleAnswer).correct, isTrue);
+                expect(q.check(const []).correct, isFalse);
               }
               if (q is ChoiceQuestion) {
                 expect(q.options.toSet(), hasLength(q.options.length));
