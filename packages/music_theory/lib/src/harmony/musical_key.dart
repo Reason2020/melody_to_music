@@ -1,4 +1,5 @@
 import '../chord/chord.dart';
+import '../exceptions.dart';
 import '../interval/interval.dart';
 import '../pitch/accidental.dart';
 import '../pitch/note.dart';
@@ -190,6 +191,100 @@ final class MusicalKey {
 
   /// The chord [numeral] stands for in this key.
   Chord chord(RomanNumeral numeral) => numeral.chordIn(this);
+
+  /// Names the MIDI note [midi] (0–127) in this key, e.g. a sung pitch that
+  /// has already been rounded to a semitone. This is a convention, not a fact
+  /// (docs/theory-conventions.md → "Naming a MIDI note in a key"):
+  ///
+  /// 1. **Notes of the key** take the key's spelling. In a major key these are
+  ///    the major scale; in a minor key the natural minor plus the raised 6th
+  ///    and 7th (melodic and harmonic minor), so A minor has F, F♯, G and G♯:
+  ///    MIDI 68 in A minor is G♯4, never A♭4.
+  /// 2. **Other notes** take the name with the fewest accidentals: a white
+  ///    key is a natural (F in D major, not E♯; E in C minor, not F♭), and a
+  ///    black key is a sharp in sharp keys and in C major / A minor and a flat
+  ///    in flat keys (D♯ in D major, D♭ in F major). They never need a double
+  ///    sharp or flat: in C♯ and C♭ major every note outside the key is a
+  ///    natural.
+  ///
+  /// The octave number follows the letter, so 60 in C♯ major is B♯3 and 59 in
+  /// C♭ major is C♭4 (see [Note]).
+  ///
+  /// Throws [RangeError] when [midi] is outside 0–127, and
+  /// [SpellingOutOfRangeException] when the key's own spelling of that pitch
+  /// would need more than a double sharp or flat (only for tonics that already
+  /// carry a double accidental, which are not taught).
+  Note spellMidi(int midi) {
+    RangeError.checkValueInInterval(midi, 0, 127, 'midi');
+    final pitchClass = midi % 12;
+    for (final degree in _degreesInKey) {
+      if (degree.pitchClass != pitchClass) continue;
+      final spelling = degree.spelling;
+      if (spelling == null) {
+        throw SpellingOutOfRangeException(
+          'The ${degree.name} of $name would need more than a double sharp or '
+          'flat.',
+        );
+      }
+      final base =
+          spelling.letter.naturalPitchClass + spelling.accidental.alteration;
+      return Note(
+        spelling.letter,
+        spelling.accidental,
+        (midi - base) ~/ 12 - 1,
+      );
+    }
+    return _outsideKey(midi);
+  }
+
+  /// The spelled degrees that count as "in the key" for [spellMidi]: the
+  /// key's scale, plus the raised 6th and 7th in minor. A raised degree that
+  /// cannot be spelled has a null spelling.
+  List<({String name, int pitchClass, Note? spelling})> get _degreesInKey {
+    final degrees = <({String name, int pitchClass, Note? spelling})>[
+      for (final n in scale.notes)
+        (
+          name: 'scale note ${n.displayName}',
+          pitchClass: n.pitchClass.value,
+          spelling: n,
+        ),
+    ];
+    if (mode == KeyMode.minor) {
+      for (final (label, interval) in [
+        ('raised 6th', Interval.majorSixth),
+        ('raised 7th', Interval.majorSeventh),
+      ]) {
+        Note? raised;
+        try {
+          raised = tonic.transpose(interval);
+        } on SpellingOutOfRangeException {
+          raised = null;
+        }
+        degrees.add((
+          name: label,
+          pitchClass: (tonic.midi + interval.semitones) % 12,
+          spelling: raised,
+        ));
+      }
+    }
+    return degrees;
+  }
+
+  /// A note outside the key: the spelling with the fewest accidentals; one
+  /// sharp against one flat is decided by the key signature (sharps when it
+  /// has sharps or nothing, flats when it has flats).
+  Note _outsideKey(int midi) {
+    final preferSharp = signatureCount >= 0;
+    // Each candidate has a different alteration, so the cost is unique.
+    int cost(Note n) {
+      final alteration = n.accidental.alteration;
+      final against = preferSharp ? alteration < 0 : alteration > 0;
+      return alteration.abs() * 2 + (against ? 1 : 0);
+    }
+
+    return Note.fromMidi(midi).enharmonicSpellings
+        .reduce((a, b) => cost(b) < cost(a) ? b : a);
+  }
 
   @override
   bool operator ==(Object other) =>

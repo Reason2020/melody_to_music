@@ -15,8 +15,8 @@ final class Scale {
   Scale._(this.tonic, this.type, this.notes, this._descendingNotes);
 
   /// Builds the scale, or throws [SpellingOutOfRangeException] when a degree
-  /// would need more than a double sharp or flat (e.g. B♯ harmonic minor,
-  /// whose 7th would be A triple sharp).
+  /// would need more than a double sharp or flat (e.g. D𝄪 harmonic minor,
+  /// whose 7th would be C triple sharp).
   factory Scale(Note tonic, ScaleType type) {
     List<Note> spell(List<Interval> degrees) {
       try {

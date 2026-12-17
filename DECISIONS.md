@@ -51,7 +51,7 @@ Context or Options instead of a separate section.
 | [0004](docs/adr/0004-local-first-no-backend.md) | Local-first; no backend in the MVP | Accepted |
 | [0005](docs/adr/0005-platforms-and-toolchain.md) | Target platforms (iOS, Android; macOS for dev) and toolchain (FVM, Flutter 3.50.3) | Accepted |
 | [0006](docs/adr/0006-theory-oracle.md) | music21 as an independent test oracle | Accepted |
-| [0007](docs/adr/0007-audio-playback.md) | Audio playback: SoLoud with a sampled piano | Accepted (Android untested) |
+| [0007](docs/adr/0007-audio-playback.md) | Audio playback: SoLoud with a sampled piano | Accepted (Android: emulator only) |
 | [0008](docs/adr/0008-curriculum-and-progress.md) | Lesson content as typed Dart; progress in shared_preferences | Accepted |
 | [0009](docs/adr/0009-saved-progressions-drift.md) | Saved progressions in SQLite with drift | Accepted |
 | [0010](docs/adr/0010-gamified-ui-derived-rewards.md) | Gamified UI; rewards derived from progress, not stored | Proposed |

@@ -10,3 +10,4 @@ workspace:
   - packages/music_theory
   - packages/audio_engine
   - packages/curriculum
+  - packages/pitch_analysis

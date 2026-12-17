@@ -440,6 +440,56 @@ def roman_identification() -> list[dict]:
     return rows
 
 
+def key_spell() -> list[dict]:
+    """Naming a MIDI note in a key (docs/theory-conventions.md, "Naming a MIDI
+    note in a key"): every MIDI note 21-108 (the piano range) whose pitch
+    belongs to the key, in every key of KEY_TONICS. "In the key" is the major
+    scale, or the natural minor plus the raised 6th (ascending melodic minor)
+    and raised 7th (harmonic minor). music21 spells those degrees; the octave
+    is the one at which that spelling sounds the MIDI note (B#3 = 60).
+    Notes outside the key follow our own convention, which music21 has no
+    function for, so they are hand-tested (key_spell_test.dart)."""
+    rows = []
+    for letter, alt in KEY_TONICS:
+        for mode in ("major", "minor"):
+            k = m21key.Key(_key_name(letter, alt, mode))
+            degrees = list(k.pitches[:7])
+            if mode == "minor":
+                tonic = k.tonic.name
+                degrees.append(
+                    m21scale.MelodicMinorScale(tonic).pitchFromDegree(
+                        6, direction=m21scale.Direction.ASCENDING
+                    )
+                )
+                degrees.append(
+                    m21scale.HarmonicMinorScale(tonic).pitchFromDegree(7)
+                )
+            by_pitch_class = {}
+            for d in degrees:
+                pc = int(d.ps) % 12
+                if pc in by_pitch_class:
+                    raise SystemExit(f"{k}: two degrees share pitch class {pc}")
+                by_pitch_class[pc] = d.name
+            for midi in range(21, 109):
+                name = by_pitch_class.get(midi % 12)
+                if name is None:
+                    continue
+                p = m21pitch.Pitch(name)
+                p.octave = 4
+                p.octave += (midi - int(p.ps)) // 12
+                if int(p.ps) != midi:
+                    raise SystemExit(f"{k}: could not place {name} at {midi}")
+                rows.append(
+                    {
+                        "tonic": f"{letter}{ALTERATIONS[alt]}",
+                        "mode": mode,
+                        "midi": midi,
+                        "note": _result(p),
+                    }
+                )
+    return rows
+
+
 # Rhythm and meter (docs/theory-conventions.md, "Rhythm and meter").
 PPQ = 480
 NOTE_VALUES = ["whole", "half", "quarter", "eighth", "16th"]
@@ -538,6 +588,7 @@ def main() -> None:
         "roman_identification.json",
         {"meta": meta, "cases": roman_identification()},
     )
+    write("key_spell.json", {"meta": meta, "cases": key_spell()})
     write("rhythmic_values.json", {"meta": meta, "cases": rhythmic_values()})
     write("time_signatures.json", {"meta": meta, "cases": time_signatures()})
     write("tempi.json", {"meta": meta, "cases": tempi()})

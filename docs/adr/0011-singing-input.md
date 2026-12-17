@@ -1,6 +1,7 @@
 # 0011 — Singing input: record a sung phrase, then turn it into notes
 
-**Status:** Proposed (2026-12-17). Research spike M10b; no code yet. Needs a
+**Status:** Proposed (2026-12-17). Research spike M10b; capture and analysis built in M11
+steps A–B (synthetic signals only). Needs a
 1–2 day device check (iPhone + Android) before acceptance.
 
 ## Context
@@ -67,7 +68,7 @@ These are synthetic signals; phone CPU and real voices are **not measured**.
   with `record` and registered in DI. App tests use a fake.
 - **`audio_engine` is the single owner of the audio session.**
   - Normally: *playback*.
-  - While the singing screen is open: *playAndRecord*, with `defaultToSpeaker`, A2DP and Measurement mode.
+  - While the singing screen is open: *playAndRecord*, with `defaultToSpeaker` and Measurement mode (no Bluetooth: M11 decision 6).
   - `record`'s own session management is turned off.
 - **No playback while recording in v1.** A reference note may play before
   recording starts; the count-in is visual.
@@ -95,6 +96,13 @@ These are synthetic signals; phone CPU and real voices are **not measured**.
   - accuracy on real untrained voices.
 
 ## Open questions for the product owner
+Answered 2026-12-17 (recommendations accepted). The answers are in
+[M11](../milestones/M11-singing-input.md) → Decisions: monophonic only;
+proportional lengths in v1; the learner picks the key; cents shown plus
+optional "Snap to key"; optional starting note; no Bluetooth microphone in
+v1; audio discarded after analysis. The status stays Proposed until the
+device check (M11 step A).
+
 1. Monophonic only; polyphonic transcription stays a non-goal?
 2. v1 rhythm: notes in order with proportional lengths, or durations in ticks (needs M10 and a tempo/count-in UX)?
 3. Key for spelling: learner picks it, or the app estimates it?

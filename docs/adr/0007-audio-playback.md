@@ -1,6 +1,6 @@
 # 0007 — Audio playback: SoLoud with a sampled piano
 
-**Status:** Accepted (2026-12-14). On iPhone the latency felt minimal (user test, 2026-12-14). Android is not yet tested.
+**Status:** Accepted (2026-12-14). On iPhone the latency felt minimal (user test, 2026-12-14). Android: plays without errors on an Android 16 emulator (Pixel 8 Pro, 2026-12-17); latency on a real Android phone is not yet tested.
 
 ## Context
 Learning by ear needs instant, polyphonic, in-tune playback, and progressions

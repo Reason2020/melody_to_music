@@ -8,7 +8,7 @@ All commands run from the repository root unless a `cd` is shown.
 | [FVM](https://fvm.app) | any recent | Pins Flutter via `.fvmrc` |
 | Flutter | **3.50.3** (Dart 3.14.3) | Always `fvm flutter …` / `fvm dart …`, or `.fvm/flutter_sdk/bin/…` (what `tools/check.sh` uses) |
 | Xcode | for iOS/macOS builds | macOS is the fast development target |
-| Android SDK | for Android | Not yet verified on this project (ADR 0007) |
+| Android SDK | for Android | Platform **37** (compileSdk, needed by permission_handler) and licences accepted (`fvm flutter doctor --android-licenses`). Debug APK builds and runs on the Pixel 8 Pro emulator (Android 16); not yet tested on a real phone |
 | Python 3 | only for `tools/theory_oracle` and `tools/audio_assets` | Not needed to build or test the app |
 | Go | **not used yet** | No `backend/` exists (ADR 0004) |
 
@@ -101,7 +101,7 @@ Android 12+ uses the system splash (`values-v31` styles).
 cd apps/melody_to_music
 fvm flutter build macos
 fvm flutter build ios        # needs signing set up in Xcode
-fvm flutter build apk        # Android: not yet verified
+fvm flutter build apk        # Android (emulator-tested; real phone pending)
 ```
 
 ## Git workflow

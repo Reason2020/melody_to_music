@@ -87,6 +87,11 @@ Conventions: `docs/theory-conventions.md` → Rhythm and meter.
   `signature`, `signatureCount`, `relative` (minor tonic a minor 3rd below),
   `parallel`.
 - Signatures from 7♭ to 7♯; a minor key's signature is natural minor's.
+- **Built (M11, not yet in the app):** `MusicalKey.spellMidi(midi)` names a
+  MIDI note (e.g. a sung pitch) in a key: notes of the key (minor: natural +
+  raised 6th and 7th) take the key's spelling; other notes the fewest
+  accidentals, sharps or flats by the signature. Conventions → "Naming a MIDI
+  note in a key".
 - Circle of fifths: taught in lesson 7 (curriculum), not an engine type.
 
 ## Diatonic harmony and Roman numerals — Built, Taught (lessons 6, 8, 9)

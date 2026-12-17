@@ -30,7 +30,8 @@ CI, audio input. Versions: `pubspec.yaml` files and `.fvmrc`.
 | `apps/melody_to_music` | Flutter app: `lib/{app,core,features,shared}` |
 | `packages/music_theory` | Pure Dart theory engine, **no runtime deps** |
 | `packages/curriculum` | Lessons (typed Dart), exercise generators, checkers |
-| `packages/audio_engine` | `AudioEngine` interface + SoLoud implementation |
+| `packages/audio_engine` | `AudioEngine` (SoLoud playback) + `AudioInput` (`record` capture) |
+| `packages/pitch_analysis` | Pure Dart: sung phrase → notes (pYIN-style, ADR 0011), **no runtime deps** |
 | `tools/` | `check.sh` (quality gate), `theory_oracle/` (music21), `audio_assets/` |
 | `docs/adr/`, `docs/milestones/`, `docs/theory-conventions.md` | Decisions, milestone records, theory conventions |
 
@@ -110,8 +111,8 @@ Orchestration:
   changes, or changes to what is taught.
 
 ## Roadmap
-M0 foundation ✅ · M1 engine core ✅ · M2 audio ✅ (Android untested) ·
+M0 foundation ✅ · M1 engine core ✅ · M2 audio ✅ (Android: emulator only) ·
 M3 keyboard ✅ · M4 lesson slice ✅ · M5 intervals ✅ · M6 scales ✅ ·
 M7 chords ✅ · M8 progressions ✅ · M9 lessons + polish ✅ · gamified UI
 (ADR 0010, proposed) · M10 rhythm ✅ (docs/milestones/M10-rhythm.md).
-Next: singing input (ADR 0011, proposed) — see [PRODUCT.md](PRODUCT.md) → Roadmap.
+M11 singing input in progress (docs/milestones/M11-singing-input.md).

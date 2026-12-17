@@ -136,6 +136,44 @@ mention the alternative when a learner is likely to meet it.
 - A minor key's signature is that of **natural minor**; the raised 6th and 7th
   are written as accidentals.
 
+## Naming a MIDI note in a key (sung or played pitches)
+**Approved** by the product owner (2026-12-17, M11 question 3b), including the
+"fewest accidentals first" reading below.
+A sung pitch (rounded to a semitone) or a MIDI number has no spelling, so the
+engine (`MusicalKey.spellMidi`) names it from the key the learner chose. This
+is a **convention**, not a fact: a single pitch with no harmony around it can
+be spelled more than one way, and tonal-harmony texts spell chromatic notes
+by their function (the leading tone of V/V is ♯4, a borrowed iv has ♭6;
+Kostka/Payne, chapters on secondary functions and mode mixture), which a lone
+pitch cannot tell us. Product owner approval: 2026-12-17 (M11, question 3b).
+- **Notes of the key take the key's spelling.** Major keys: the major scale.
+  Minor keys: the natural minor **plus the raised 6th and 7th** (ascending
+  melodic and harmonic minor), because minor-key music uses all three forms
+  (see Harmony above) and the raised notes are written as accidentals on the
+  natural-minor signature. So in A minor, F, F♯, G and G♯ are all notes of
+  the key, and the pitch between G and A is G♯ (the leading tone), never A♭;
+  G♯ minor's leading tone is F𝄪, not G.
+- **Other notes take the name with the fewest accidentals.** A white key is
+  a natural (F in D major, not E♯; E in C minor, not F♭; B in F major, not
+  C♭). A black key gets one sharp in sharp keys and in C major / A minor, and
+  one flat in flat keys (D♯ in D major, D♭ in F major, G♭ in D minor). Notes
+  outside the key therefore never need a double sharp or flat: in C♯ major
+  (D E G A B) and C♭ major (C D F G A) they are all naturals.
+- The key's own spellings keep their double accidentals and their octave
+  rule: 60 is B♯3 in C♯ major, 71 is C♭5 in G♭ major (see Pitch and
+  octaves).
+- Why: the key signature is what a reader sees, and notation programs that
+  name notes played on a MIDI keyboard work in a similar key-dependent way
+  (details vary by program). Fewest accidentals keeps the names readable for
+  beginners.
+- **Alternative lessons may mention:** the *harmonic chromatic scale* (taught
+  by ABRSM; Eric Taylor, *The AB Guide to Music Theory*) spells notes outside
+  the key by degree whatever the signature: ♭2, ♭3, ♯4, ♭6, ♭7 (in C:
+  D♭ E♭ F♯ A♭ B♭). Our rule differs from it, e.g. C♯ (not D♭) in C major,
+  A♯ (not B♭) in A minor, G♭ (not F♯) in D minor.
+- Only music21's spelling of the key's own notes is used as an oracle; it has
+  no function for this rule, so notes outside the key are hand-tested.
+
 ## Modes (lessons)
 - Each mode is described by how it differs from the familiar scale with the
   same 3rd on the same tonic: major for Lydian and Mixolydian, natural minor

@@ -5,7 +5,7 @@
 > [`DECISIONS.md`](DECISIONS.md); this file describes the resulting shape.
 
 ## Overview
-A Dart **pub workspace** monorepo (ADR 0001) with one Flutter app and three
+A Dart **pub workspace** monorepo (ADR 0001) with one Flutter app and four
 packages. Everything runs on the device; there is no backend (ADR 0004).
 
 ```mermaid
@@ -13,18 +13,21 @@ graph TD
   app["apps/melody_to_music<br/>(Flutter app)"]
   cur["packages/curriculum<br/>(pure Dart)"]
   mt["packages/music_theory<br/>(pure Dart, no deps)"]
-  ae["packages/audio_engine<br/>(Flutter, SoLoud)"]
+  ae["packages/audio_engine<br/>(Flutter, SoLoud, record)"]
+  pa["packages/pitch_analysis<br/>(pure Dart, no deps)"]
   oracle["tools/theory_oracle<br/>(Python, music21)"]
   app --> cur
   app --> mt
   app --> ae
+  app --> pa
   cur --> mt
   oracle -. "JSON fixtures (test only)" .-> mt
 ```
 
 **Dependency rule:** arrows only point down. `music_theory` depends on
 nothing; `curriculum` only on `music_theory`; `audio_engine` knows MIDI
-numbers, not spelling. Only the app wires everything together.
+numbers, not spelling; `pitch_analysis` depends on nothing and returns MIDI
+numbers, never spellings. Only the app wires everything together.
 
 ## Flutter app (`apps/melody_to_music`) — Built
 Feature-first layout (ADR 0003):
@@ -129,12 +132,19 @@ live here, not in the engine.
   `schedule` calls share the engine clock exactly; click → piano onset is a
   constant 3.2 ms (attack shape) (`integration_test/rhythm_alignment_test.dart`).
 
-### Audio input — Proposed (ADR 0011), not built
-Record a sung phrase, then analyse it: pYIN-style pitch tracking in a new
-pure-Dart `packages/pitch_analysis`; capture with `record` behind an
-`AudioInput` interface in `audio_engine`, which owns the audio session; no
-playback while recording. Needs a device check and the product owner's
-answers before any code.
+### Audio input — capture Built, analysis Planned (ADR 0011, M11)
+- **Built (M11 step A):** `AudioInput` interface (permission, `start`,
+  `stop` → `Recording` of mono float samples, `cancel`, `level` stream).
+  `RecordAudioInput` implements it on `record` (16-bit PCM in memory, never
+  written to disk) with `permission_handler` on iOS/Android. `audio_engine`
+  owns the session: *playAndRecord* + measurement mode while recording, back
+  to the piano's *playback* configuration afterwards. Callers stop playback
+  before recording. Tests use `FakeAudioInput`. Developer check: Audio Lab →
+  Mic check.
+- **In progress (M11 step B):** `packages/pitch_analysis`, pure Dart:
+  `PitchAnalyzer.analyze(samples, sampleRate)` → notes (MIDI, cents,
+  timing, confidence), the f0 track, the phrase tuning offset and a verdict.
+  pYIN-style tracking (ADR 0011). **Planned:** Playground → Sing (step D).
 
 ## Backend — Planned, not started
 ADR 0001 reserves `backend/` (Go) and ADR 0004 introduces a Go/PostgreSQL
