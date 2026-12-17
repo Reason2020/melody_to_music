@@ -8,11 +8,15 @@ import 'package:material_ui/material_ui.dart';
 import 'package:music_theory/music_theory.dart';
 
 import '../../../shared/music_ui/piano_keyboard/piano_keyboard.dart';
+import 'mic_check_section.dart';
 
 class AudioLabPage extends StatefulWidget {
-  const AudioLabPage({super.key, required this.engine});
+  const AudioLabPage({super.key, required this.engine, required this.input});
 
   final AudioEngine engine;
+
+  /// Microphone, for the M11 mic check.
+  final AudioInput input;
 
   @override
   State<AudioLabPage> createState() => _AudioLabPageState();
@@ -208,6 +212,8 @@ class _AudioLabPageState extends State<AudioLabPage> {
             'scheduled scale is steadier than the Dart Timer one.',
             style: text.bodySmall,
           ),
+          const Divider(height: 32),
+          if (ready) MicCheckSection(engine: _engine, input: widget.input),
         ],
       ),
     );

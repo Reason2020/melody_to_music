@@ -20,6 +20,10 @@ void configureDependencies() {
     SoloudAudioEngine.new,
     dispose: (engine) => engine.dispose(),
   );
+  getIt.registerLazySingleton<AudioInput>(
+    RecordAudioInput.new,
+    dispose: (input) => input.dispose(),
+  );
   getIt
     ..registerLazySingleton<KeyValueStore>(SharedPreferencesStore.new)
     ..registerLazySingleton<ProgressRepository>(

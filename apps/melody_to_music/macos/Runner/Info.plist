@@ -28,5 +28,7 @@
 	<string>MainMenu</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Melody to Music listens while you sing so it can show your melody as notes. Recordings stay on this device.</string>
 </dict>
 </plist>

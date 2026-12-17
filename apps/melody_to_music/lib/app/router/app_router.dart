@@ -161,8 +161,10 @@ GoRouter createAppRouter() {
                     GoRoute(
                       path: 'audio-lab',
                       parentNavigatorKey: rootKey,
-                      builder: (context, state) =>
-                          AudioLabPage(engine: getIt<AudioEngine>()),
+                      builder: (context, state) => AudioLabPage(
+                        engine: getIt<AudioEngine>(),
+                        input: getIt<AudioInput>(),
+                      ),
                     ),
                 ],
               ),

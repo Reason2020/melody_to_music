@@ -23,6 +23,8 @@ dependencies:
   material_ui: ^1.1.0
   music_theory:
     path: ../../packages/music_theory
+  pitch_analysis:
+    path: ../../packages/pitch_analysis
   shared_preferences: ^2.5.6
   uuid: ^4.7.0
 

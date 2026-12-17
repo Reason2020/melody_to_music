@@ -6,7 +6,10 @@ plugins {
 
 android {
     namespace = "com.melodytomusic.melody_to_music"
-    compileSdk = flutter.compileSdkVersion
+    // 37, not flutter.compileSdkVersion (36): permission_handler_android 14.x
+    // (microphone permission, ADR 0011) needs it. Build-time only; the devices
+    // the app runs on are set by minSdk/targetSdk below.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
