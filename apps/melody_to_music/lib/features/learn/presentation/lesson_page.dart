@@ -5,7 +5,11 @@ import 'package:curriculum/curriculum.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../app/theme/app_palette.dart';
+import '../../../shared/widgets/game_widgets.dart';
+import '../../progress/domain/game_stats.dart';
 import '../application/lesson_player_cubit.dart';
+import '../domain/lesson_progress.dart';
 import 'blocks/block_views.dart';
 
 /// Plays one lesson: Learn → Experiment → Practice → Apply.
@@ -124,19 +128,32 @@ class _Steps extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<LessonPlayerCubit>();
-    return Wrap(
-      spacing: 6,
-      runSpacing: 6,
+    final total = state.lesson.sections.length;
+    final done = state.progress.completedSections.length;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (final (i, section) in state.lesson.sections.indexed)
-          ChoiceChip(
-            label: Text(section.kind.label),
-            avatar: state.progress.completedSections.contains(i)
-                ? const Icon(Icons.check, size: 16)
-                : null,
-            selected: i == state.sectionIndex,
-            onSelected: (_) => cubit.goToSection(i),
-          ),
+        LinearProgressIndicator(
+          semanticsLabel: 'Lesson steps done',
+          value: done / total,
+          minHeight: 14,
+        ),
+        const SizedBox(height: 10),
+        Wrap(
+          spacing: 6,
+          runSpacing: 6,
+          children: [
+            for (final (i, section) in state.lesson.sections.indexed)
+              ChoiceChip(
+                label: Text(section.kind.label),
+                avatar: state.progress.completedSections.contains(i)
+                    ? const Icon(Icons.check_rounded, size: 16)
+                    : null,
+                selected: i == state.sectionIndex,
+                onSelected: (_) => cubit.goToSection(i),
+              ),
+          ],
+        ),
       ],
     );
   }
@@ -241,18 +258,8 @@ class _Summary extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        Icon(
-          Icons.celebration_outlined,
-          size: 48,
-          color: Theme.of(context).colorScheme.primary,
-        ),
-        const SizedBox(height: 8),
-        Text(
-          'Lesson complete',
-          style: text.headlineSmall,
-          textAlign: TextAlign.center,
-        ),
-        const SizedBox(height: 16),
+        _Rewards(lesson: lesson, progress: state.progress),
+        const SizedBox(height: 20),
         Text('You can now', style: text.titleSmall),
         for (final objective in lesson.objectives) Text('✓  $objective'),
         if (exercises.isNotEmpty) ...[
@@ -293,6 +300,69 @@ class _Summary extends StatelessWidget {
           child: const Text('Review this lesson'),
         ),
       ],
+    );
+  }
+}
+
+/// The game payoff at the end of a lesson: stars and XP.
+class _Rewards extends StatelessWidget {
+  const _Rewards({required this.lesson, required this.progress});
+
+  final Lesson lesson;
+  final LessonProgress progress;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    final stars = GameRules.lessonStars(lesson, progress);
+    final xp = GameRules.lessonXp(lesson, progress);
+    const ink = AppPalette.ink;
+    return ChunkyPanel(
+      color: AppPalette.yellow,
+      gradientTo: AppPalette.orange,
+      edge: AppPalette.orangeDeep,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+      child: Column(
+        children: [
+          const ExcludeSemantics(
+            child: Icon(Icons.emoji_events_rounded, size: 56, color: ink),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            'Lesson complete',
+            style: text.headlineSmall?.copyWith(color: ink),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 8),
+          StarRow(
+            stars: stars,
+            size: 44,
+            filledColor: Colors.white,
+            emptyColor: ink.withValues(alpha: 0.35),
+          ),
+          const SizedBox(height: 10),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Text(
+              '$xp XP earned in this lesson',
+              style: text.labelLarge?.copyWith(color: ink),
+              textAlign: TextAlign.center,
+            ),
+          ),
+          if (stars < 3 && lesson.exercises.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            Text(
+              'Get every answer right first time for 3 stars.',
+              style: text.bodyMedium?.copyWith(color: ink),
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ],
+      ),
     );
   }
 }

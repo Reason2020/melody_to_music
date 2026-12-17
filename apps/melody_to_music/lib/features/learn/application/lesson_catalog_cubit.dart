@@ -3,6 +3,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/error/result.dart';
+import '../../progress/domain/game_stats.dart';
 import '../domain/lesson_progress.dart';
 import '../domain/progress_repository.dart';
 
@@ -54,3 +55,7 @@ class LessonCatalogCubit extends Cubit<List<LessonEntry>> {
         open.firstOrNull;
   }
 }
+
+/// Rewards for the lessons in [entries].
+GameStats gameStatsOf(List<LessonEntry> entries) =>
+    GameStats.from([for (final e in entries) (e.lesson, e.progress)]);

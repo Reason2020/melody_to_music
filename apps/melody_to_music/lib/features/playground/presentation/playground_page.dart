@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/router/app_routes.dart';
+import '../../../app/theme/app_palette.dart';
 
 /// Entry point to the Playground tools. Each milestone adds one.
 class PlaygroundPage extends StatelessWidget {
@@ -13,63 +14,56 @@ class PlaygroundPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Playground')),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
         children: [
-          Card(
-            child: ListTile(
-              leading: const Icon(Icons.piano),
-              title: const Text('Keyboard'),
-              subtitle: const Text(
-                'Play, name every key, and count half and whole steps.',
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Text(
+              'Free play: no scores, just sounds. Try what you learned.',
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => context.push(AppRoutes.keyboard),
             ),
           ),
-          Card(
-            child: ListTile(
-              leading: const Icon(Icons.straighten),
-              title: const Text('Intervals'),
-              subtitle: const Text(
-                'Pick a note and an interval: see it spelled, hear it, invert it.',
-              ),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => context.push(AppRoutes.intervals),
-            ),
+          _ToolCard(
+            icon: Icons.piano_rounded,
+            color: AppPalette.orange,
+            title: 'Keyboard',
+            subtitle: 'Play, name every key, and count half and whole steps.',
+            onTap: () => context.push(AppRoutes.keyboard),
           ),
-          Card(
-            child: ListTile(
-              leading: const Icon(Icons.stairs),
-              title: const Text('Scales'),
-              subtitle: const Text(
+          _ToolCard(
+            icon: Icons.straighten_rounded,
+            color: AppPalette.sky,
+            onColor: AppPalette.navy,
+            title: 'Intervals',
+            subtitle: 'Pick a note and an interval: see it spelled, hear it, invert it.',
+            onTap: () => context.push(AppRoutes.intervals),
+          ),
+          _ToolCard(
+            icon: Icons.stairs_rounded,
+            color: AppPalette.yellow,
+            title: 'Scales',
+            subtitle:
                 'Pick a note and a scale: see it spelled, its steps, hear it.',
-              ),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => context.push(AppRoutes.scales),
-            ),
+            onTap: () => context.push(AppRoutes.scales),
           ),
-          Card(
-            child: ListTile(
-              leading: const Icon(Icons.piano),
-              title: const Text('Chords'),
-              subtitle: const Text(
+          _ToolCard(
+            icon: Icons.library_music_rounded,
+            color: AppPalette.cream,
+            title: 'Chords',
+            subtitle:
                 'Pick a root and a chord: see it spelled, invert it, hear it.',
-              ),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => context.push(AppRoutes.chords),
-            ),
+            onTap: () => context.push(AppRoutes.chords),
           ),
-          Card(
-            child: ListTile(
-              leading: const Icon(Icons.queue_music),
-              title: const Text('Progressions'),
-              subtitle: const Text(
+          _ToolCard(
+            icon: Icons.queue_music_rounded,
+            color: AppPalette.orange,
+            title: 'Progressions',
+            subtitle:
                 'Build and save chord progressions in any key: numerals, '
                 'functions, cadences.',
-              ),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => context.push(AppRoutes.progressions),
-            ),
+            onTap: () => context.push(AppRoutes.progressions),
           ),
           if (!kReleaseMode) ...[
             const SizedBox(height: 24),
@@ -81,6 +75,47 @@ class PlaygroundPage extends StatelessWidget {
             ),
           ],
         ],
+      ),
+    );
+  }
+}
+
+class _ToolCard extends StatelessWidget {
+  const _ToolCard({
+    required this.icon,
+    required this.color,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+    this.onColor = AppPalette.ink,
+  });
+
+  final IconData icon;
+  final Color color;
+  final Color onColor;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: ListTile(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+        leading: Container(
+          width: 48,
+          height: 48,
+          decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.circular(14),
+          ),
+          child: Icon(icon, color: onColor),
+        ),
+        title: Text(title),
+        subtitle: Text(subtitle),
+        trailing: const Icon(Icons.chevron_right_rounded),
+        onTap: onTap,
       ),
     );
   }

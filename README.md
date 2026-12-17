@@ -22,6 +22,13 @@ as learn → experiment → exercise → apply.
 | `docs/adr` | Architecture decisions |
 | `docs/theory-conventions.md` | The theory conventions we teach, with references |
 
+## Documentation
+
+[PRODUCT](PRODUCT.md) · [ARCHITECTURE](ARCHITECTURE.md) ·
+[MUSIC_THEORY](MUSIC_THEORY.md) · [DEVELOPMENT](DEVELOPMENT.md) ·
+[DECISIONS](DECISIONS.md) · Claude Code setup: [CLAUDE.md](CLAUDE.md),
+[AGENTS](AGENTS.md), [SKILLS](SKILLS.md).
+
 ## Getting started
 
 Requires [FVM](https://fvm.app). The Flutter version is pinned in `.fvmrc`.
